@@ -1,0 +1,50 @@
+"""Bundle src/*.py into one private Kaggle script kernel and push it.
+
+    python scripts/push_kernel.py notebooks/kaggle/probe.py --timeout 1100 [--dry]
+Data is cloned in the kernel from the pinned official repo; nothing private is uploaded.
+"""
+import argparse
+import base64
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+import kaggle_user
+
+ROOT = Path(__file__).resolve().parents[1]
+SETUP = '''
+import base64, json, os, subprocess, sys, pathlib
+_FILES = json.loads({files!r})
+def setup():
+    p = pathlib.Path("/tmp/proj")
+    for n, c in _FILES.items():
+        (p / n).parent.mkdir(parents=True, exist_ok=True); (p / n).write_bytes(base64.b64decode(c))
+    sh = lambda c: subprocess.run(c, shell=True, check=True)
+    sh("pip install -q bert-score==0.3.13 rouge-score==0.1.2 sacrebleu==2.6.0 'git+https://github.com/csebuetnlp/normalizer@d405944dde5ceeacb7c2fd3245ae2a9dea5f35c9' 2>&1 | tail -3")
+    sh("git clone -q https://github.com/AridHasan/blp27_task2 /tmp/proj/external/blp27_task2 && git -C /tmp/proj/external/blp27_task2 checkout -q de491fe8c00a0e41eaad208e9d39a6c39b483f6f")
+    sh(sys.executable + " /tmp/proj/scripts/prepare_data.py")
+    sh("pip uninstall -y -q torchao")  # image ships 0.10, peft refuses to load beside it; unused here
+    sh("pip freeze > /kaggle/working/pip_freeze.txt")
+'''
+a = argparse.ArgumentParser()
+a.add_argument("script"), a.add_argument("--timeout", default="1100"), a.add_argument("--dry", action="store_true")
+a.add_argument("--accelerator", default="NvidiaTeslaT4"), a.add_argument("--kernel-source", action="append", default=[])
+a = a.parse_args()
+files = {str(f.relative_to(ROOT)): base64.b64encode(f.read_bytes()).decode()
+         for f in [*ROOT.glob("src/*.py"), ROOT / "scripts/prepare_data.py", ROOT / "configs/data_manifest.json",
+                   (ROOT / a.script).resolve()]
+         if not f.name.startswith("._")}
+slug = "blp27-2a-bn-" + Path(a.script).stem.replace("_", "-")
+user = kaggle_user.user()
+d = Path(tempfile.mkdtemp())
+code = SETUP.replace("{files!r}", repr(json.dumps(files))) + Path(a.script).read_text()
+(d / "main.py").write_text(code)
+(d / "kernel-metadata.json").write_text(json.dumps({
+    "id": f"{user}/{slug}", "title": slug, "code_file": "main.py", "language": "python", "kernel_type": "script",
+    "is_private": True, "enable_gpu": True, "enable_internet": True, "dataset_sources": [],
+    "competition_sources": [], "kernel_sources": a.kernel_source}))
+compile(code, "main.py", "exec")
+print(d)
+if not a.dry:
+    subprocess.run(["kaggle", "kernels", "push", "-p", str(d), "-t", a.timeout, "--accelerator", a.accelerator], check=True)
