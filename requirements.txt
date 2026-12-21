@@ -1,0 +1,15 @@
+# Local scoring/analysis environment (macOS, Python 3.12). The official requirements.txt omits bert-score,
+# which scorer/bertscore.py imports. Kaggle versions are recorded per run in results/kaggle/*/pip_freeze.txt.
+torch==2.16.0
+transformers==4.57.6
+bert-score==0.3.13
+rouge-score==0.1.2
+sacrebleu==2.6.0
+nltk==3.10.4
+regex==2026.12.19
+numpy==2.5.5
+scikit-learn==1.10.0
+sentencepiece
+protobuf
+pytest
+normalizer @ git+https://github.com/csebuetnlp/normalizer@d405944dde5ceeacb7c2fd3245ae2a9dea5f35c9

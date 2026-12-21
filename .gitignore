@@ -1,0 +1,29 @@
+# data, weights, caches: never commit (MultiNativQA is CC BY-NC-SA; fetch it from the official repo)
+/data/
+/external/
+/checkpoints/
+/kaggle_out/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.zip
+# predictions carry no reference text and ARE committed, gzipped, under results/
+task.jsonl
+# secrets
+.env*
+kaggle.json
+access_token
+*.pem
+*.key
+# local
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+._*
+
+/results/*/knn1_train.jsonl
