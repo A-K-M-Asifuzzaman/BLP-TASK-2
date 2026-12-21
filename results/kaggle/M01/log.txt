@@ -1,0 +1,226 @@
+verified: {'train': 13909, 'dev': 1883, 'dev_test': 3667}
+W1221 21:52:15.272000 157 torch/distributed/run.py:851] 
+W1221 21:52:15.272000 157 torch/distributed/run.py:851] *****************************************
+W1221 21:52:15.272000 157 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1221 21:52:15.272000 157 torch/distributed/run.py:851] *****************************************
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:14<00:14, 14.92s/it]Fetching 2 files:  50%|█████     | 1/2 [00:14<00:14, 14.92s/it]Fetching 2 files: 100%|██████████| 2/2 [00:35<00:00, 17.97s/it]Fetching 2 files: 100%|██████████| 2/2 [00:35<00:00, 17.51s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:35<00:00, 17.97s/it]Fetching 2 files: 100%|██████████| 2/2 [00:35<00:00, 17.51s/it]
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   0%|          | 1/254 [00:03<14:39,  3.48s/it]Loading weights:   0%|          | 1/254 [00:03<15:02,  3.57s/it]Loading weights:  53%|█████▎    | 135/254 [00:03<00:02, 52.83it/s]Loading weights:  54%|█████▍    | 138/254 [00:03<00:02, 50.78it/s]Loading weights:  69%|██████▉   | 176/254 [00:04<00:01, 49.07it/s]Loading weights:  78%|███████▊  | 199/254 [00:05<00:01, 50.41it/s]Loading weights:  80%|████████  | 204/254 [00:05<00:01, 48.50it/s]Loading weights:  85%|████████▍ | 215/254 [00:05<00:00, 47.94it/s]Loading weights:  89%|████████▉ | 227/254 [00:05<00:00, 48.75it/s]Loading weights:  93%|█████████▎| 237/254 [00:05<00:00, 45.52it/s]Loading weights:  96%|█████████▌| 244/254 [00:06<00:00, 46.77it/s]Loading weights:  97%|█████████▋| 246/254 [00:06<00:00, 42.94it/s]Loading weights: 100%|█████████▉| 253/254 [00:06<00:00, 45.30it/s]Loading weights: 100%|██████████| 254/254 [00:06<00:00, 40.02it/s]
+Loading weights: 100%|██████████| 254/254 [00:06<00:00, 40.01it/s]
+{'config': {'cmd': 'train', 'model': 'hishab/titulm-llama-3.2-3b-v2.0', 'revision': 'ce14af760eff9f6eeed2c44d35266e2e038b688a', 'style': 'plain', 'out': '/kaggle/working/m01_titulm_lora', 'train_file': '/tmp/proj/data/train.jsonl', 'dev_file': '/tmp/proj/data/dev.jsonl', 'epochs': 1.0, 'lr': 0.0002, 'bs': 4, 'accum': 4, 'r': 16, 'max_len': 224, 'max_steps': 0, 'seed': 42, 'stop_at': 1797890835.6479588, 'adapter': None, 'input': None, 'name': 'titulm-3b-lora-2A-bn', 'beams': 1}, 'world': 2, 'n_train': 13909, 'trainable': 24313856, 'steps': 435, 'truncated': 63}
+{'step': 25, 'epoch': 0.058, 'loss': 2.6039, 'lr': 0.00019837448439320027, 's': 44, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 50, 'epoch': 0.115, 'loss': 2.3353, 'lr': 0.0001935507835925601, 's': 85, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 75, 'epoch': 0.173, 'loss': 2.2712, 'lr': 0.00018568571761675893, 's': 128, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 100, 'epoch': 0.23, 'loss': 2.3133, 'lr': 0.00017503498221564025, 's': 170, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 125, 'epoch': 0.288, 'loss': 2.1819, 'lr': 0.0001619448361215723, 's': 213, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 150, 'epoch': 0.345, 'loss': 2.2633, 'lr': 0.00014684084406997903, 's': 259, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 175, 'epoch': 0.403, 'loss': 2.2883, 'lr': 0.00013021404155695725, 's': 304, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 200, 'epoch': 0.46, 'loss': 2.1902, 'lr': 0.00011260497112202895, 's': 347, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 225, 'epoch': 0.518, 'loss': 2.2692, 'lr': 9.458610914145826e-05, 's': 390, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 250, 'epoch': 0.575, 'loss': 2.1972, 'lr': 7.674325444256899e-05, 's': 434, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 275, 'epoch': 0.633, 'loss': 2.2354, 'lr': 5.965648380101916e-05, 's': 479, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 300, 'epoch': 0.69, 'loss': 2.1722, 'lr': 4.388129346376178e-05, 's': 522, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 325, 'epoch': 0.748, 'loss': 2.2848, 'lr': 2.993053979266577e-05, 's': 566, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 350, 'epoch': 0.805, 'loss': 2.2494, 'lr': 1.825776614411082e-05, 's': 611, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 375, 'epoch': 0.863, 'loss': 2.1436, 'lr': 9.242458032904311e-06, 's': 655, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 400, 'epoch': 0.92, 'loss': 2.2055, 'lr': 3.1777059397436692e-06, 's': 699, 'scale': 65536.0, 'peak_gb': 12.62}
+{'step': 425, 'epoch': 0.978, 'loss': 2.2455, 'lr': 2.606768482050215e-07, 's': 743, 'scale': 65536.0, 'peak_gb': 12.62}
+{'epoch_done': 1, 'dev_loss': 2.2395, 's': 881, 'peak_gb': 12.62}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/tmp/proj/notebooks/kaggle/m01.py:43: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  chk = torch.tensor([sum(float(p.double().sum()) for n, p in m.named_parameters() if "lora_" in n)], device=lm.DEV)
+/tmp/proj/notebooks/kaggle/m01.py:43: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  chk = torch.tensor([sum(float(p.double().sum()) for n, p in m.named_parameters() if "lora_" in n)], device=lm.DEV)
+[959s r1] training done; LoRA weights identical on all ranks 17.590600967407227
+[959s r0] training done; LoRA weights identical on all ranks 17.590600967407227
+gen 96/941 22s
+gen 96/942 25s
+[1169s r1] dev 941 answers, gen s 210
+[1184s r0] dev 942 answers, gen s 225
+gen 96/1833 23s
+gen 96/1834 24s
+gen 1056/1833 241s
+gen 1056/1834 246s
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 29, in <module>
+    r = subprocess.run(["torchrun", "--nproc_per_node", "2", f"{P}/notebooks/kaggle/m01.py"], timeout=int(os.environ.get("BUDGET_S", 26 * 60)))
+  File "/usr/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 2181, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1281, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 2078, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['torchrun', '--nproc_per_node', '2', '/tmp/proj/notebooks/kaggle/m01.py']' timed out after 1560 seconds
+[rank1]:[W1221 22:18:09.370678576 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=48, addr=[localhost]:43778, remote=[localhost]:29500): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7dec56b7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a914bd (0x7debb2caa4bd in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x273 (0x7debb2ca8413 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7deb954948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7dec2726edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7dec587efb84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7dec5887ccc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank0]:[W1221 22:18:09.373031986 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=48, addr=[localhost]:43784, remote=[localhost]:29500): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7804b2d7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a914bd (0x78040eeaa4bd in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x273 (0x78040eea8413 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7803f16948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x78048346edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7804b4a0ab84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7804b4a97cc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1221 22:18:09.382583635 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank0]:[W1221 22:18:09.382798118 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 0] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank0]:[W1221 22:18:10.383092142 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43784, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7804b2d7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x78040eea9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x78040eea83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7803f16948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x78048346edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7804b4a0ab84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7804b4a97cc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank0]:[W1221 22:18:10.385832642 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 0] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1221 22:18:10.386210068 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43778, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7dec56b7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x7debb2ca9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7debb2ca83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7deb954948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7dec2726edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7dec587efb84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7dec5887ccc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1221 22:18:10.389089722 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank0]:[W1221 22:18:11.386014676 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43784, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7804b2d7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x78040eea9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x78040eea83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7803f16948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x78048346edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7804b4a0ab84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7804b4a97cc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank0]:[W1221 22:18:11.389043769 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 0] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1221 22:18:11.389314607 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43778, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7dec56b7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x7debb2ca9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7debb2ca83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7deb954948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7dec2726edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7dec587efb84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7dec5887ccc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1221 22:18:11.392097940 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+[rank0]:[W1221 22:18:12.389311974 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43784, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7804b2d7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x78040eea9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x78040eea83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7803f16948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x78048346edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7804b4a0ab84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7804b4a97cc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank0]:[W1221 22:18:12.392074487 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 0] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1221 22:18:12.392468729 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43778, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7dec56b7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x7debb2ca9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7debb2ca83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7deb954948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7dec2726edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7dec587efb84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7dec5887ccc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1221 22:18:12.395340115 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[rank0]:[W1221 22:18:13.392242479 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43784, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7804b2d7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x78040eea9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x78040eea83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7803f16948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x78048346edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7804b4a0ab84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7804b4a97cc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank0]:[W1221 22:18:13.394969239 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 0] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1221 22:18:13.395492348 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43778, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7dec56b7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x7debb2ca9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7debb2ca83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7deb954948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7dec2726edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7dec587efb84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7dec5887ccc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1221 22:18:13.398252311 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[rank0]:[W1221 22:18:14.395134781 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43784, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7804b2d7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x78040eea9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x78040eea83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7803f16948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x78048346edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7804b4a0ab84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7804b4a97cc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank0]:[W1221 22:18:14.398081246 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 0] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1221 22:18:14.398585372 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43778, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7dec56b7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x7debb2ca9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7debb2ca83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7deb954948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7dec2726edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7dec587efb84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7dec5887ccc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1221 22:18:14.401783900 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[NbConvertApp] Writing 333106 bytes to __results__.html
+[rank0]:[W1221 22:18:15.398248319 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43784, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7804b2d7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x78040eea9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x78040eea83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7803f16948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x78048346edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7804b4a0ab84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7804b4a97cc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank0]:[W1221 22:18:15.401039591 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 0] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1221 22:18:15.401945458 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=48, addr=[localhost]:43778, remote=[localhost]:29500): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7dec56b7305d in /usr/local/lib/python3.13/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a90931 (0x7debb2ca9931 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7debb2ca83ed in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x4a5 (0x7deb954948c5 in /usr/local/lib/python3.13/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7dec2726edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9cb84 (0x7dec587efb84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: __clone + 0x44 (0x7dec5887ccc4 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1221 22:18:15.404799386 ProcessGroupNCCL.cpp:1826] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe

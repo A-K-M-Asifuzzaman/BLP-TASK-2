@@ -1,0 +1,19 @@
+{"config": {"cmd": "train", "model": "hishab/titulm-llama-3.2-3b-v2.0", "revision": "ce14af760eff9f6eeed2c44d35266e2e038b688a", "style": "plain", "out": "/kaggle/working/m01_titulm_lora", "train_file": "/tmp/proj/data/train.jsonl", "dev_file": "/tmp/proj/data/dev.jsonl", "epochs": 1.0, "lr": 0.0002, "bs": 4, "accum": 4, "r": 16, "max_len": 224, "max_steps": 0, "seed": 42, "stop_at": 1797890835.6479588, "adapter": null, "input": null, "name": "titulm-3b-lora-2A-bn", "beams": 1}, "world": 2, "n_train": 13909, "trainable": 24313856, "steps": 435, "truncated": 63}
+{"step": 25, "epoch": 0.058, "loss": 2.6039, "lr": 0.00019837448439320027, "s": 44, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 50, "epoch": 0.115, "loss": 2.3353, "lr": 0.0001935507835925601, "s": 85, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 75, "epoch": 0.173, "loss": 2.2712, "lr": 0.00018568571761675893, "s": 128, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 100, "epoch": 0.23, "loss": 2.3133, "lr": 0.00017503498221564025, "s": 170, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 125, "epoch": 0.288, "loss": 2.1819, "lr": 0.0001619448361215723, "s": 213, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 150, "epoch": 0.345, "loss": 2.2633, "lr": 0.00014684084406997903, "s": 259, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 175, "epoch": 0.403, "loss": 2.2883, "lr": 0.00013021404155695725, "s": 304, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 200, "epoch": 0.46, "loss": 2.1902, "lr": 0.00011260497112202895, "s": 347, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 225, "epoch": 0.518, "loss": 2.2692, "lr": 9.458610914145826e-05, "s": 390, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 250, "epoch": 0.575, "loss": 2.1972, "lr": 7.674325444256899e-05, "s": 434, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 275, "epoch": 0.633, "loss": 2.2354, "lr": 5.965648380101916e-05, "s": 479, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 300, "epoch": 0.69, "loss": 2.1722, "lr": 4.388129346376178e-05, "s": 522, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 325, "epoch": 0.748, "loss": 2.2848, "lr": 2.993053979266577e-05, "s": 566, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 350, "epoch": 0.805, "loss": 2.2494, "lr": 1.825776614411082e-05, "s": 611, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 375, "epoch": 0.863, "loss": 2.1436, "lr": 9.242458032904311e-06, "s": 655, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 400, "epoch": 0.92, "loss": 2.2055, "lr": 3.1777059397436692e-06, "s": 699, "scale": 65536.0, "peak_gb": 12.62}
+{"step": 425, "epoch": 0.978, "loss": 2.2455, "lr": 2.606768482050215e-07, "s": 743, "scale": 65536.0, "peak_gb": 12.62}
+{"epoch_done": 1, "dev_loss": 2.2395, "s": 881, "peak_gb": 12.62}

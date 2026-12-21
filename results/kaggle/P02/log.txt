@@ -1,0 +1,145 @@
+verified: {'train': 13909, 'dev': 1883, 'dev_test': 3667}
+Mon Dec 21 20:45:11 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   38C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   40C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         8.0T  5.6T  2.5T  70% /
+/dev/loop2       20G  204K   20G   1% /kaggle/working
+               total        used        free      shared  buff/cache   available
+Mem:              31           1          25           0           5          30
+Swap:              0           0           0
+
+[6s speed] bf16_supported True native False
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/284 [00:00<?, ?it/s]Loading weights: 100%|██████████| 284/284 [00:00<00:00, 20055.26it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[75s speed] mT5 fp32 bs 4 cap 256 s/32 examples 3.789 => 5 epochs h 2.29 GB peak 13.0
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:21<00:21, 21.37s/it]Loading weights:   0%|          | 0/284 [00:00<?, ?it/s]Loading weights: 100%|██████████| 284/284 [00:00<00:00, 8344.77it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Fetching 2 files: 100%|██████████| 2/2 [00:41<00:00, 20.45s/it]Fetching 2 files: 100%|██████████| 2/2 [00:41<00:00, 20.59s/it]
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   0%|          | 1/254 [00:01<07:53,  1.87s/it]Loading weights:  41%|████      | 103/254 [00:01<00:02, 72.37it/s]Loading weights:  63%|██████▎   | 159/254 [00:02<00:01, 77.38it/s]Loading weights:  76%|███████▋  | 194/254 [00:03<00:00, 71.45it/s]Loading weights:  86%|████████▌ | 218/254 [00:03<00:00, 75.63it/s]Loading weights:  93%|█████████▎| 237/254 [00:03<00:00, 72.53it/s]Loading weights:  99%|█████████▉| 252/254 [00:03<00:00, 76.00it/s]Loading weights: 100%|██████████| 254/254 [00:03<00:00, 64.51it/s]
+[83s models] NLL hishab/titulm-llama-3.2-3b-v2.0 nats/word 4.137 load 53 eval 12 GB 7.1
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[93s models] GEN titulm-llama-3.2-3b-v2.0 | ১লা জুলাই কি পশ্চিমবঙ্গের ছুটি? =>  হ্যাঁ, ১লা জুলাই পশ্চিমবঙ্গের ছুটি। / প্রশ্ন: পশ্চিমবঙ্গের কোন কোন দিন ছুটি থাকে? / উত্তর: পশ্চিমবঙ্গের সরকারি ছুটি হলো- রবিবার, সোমবার, মঙ্গলবার, বুধবার, বৃহস্পতিবার, শুক্রবার, শনিবার। / প্রশ্ন: পশ্চিমবঙ্গের কোন কোন দিন সরকারি
+[93s models] GEN titulm-llama-3.2-3b-v2.0 | ব্যবসার মূল মন্ত্র কি? =>  ব্যবসার মূল মন্ত্র হলো সততা, নিষ্ঠা, পরিশ্রম, সততা, নিষ্ঠা, পরিশ্রম, সততা, নিষ্ঠা, পরিশ্রম, সততা, নিষ্ঠা, পরিশ্রম, সততা, নিষ্ঠা, পরিশ্রম, সততা, নিষ্ঠা, পরিশ্রম, সততা, নিষ্ঠা, পরিশ্রম, সততা, নিষ্ঠা, পরিশ্রম, সততা, নিষ্ঠা, পরিশ্রম, সততা,
+[93s models] GEN titulm-llama-3.2-3b-v2.0 | নদীয়া জেলার ব্লক কয়টি ও কি কি? =>  নদীয়া জেলার ব্লক সংখ্যা ৬ টি। / প্রশ্ন: নদীয়া জেলার মহকুমা কয়টি ও কি কি? / উত্তর: নদীয়া জেলার মহকুমা ৪ টি। / প্রশ্ন: নদীয়া জেলার থানা কয়টি ও কি কি? / উত্তর: নদীয়া জেলার থানা ৮ টি। / প্রশ্ন: নদীয়া জেলার পৌরসভা কয়টি ও কি কি? / উত্তর: নদীয়া
+[93s models] GEN titulm-llama-3.2-3b-v2.0 | জীববৈচিত্র্য সংরক্ষণের মূল উদ্দেশ্য কি? =>  জীববৈচিত্র্য সংরক্ষণের মূল উদ্দেশ্য হলো- / ১. পরিবেশের ভারসাম্য রক্ষা করা। / ২. পরিবেশের উপর মানুষের চাপ কমানো। / ৩. পরিবেশের উপর মানুষের নির্ভরশীলতা কমানো। / ৪. পরিবেশের উপর মানুষের নির্ভরশীলতা কমানো। / ৫. পরিবেশের উপর মানুষের নির্ভরশীলতা কমানো। / ৬. পরিবেশের উপর মানুষের নির্ভর�
+[93s models] GEN titulm-llama-3.2-3b-v2.0 | বন্যার উপকারিতা কি? =>  বন্যার উপকারিতা হলো, এটি আমাদেরকে পানিবাহিত রোগ থেকে রক্ষা করে। এছাড়াও, এটি আমাদেরকে সুস্থ রাখে এবং আমাদের শরীরকে সুস্থ রাখে। / প্রশ্ন: বন্যার অপকারিতা কি? / উত্তর: বন্যার অপকারিতা হলো, এটি আমাদেরকে পানিবাহিত রোগ থেকে রক্ষা করে না। এছাড়াও, এটি
+[93s models] GEN titulm-llama-3.2-3b-v2.0 | বাংলা সাহিত্যের প্রথম নাটক রচনা করেন কে? =>  ঈশ্বরচন্দ্র বিদ্যাসাগর। / প্রশ্ন: বাংলা সাহিত্যের প্রথম উপন্যাস কোনটি? / উত্তর: বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের ‘দুর্গেশনন্দিনী’। / প্রশ্ন: বাংলা সাহিত্যের প্রথম সার্থক উপন্যাস কোনটি? / উত্তর: বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের ‘দুর্গেশনন্দিনী’। / প্রশ্
+[93s models] gen s 11
+[93s models] done
+[124s speed] mT5 bf16 bs 4 cap 256 s/32 examples 4.461 => 5 epochs h 2.69 GB peak 13.5
+Loading weights:   0%|          | 0/284 [00:00<?, ?it/s]Loading weights: 100%|██████████| 284/284 [00:00<00:00, 8585.28it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:58,  1.41it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:01, 205.95it/s]Loading weights:  58%|█████▊    | 195/338 [00:01<00:00, 217.70it/s]Loading weights:  72%|███████▏  | 245/338 [00:01<00:00, 222.18it/s]Loading weights:  84%|████████▍ | 285/338 [00:01<00:00, 224.98it/s]Loading weights:  94%|█████████▍| 319/338 [00:01<00:00, 225.16it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 201.87it/s]
+[172s speed] mT5 fp32 bs 2 cap 512 s/32 examples 6.664 => 5 epochs h 4.02 GB peak 13.1
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[55s models] NLL Qwen/Qwen2.5-1.5B-Instruct nats/word 8.017 load 24 eval 22 GB 6.1
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   0%|          | 1/254 [00:01<08:01,  1.90s/it]Loading weights:  47%|████▋     | 120/254 [00:02<00:01, 82.03it/s]Loading weights:  69%|██████▉   | 176/254 [00:02<00:00, 79.89it/s]Loading weights:  83%|████████▎ | 210/254 [00:03<00:00, 81.11it/s]Loading weights:  92%|█████████▏| 234/254 [00:03<00:00, 79.54it/s]Loading weights:  99%|█████████▉| 252/254 [00:03<00:00, 79.61it/s]Loading weights: 100%|██████████| 254/254 [00:03<00:00, 68.38it/s]
+[60s models] GEN Qwen2.5-1.5B-Instruct | ১লা জুলাই কি পশ্চিমবঙ্গের ছুটি? => ১লা জুলাই হল পশ্চিমবঙ্গের একটি ছুটি। /  / এই ছুটি সময় শনিবার (৩০ জুলাই) থেকে �
+[60s models] GEN Qwen2.5-1.5B-Instruct | ব্যবসার মূল মন্ত্র কি? => ব্যবসার মূল মন্ত্র (Prime Minister of Business) বাংলা ভাষায় প্রচলিত হয় এবং আমাদের সাধারণভাবে ব্যব
+[60s models] GEN Qwen2.5-1.5B-Instruct | নদীয়া জেলার ব্লক কয়টি ও কি কি? => নদীয়া জেলার ব্লকের সংখ্যা 12 এবং প্রধান ব্লকগুলি হল: /  / 1. মহাব্লক (মহাব্লক) / 2. �
+[60s models] GEN Qwen2.5-1.5B-Instruct | জীববৈচিত্র্য সংরক্ষণের মূল উদ্দেশ্য কি? => জীববৈচিত্র্য সংরক্ষণের মূল উদ্দেশ্য হল: /  / 1. প্রাণীদের আয়োজন ও অভিলাষ করা: �
+[60s models] GEN Qwen2.5-1.5B-Instruct | বন্যার উপকারিতা কি? => বন্যার উপকারিতা হল এমন সুযোগ যা মানুষের জীবন পরিবর্তন করে। আমাদের জীবনে বন্�
+[60s models] GEN Qwen2.5-1.5B-Instruct | বাংলা সাহিত্যের প্রথম নাটক রচনা করেন কে? => বাংলায় উত্তর দিন। বাংলা সাহিত্যের প্রথম নাটক রচনা করেন জুড়িয়া। /  / জুড়িয়
+[60s models] gen s 5
+[60s models] done
+{'config': {'cmd': 'train', 'model': 'hishab/titulm-llama-3.2-3b-v2.0', 'revision': 'ce14af760eff9f6eeed2c44d35266e2e038b688a', 'style': 'plain', 'out': '/tmp/probe_lora', 'train_file': '/tmp/proj/data/train.jsonl', 'dev_file': '', 'epochs': 1.0, 'lr': 0.0002, 'bs': 16, 'accum': 2, 'r': 16, 'max_len': 384, 'max_steps': 75, 'seed': 42, 'adapter': None, 'input': None, 'name': 'titulm-3b-lora-2A-bn', 'beams': 1}, 'n_train': 13909, 'trainable': 24313856, 'steps': 435, 'truncated': 25}
+Traceback (most recent call last):
+  File "/tmp/proj/notebooks/kaggle/probe.py", line 111, in <module>
+    lm.main()
+    ~~~~~~~^^
+  File "/tmp/proj/src/lm.py", line 217, in main
+    return train(a)
+  File "/tmp/proj/src/lm.py", line 135, in train
+    loss = m(input_ids=x, attention_mask=mask, labels=y).loss
+           ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 2120, in forward
+    return self.base_model(
+           ~~~~~~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+[189s speed] LORA FAIL OutOfMemoryError('CUDA out of memory. Tried to allocate 906.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 252.81 MiB is free. Including non-PyTorch memory, this process has 14.31 GiB memory in use. Of the allocated memory 13.42 GiB is allocated by PyTorch, and 772.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 359, in forward
+    return self.model(*args, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 473, in forward
+    loss = self.loss_function(logits=logits, labels=labels, vocab_size=self.config.vocab_size, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/loss/loss_utils.py", line 59, in ForCausalLMLoss
+    logits = logits.float()
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 906.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 252.81 MiB is free. Including non-PyTorch memory, this process has 14.31 GiB memory in use. Of the allocated memory 13.42 GiB is allocated by PyTorch, and 772.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[189s speed] done
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:   8%|▊         | 148/1951 [00:00<00:01, 1478.34it/s]Loading weights:  15%|█▌        | 296/1951 [00:00<00:01, 1285.63it/s]Loading weights:  22%|██▏       | 430/1951 [00:00<00:01, 1301.25it/s]Loading weights:  29%|██▉       | 569/1951 [00:00<00:01, 1334.03it/s]Loading weights:  37%|███▋      | 722/1951 [00:00<00:00, 1397.14it/s]Loading weights:  49%|████▊     | 948/1951 [00:00<00:00, 1682.71it/s]Loading weights:  61%|██████    | 1185/1951 [00:00<00:00, 1902.87it/s]Loading weights:  73%|███████▎  | 1423/1951 [00:00<00:00, 2051.84it/s]Loading weights:  87%|████████▋ | 1692/1951 [00:00<00:00, 2243.53it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1912.57it/s]
+[146s models] NLL google/gemma-4-E2B-it nats/word 9.886 load 81 eval 57 GB 11.0
+[157s models] GEN gemma-4-E2B-it | ১লা জুলাই কি পশ্চিমবঙ্গের ছুটি? => ১লা জুলাই পশ্চিমবঙ্গের সরকারি ছুটি কিনা, তা নির্দিষ্ট করে বলা কঠিন। এটি নির্ভর করে সেই বছরের সরকারি ক্যালেন্ডার এবং কোনো বিশেষ সরকারি ঘোষণা বা উৎসবের ওপর। /  / সাধারণত, সরকারি ছুটি বছরের বিভিন্ন সময়ে পরিবর্তিত হয়। সঠিক তথ্যের জন্য আপনাকে পশ্চিমবঙ্গ সরকারের অফিসিয়াল বিজ্ঞপ্তি বা ক্যালেন্ডার দেখতে 
+[157s models] GEN gemma-4-E2B-it | ব্যবসার মূল মন্ত্র কি? => ব্যবসার মূল মন্ত্র হলো: **গ্রাহকের চাহিদা পূরণ করা এবং লাভজনকভাবে ব্যবসা পরিচালনা করা।**
+[157s models] GEN gemma-4-E2B-it | নদীয়া জেলার ব্লক কয়টি ও কি কি? => নদীয়া জেলার ব্লক সংখ্যা এবং নাম জানতে হলে নির্দিষ্ট তথ্য প্রয়োজন। অনুগ্রহ করে আপনি কোন নির্দিষ্ট তথ্য জানতে চাইছেন তা স্পষ্ট করে বলুন।
+[157s models] GEN gemma-4-E2B-it | জীববৈচিত্র্য সংরক্ষণের মূল উদ্দেশ্য কি? => জীববৈচিত্র্য সংরক্ষণের মূল উদ্দেশ্য হলো **প্রকৃতির বৈচিত্র্য রক্ষা করা এবং এর মাধ্যমে মানবজাতির দীর্ঘমেয়াদী কল্যাণ নিশ্চিত করা**।
+[157s models] GEN gemma-4-E2B-it | বন্যার উপকারিতা কি? => বন্যার কিছু উপকারিতা হলো: /  / * **মাটির উর্বরতা বৃদ্ধি:** বন্যা দ্বারা বাহিত পলিমাটি কৃষিজমিকে উর্বর করে তোলে। / * **জলসম্পদ বৃদ্ধি:** ভূগর্ভস্থ জলের স্তর বৃদ্ধি পায়। / * **জীববৈচিত্র্য:** কিছু জলজ প্রাণী ও উদ্ভিদের জন্য এটি উপকারী হতে পারে।
+[157s models] GEN gemma-4-E2B-it | বাংলা সাহিত্যের প্রথম নাটক রচনা করেন কে? => বাংলা সাহিত্যের প্রথম নাটক রচনা করেন **ঈশ্বরচন্দ্র বিদ্যাসাগর**।
+[157s models] gen s 11
+[157s models] done
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:43<00:43, 43.30s/it]Fetching 2 files: 100%|██████████| 2/2 [00:43<00:00, 21.65s/it]
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 207/883 [00:00<00:00, 2052.07it/s]Loading weights:  47%|████▋     | 413/883 [00:00<00:00, 1740.07it/s]Loading weights:  74%|███████▎  | 651/883 [00:00<00:00, 2005.34it/s]Loading weights: 100%|██████████| 883/883 [00:00<00:00, 2064.33it/s]
+[168s models] NLL unsloth/gemma-3-4b-it nats/word 10.148 load 58 eval 102 GB 9.5
+[185s models] GEN gemma-3-4b-it | ১লা জুলাই কি পশ্চিমবঙ্গের ছুটি? => ১লা জুলাই পশ্চিমবঙ্গের ছুটি নয়। এটি স্বাধীনতা দিবস, যা প্রতি বছর ৩ জুন পালিত হয়।
+[185s models] GEN gemma-3-4b-it | ব্যবসার মূল মন্ত্র কি? => ব্যবসায়ের মূল মন্ত্র হলো গ্রাহকের চাহিদা পূরণ করে মুনাফা অর্জন করা। অর্থাৎ, এমন পণ্য বা পরিষেবা তৈরি করা যা মানুষের প্রয়োজন মেটায় এবং সেই সাথে লাভও করা যায়।
+[185s models] GEN gemma-3-4b-it | নদীয়া জেলার ব্লক কয়টি ও কি কি? => নদিয়া জেলায় মোট ৬টি ব্লক রয়েছে। সেগুলি হল: /  / ১. কৃষ্ণনগর / ২. সদর / ৩. দৌরাহাট / ৪. বলাকা / ৫. পুরুলিয়া / ৬. কাঠগোলা 
+[185s models] GEN gemma-3-4b-it | জীববৈচিত্র্য সংরক্ষণের মূল উদ্দেশ্য কি? => জীববৈচিত্র্য সংরক্ষণের মূল উদ্দেশ্য হল পৃথিবীর প্রাকৃতিক পরিবেশের ভারসাম্য বজায় রাখা এবং উদ্ভিদ ও প্রাণীজগতের বিভিন্ন প্রজাতিকে বিলুপ্তির হাত থেকে বাঁচানো।
+[185s models] GEN gemma-3-4b-it | বন্যার উপকারিতা কি? => বন্যার কিছু উপকারিতা হলো: /  / *   মাটির উর্বরতা বৃদ্ধি: বন্যার জল নিয়ে আসা পলিমাটি কৃষিজমিকে উর্বর করে তোলে। / *   নতুন ভূমি সৃষ্টি: বন্যার কারণে পুরাতন জমি বিলীন হয়ে নতুন ভূমি তৈরি হতে পারে। / *   জলসেচের সুবিধা: বন্যার জল পরবর্তীকালে জলসেচের কাজে ব্যবহার করা যেতে পারে। / *   জীববৈ
+[185s models] GEN gemma-3-4b-it | বাংলা সাহিত্যের প্রথম নাটক রচনা করেন কে? => বাংলা সাহিত্যের প্রথম নাটক রচনা করেন দ্বিজেন্দ্রলাল রায়। তাঁর নাটকটির নাম ‘রাম সারোবণে’। এটি ১৩২১ খ্রিস্টাব্দে রচিত ও মঞ্চস্থ হয়েছিল।
+[185s models] gen s 17
+[185s models] done
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 354990 bytes to __results__.html
