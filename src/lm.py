@@ -52,6 +52,8 @@ def batches(data, bs, rng):
         w = sorted(order[i:i + bs * 50], key=lambda k: len(data[k][0]))
         out += [w[j:j + bs] for j in range(0, len(w), bs)]
     rng.shuffle(out)
+    i = max(range(len(out)), key=lambda j: max(len(data[k][0]) for k in out[j]))
+    out.insert(0, out.pop(i))  # longest batch first: an OOM shows in the first second, not after 20 minutes
     return out
 
 
@@ -145,15 +147,17 @@ def train(a):
                         lr=sched.get_last_lr()[0], s=round(time.time() - t0), scale=scaler.get_scale(),
                         peak_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2))
                     run, k = 0.0, 0
-                if step >= total or (a.max_steps and step >= a.max_steps):
+                if step >= total or (a.max_steps and step >= a.max_steps) or (a.stop_at and time.time() > a.stop_at):
                     break
-        d = out / f"epoch{ep + 1}"
+        stopped = a.stop_at and time.time() > a.stop_at and bi + 1 < len(bl)
+        d = out / (f"epoch{ep + 1}" + ("_partial" if stopped else ""))
         m.save_pretrained(d)
         torch.save({"opt": opt.state_dict(), "scaler": scaler.state_dict(), "sched": sched.state_dict(),
                     "epoch": ep + 1}, d / "state.pt")
         log(epoch_done=ep + 1, dev_loss=round(nll(m, tok, dev)[0], 4) if dev else None, s=round(time.time() - t0),
             peak_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2))
-        if a.max_steps and step >= a.max_steps:
+        if (a.max_steps and step >= a.max_steps) or stopped:
+            log(stopped_early=bool(stopped), step=step)
             break
 
 
@@ -200,14 +204,15 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--train-file", default="data/train.jsonl")
     p.add_argument("--dev-file", default="data/dev.jsonl")
-    p.add_argument("--epochs", type=float, default=3)
+    p.add_argument("--epochs", type=float, default=2)
     p.add_argument("--lr", type=float, default=2e-4)
-    p.add_argument("--bs", type=int, default=16)
-    p.add_argument("--accum", type=int, default=2)
+    p.add_argument("--bs", type=int, default=8)
+    p.add_argument("--accum", type=int, default=4)
     p.add_argument("--r", type=int, default=16)
-    p.add_argument("--max-len", type=int, default=384)
+    p.add_argument("--max-len", type=int, default=256)
     p.add_argument("--max-steps", type=int, default=0)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--stop-at", type=float, default=0, help="unix time: save a partial epoch and stop (budget guard)")
     p.add_argument("--adapter")
     p.add_argument("--input")
     p.add_argument("--name", default="titulm-3b-lora-2A-bn")
