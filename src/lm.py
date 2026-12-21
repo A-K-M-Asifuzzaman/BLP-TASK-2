@@ -13,7 +13,9 @@ import time
 from pathlib import Path
 
 import torch
+import torch.distributed as dist
 
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
 MODEL = "hishab/titulm-llama-3.2-3b-v2.0"
 REVISION = "ce14af760eff9f6eeed2c44d35266e2e038b688a"
 REGION = {"bd": "বাংলাদেশ", "in": "ভারত"}
@@ -62,19 +64,19 @@ def load(model, revision, dtype=torch.float16):
     tok = AutoTokenizer.from_pretrained(model, revision=revision)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    m = AutoModelForCausalLM.from_pretrained(model, revision=revision, torch_dtype=dtype).to("cuda")
+    m = AutoModelForCausalLM.from_pretrained(model, revision=revision, dtype=dtype if DEV == "cuda" else torch.float32).to(DEV)
     m.config.use_cache = False
     return tok, m
 
 
 @torch.no_grad()
-def nll(m, tok, data, bs=32):
+def nll(m, tok, data, bs=8):
     """(mean nats per answer token, total nats)"""
     m.eval()
     tot = n = 0
     for i in range(0, len(data), bs):
-        x, mask, y = (t.cuda() for t in pad(data[i:i + bs], tok.pad_token_id))
-        with torch.autocast("cuda", dtype=torch.float16):
+        x, mask, y = (t.to(DEV) for t in pad(data[i:i + bs], tok.pad_token_id))
+        with torch.autocast(DEV, dtype=torch.float16, enabled=DEV == "cuda"):
             lo = m(input_ids=x, attention_mask=mask).logits
         l = torch.nn.functional.cross_entropy(lo[:, :-1].float().flatten(0, 1), y[:, 1:].flatten(),
                                               ignore_index=-100, reduction="sum")
@@ -87,8 +89,14 @@ def read(path):
     return [json.loads(l) for l in open(path, encoding="utf-8")]
 
 
+def rank_world():
+    return (dist.get_rank(), dist.get_world_size()) if dist.is_initialized() else (0, 1)
+
+
 def train(a):
+    """Single GPU, or DDP under torchrun (each rank takes every world-th batch; effective batch = bs*accum*world)."""
     from peft import LoraConfig, PeftModel, get_peft_model
+    rank, world = rank_world()
     torch.manual_seed(a.seed)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -107,9 +115,10 @@ def train(a):
     params = [p for p in m.parameters() if p.requires_grad]
     for p in params:
         p.data = p.data.float()
+    net = torch.nn.parallel.DistributedDataParallel(m, device_ids=[rank] if DEV == "cuda" else None) if world > 1 else m
     opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.0)
-    scaler = torch.amp.GradScaler("cuda")
-    per_epoch = math.ceil(math.ceil(len(data) / a.bs) / a.accum)
+    scaler = torch.amp.GradScaler(DEV, enabled=DEV == "cuda")
+    per_epoch = math.ceil(len(data) / a.bs / world / a.accum)
     total = max(1, int(per_epoch * a.epochs))
     warm = max(1, int(0.03 * total))
     sched = torch.optim.lr_scheduler.LambdaLR(
@@ -119,22 +128,25 @@ def train(a):
         st = torch.load(done[-1])
         opt.load_state_dict(st["opt"]), scaler.load_state_dict(st["scaler"]), sched.load_state_dict(st["sched"])
         start = st["epoch"]
-    logf = open(out / "log.jsonl", "a")
+    logf = open(out / "log.jsonl", "a") if rank == 0 else None
 
     def log(**k):
-        print(k, flush=True)
-        logf.write(json.dumps(k) + "\n"), logf.flush()
+        if rank == 0:
+            print(k, flush=True)
+            logf.write(json.dumps(k) + "\n"), logf.flush()
 
-    log(config=vars(a), n_train=len(data), trainable=sum(p.numel() for p in params), steps=total,
+    log(config=vars(a), world=world, n_train=len(data), trainable=sum(p.numel() for p in params), steps=total,
         truncated=sum(y[-1] != tok.eos_token_id for _, y in data))
-    t0, step, m = time.time(), start * per_epoch, m.train()
+    t0, step, stopped = time.time(), start * per_epoch, False
+    net.train()
     for ep in range(start, math.ceil(a.epochs)):
-        bl = batches(data, a.bs, random.Random(a.seed + ep))
+        bl = batches(data, a.bs, random.Random(a.seed + ep))  # same list on every rank
+        bl = bl[:len(bl) - len(bl) % world][rank::world]
         run, k = 0.0, 0
         for bi, b in enumerate(bl):
-            x, mask, y = (t.cuda() for t in pad([data[i] for i in b], tok.pad_token_id))
-            with torch.autocast("cuda", dtype=torch.float16):
-                loss = m(input_ids=x, attention_mask=mask, labels=y).loss
+            x, mask, y = (t.to(DEV) for t in pad([data[i] for i in b], tok.pad_token_id))
+            with torch.autocast(DEV, dtype=torch.float16, enabled=DEV == "cuda"):
+                loss = net(input_ids=x, attention_mask=mask, labels=y).loss
             scaler.scale(loss / a.accum).backward()
             run, k = run + loss.item(), k + 1
             if (bi + 1) % a.accum == 0 or bi + 1 == len(bl):
@@ -145,20 +157,34 @@ def train(a):
                 if step % 25 == 0:
                     log(step=step, epoch=round(ep + (bi + 1) / len(bl), 3), loss=round(run / k, 4),
                         lr=sched.get_last_lr()[0], s=round(time.time() - t0), scale=scaler.get_scale(),
-                        peak_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2))
+                        peak_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2) if DEV == "cuda" else 0)
                     run, k = 0.0, 0
-                if step >= total or (a.max_steps and step >= a.max_steps) or (a.stop_at and time.time() > a.stop_at):
+                # every rank must agree on stopping, or DDP hangs
+                stop = torch.tensor(float(step >= total or (a.max_steps and step >= a.max_steps)
+                                          or (a.stop_at and time.time() > a.stop_at)), device=DEV)
+                if world > 1:
+                    dist.all_reduce(stop, op=dist.ReduceOp.MAX)
+                if stop.item():
+                    stopped = bi + 1 < len(bl) and not (a.max_steps and step >= a.max_steps)
                     break
-        stopped = a.stop_at and time.time() > a.stop_at and bi + 1 < len(bl)
         d = out / (f"epoch{ep + 1}" + ("_partial" if stopped else ""))
-        m.save_pretrained(d)
-        torch.save({"opt": opt.state_dict(), "scaler": scaler.state_dict(), "sched": sched.state_dict(),
-                    "epoch": ep + 1}, d / "state.pt")
-        log(epoch_done=ep + 1, dev_loss=round(nll(m, tok, dev)[0], 4) if dev else None, s=round(time.time() - t0),
-            peak_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2))
-        if (a.max_steps and step >= a.max_steps) or stopped:
+        if rank == 0:
+            m.save_pretrained(d)
+            torch.save({"opt": opt.state_dict(), "scaler": scaler.state_dict(), "sched": sched.state_dict(),
+                        "epoch": ep + 1}, d / "state.pt")
+            try:  # a failed diagnostic must never cost the saved adapter
+                dl = round(nll(m, tok, dev)[0], 4) if dev else None
+            except torch.OutOfMemoryError:
+                dl = "OOM"
+            m.train()
+            log(epoch_done=ep + 1, dev_loss=dl, s=round(time.time() - t0),
+                peak_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2) if DEV == "cuda" else 0)
+        if world > 1:
+            dist.barrier()
+        if stopped or (a.max_steps and step >= a.max_steps):
             log(stopped_early=bool(stopped), step=step)
             break
+    return m, tok
 
 
 @torch.no_grad()
@@ -170,7 +196,7 @@ def generate(m, tok, rows, style="plain", bs=64, max_new=256, **kw):
     out, t0 = {}, time.time()
     for i in range(0, len(order), bs):
         b = order[i:i + bs]
-        enc = tok([prompt_for(r, style) for r in b], return_tensors="pt", padding=True).to("cuda")
+        enc = tok([prompt_for(r, style) for r in b], return_tensors="pt", padding=True).to(DEV)
         g = m.generate(**enc, max_new_tokens=max_new, pad_token_id=tok.pad_token_id, use_cache=True, **kw)
         txt = tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True,
                                clean_up_tokenization_spaces=False)  # default cleanup eats real spaces before . ? !
