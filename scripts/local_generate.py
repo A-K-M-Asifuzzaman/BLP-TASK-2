@@ -18,7 +18,8 @@ p = argparse.ArgumentParser()
 p.add_argument("--adapter", required=True)
 p.add_argument("--split", required=True)
 p.add_argument("--out", required=True)
-p.add_argument("--no-repeat", type=int, default=0)
+p.add_argument("--no-repeat", type=int, default=0, help="HF no_repeat_ngram_size (also counts the prompt)")
+p.add_argument("--answer-no-repeat", type=int, default=0, help="n-gram ban inside the generated answer only")
 p.add_argument("--bs", type=int, default=48)
 p.add_argument("--name", default="titulm-3b-lora-2A-bn")
 p.add_argument("--sample", type=int, default=0, help="random subset (seed 0) for the Mac-vs-T4 parity check")
@@ -42,9 +43,9 @@ def write_partial(path, rows, ans, name):
 
 kw = {"do_sample": False, **({"no_repeat_ngram_size": a.no_repeat} if a.no_repeat else {})}
 t = time.time()
-g = lm.generate(m, tok, rows, bs=a.bs, max_new=160, **kw)  # 160 = the Kaggle M01 setting
+g = lm.generate(m, tok, rows, bs=a.bs, max_new=160, answer_no_repeat=a.answer_no_repeat, **kw)  # 160 = the Kaggle M01 setting
 (lm.write_task if not a.sample else write_partial)(a.out, rows, {k: v[0] for k, v in g.items()}, a.name)
-json.dump({"adapter": a.adapter, "split": a.split, "device": "mps", "decoding": kw, "max_new_tokens": 160, "bs": a.bs,
+json.dump({"adapter": a.adapter, "split": a.split, "device": "mps", "decoding": {**kw, "answer_no_repeat": a.answer_no_repeat}, "max_new_tokens": 160, "bs": a.bs,
            "seconds": round(time.time() - t), "torch": torch.__version__},
           open(a.out.replace(".jsonl", ".meta.json"), "w"), indent=1)
 print("done", a.out, round(time.time() - t), "s")

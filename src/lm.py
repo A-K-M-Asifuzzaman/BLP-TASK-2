@@ -187,8 +187,26 @@ def train(a):
     return m, tok
 
 
+class NoRepeatInAnswer:
+    """Ban any token that would repeat an n-gram already present in the generated answer.
+    Unlike HF's no_repeat_ngram_size it ignores the prompt, so restating words of the question stays possible."""
+
+    def __init__(self, n, prompt_len):
+        self.n, self.p = n, prompt_len
+
+    def __call__(self, input_ids, scores):
+        for b, row in enumerate(input_ids[:, self.p:].tolist()):
+            if len(row) < self.n:
+                continue
+            prefix = tuple(row[-(self.n - 1):])
+            banned = {row[i + self.n - 1] for i in range(len(row) - self.n + 1) if tuple(row[i:i + self.n - 1]) == prefix}
+            if banned:
+                scores[b, list(banned)] = -float("inf")
+        return scores
+
+
 @torch.no_grad()
-def generate(m, tok, rows, style="plain", bs=64, max_new=256, **kw):
+def generate(m, tok, rows, style="plain", bs=64, max_new=256, answer_no_repeat=0, **kw):
     """{id: [answers]}; num_return_sequences > 1 returns several. Longest prompts first (OOM shows at once)."""
     m.eval()
     tok.padding_side = "left"
@@ -197,6 +215,9 @@ def generate(m, tok, rows, style="plain", bs=64, max_new=256, **kw):
     for i in range(0, len(order), bs):
         b = order[i:i + bs]
         enc = tok([prompt_for(r, style) for r in b], return_tensors="pt", padding=True).to(DEV)
+        if answer_no_repeat:
+            from transformers import LogitsProcessorList
+            kw["logits_processor"] = LogitsProcessorList([NoRepeatInAnswer(answer_no_repeat, enc["input_ids"].shape[1])])
         g = m.generate(**enc, max_new_tokens=max_new, pad_token_id=tok.pad_token_id, use_cache=True, **kw)
         txt = tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True,
                                clean_up_tokenization_spaces=False)  # default cleanup eats real spaces before . ? !

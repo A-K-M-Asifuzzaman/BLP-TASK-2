@@ -69,3 +69,23 @@ def test_submission_roundtrip_and_checker_rejects_bad_files(tmp_path):
 
 def test_script_check():
     assert ev.script_ok("ঢাকা বাংলাদেশের রাজধানী", "bn") and not ev.script_ok("Dhaka is the capital", "bn")
+
+
+def test_make_submission_rejects_incomplete(tmp_path):
+    good = tmp_path / "p.jsonl"
+    lm.write_task(good, DEV, {r["id"]: "ঢাকা" for r in DEV}, "m")
+    run = lambda pred: subprocess.run([sys.executable, ROOT / "scripts/make_submission.py", "--pred", pred,  # noqa: E731
+                                       "--questions", ROOT / "data/dev.jsonl", "--out", tmp_path / "o"], capture_output=True)
+    assert run(good).returncode == 0 and (tmp_path / "o/task.zip").exists()
+    bad = tmp_path / "bad.jsonl"
+    bad.write_text("".join(good.read_text().splitlines(keepends=True)[1:]))
+    assert run(bad).returncode != 0
+
+
+def test_no_repeat_in_answer_ignores_prompt():
+    import torch
+    proc = lm.NoRepeatInAnswer(3, prompt_len=3)
+    ids = torch.tensor([[5, 6, 7, 5, 6, 9, 5, 6]])  # prompt 5 6 7 | answer 5 6 9 5 6
+    s = proc(ids, torch.zeros(1, 12))
+    assert s[0, 9] == -float("inf") and s[0, 7] == 0  # "5 6 9" seen in the answer; "5 6 7" only in the prompt
+    assert (proc(torch.tensor([[5, 6, 7, 5, 6]]), torch.zeros(1, 12)) == 0).all()  # "5 6" never continued in the answer
