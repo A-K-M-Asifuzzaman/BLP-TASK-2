@@ -6,7 +6,7 @@ influence conditions or selection. (The Kaggle log does contain them, because th
 
 | # | Check | GO requires | Why |
 |---|---|---|---|
-| 1 | Revisions | code commit `beeb4d6`, adapter SHA-256, model revision, decoding settings and the 160 question ids all as registered | same experiment as pre-registered |
+| 1 | Revisions | code commit `4ec1362`, adapter SHA-256, model revision, decoding settings and the 160 question ids all as registered | same experiment as pre-registered |
 | 2 | Completeness | all 5 conditions and the E0 control complete on 160 questions, scoring files present, no budget stop | the whole path works on Kaggle |
 | 3 | Baseline integrity | at least 90% of C0 answers identical to frozen System C (Mac) | shows the adapter, prompt and evidence are right; an earlier Mac/T4 check gave 97% (233 of 240) |
 | 4 | Memory | peak allocated + 1.4 GB is at most 13.5 GB on each T4 (14.6 GB usable) | the full run has a 395-token prompt, the pilot at most 209; at 64 beams that adds about 1.4 GB of cache |
@@ -21,3 +21,10 @@ would be a selection.
 condition or value may be changed. The owner decides.
 
 The full run starts only after the owner accepts the recommendation.
+
+## Change log
+
+- **2026-12-23, before any pilot run:** the pinned code moved from `beeb4d6` to `4ec1362`. CI showed that the two
+  parallel scoring processes could both download the METEOR word lists and read a half-written file, which would have
+  stopped the run after the GPU work was done. Setup now fetches them once. This is the only change to the script;
+  conditions, prompts, decoding, scoring and the six checks are unchanged.

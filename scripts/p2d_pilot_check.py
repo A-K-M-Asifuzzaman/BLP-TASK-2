@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "notebooks/kaggle"), str(ROOT / "src")]
-COMMIT, REVISION = "beeb4d69aae13a519165bc50e5c7e626598fe6ad", "ce14af760eff9f6eeed2c44d35266e2e038b688a"
+COMMIT, REVISION = "4ec136260945e56e78fbbe837b13287100a26b6a", "ce14af760eff9f6eeed2c44d35266e2e038b688a"
 FULL_N, PILOT_N, BUDGET, MARGIN, MEM_EXTRA, MEM_MAX, CHARGE_MAX = 1883, 160, 9000, 0.85, 1.4, 13.5, 6.0
 
 
