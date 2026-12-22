@@ -10,13 +10,12 @@ methods. None of them is claimed as a contribution.
 | # | Claim | Evidence | Status |
 |---|---|---|---|
 | 1 | In MultiNativQA-bn, train/test "overlap" is mostly lexical. Only about 6% of dev and dev-test items have a near-identical answer in train, and the copy baseline's whole BERTScore advantage sits in those items plus the "related answer" items. | `OVERLAP_AND_LEAKAGE.md`; holds on dev and dev-test | measured; one caveat: the slices are defined by retrieved-answer similarity |
-| 2 | Retrieving 2 train QA pairs into the prompt of a fine-tuned 3B model raises BERTScore F1 by +0.03 on dev, and by +0.02 on items with **no** close train question. It needs relevant evidence: shuffled context gives nothing. | §2 of RESULTS.md | measured on dev; dev-test in §5 |
+| 2 | Retrieving 2 train QA pairs into the prompt of a fine-tuned 3B model raises BERTScore F1 by +0.03 on dev, and by +0.02 on items with **no** close train question. It needs relevant evidence: shuffled context gives nothing. | §2 of RESULTS.md | measured on dev and replicated on dev-test (C - A +0.032; none +0.021) |
 | 3 | Fine-tuning on a leakage-safe retrieval format adds nothing over prompting with retrieval. | P3 failed | measured (one seed, one epoch, K=2) |
 | 4 | BERTScore misranks systems on factuality. The copy baseline has the lowest BERTScore on no-overlap items but ties the best system on factual correctness; retrieval's factual gain (+0.25) is far larger, relatively, than its BERTScore gain. | §4 of RESULTS.md | **provisional**: Claude labels, n = 60, needs human validation |
 | 5 | A Hugging Face decoding default (`no_repeat_ngram_size` counting the prompt) silently corrupts Bangla answers; an answer-only ban fixes loops significantly. | Phase 2A | measured |
 
-**Assessment.** Claims 1-3 together answer the research question with measured evidence, on dev and (once it lands)
-dev-test:
+**Assessment.** Claims 1-3 together answer the research question with measured evidence, on dev and dev-test:
 - retrieval helps beyond duplicated answers;
 - the gain needs relevant evidence;
 - copying only "wins" where the answer is duplicated.

@@ -109,7 +109,23 @@ construction, copies always.
 **Selection rule:** the higher dev F1 of C and D, provided it passes P1. That is C (dev 0.5441). The decision was
 committed in `e065b3e` before any dev-test generation.
 
-DEVTEST_PLACEHOLDER
+Generation: 3,504 s on the Mac, batch 16. Scored once.
+
+| System | Dev-test BERTScore F1 | ROUGE-L | Script fidelity | Exact (123) | Near (1,217) | None (2,327) |
+|---|---|---|---|---|---|---|
+| Organisers' mT5-base (reported in the official README; not run by us) | 0.5081 | 0.1738 | n/a | | | |
+| A: I1b (Phase 2A) | 0.4948 | 0.1565 | 0.9918 | 0.512 | 0.502 | 0.490 |
+| B: copy nearest train answer (control) | 0.5232 | 0.2176 | 0.9896 | 0.714 | 0.576 | 0.485 |
+| **C: I1b + retrieved pairs** | **0.5271** | 0.2051 | 0.9905 | 0.632 | 0.548 | 0.511 |
+
+Paired comparisons:
+- **C - A:** +0.0323 [0.0280, 0.0365]. Exact +0.120, near +0.046, **none +0.0207 [0.0158, 0.0257]**. Replicates the dev
+  result (+0.0315; none +0.0201).
+- **C - B:** +0.0039 [-0.0015, 0.0090], not significant. Exact -0.081, near -0.028, none **+0.0252 [0.0195, 0.0312]**.
+
+On dev-test, C ties the copy control overall: it loses where train holds the answer and wins where it does not. Against
+the organisers' reported baseline the difference is +0.019. That is not a paired test (we do not have their outputs).
+The public development leaderboard top (0.5837, read 2026-12-22) remains well above C. **Nothing was uploaded to EvalAI.**
 
 ## 6. Deviations from the pre-registration
 
