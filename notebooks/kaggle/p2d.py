@@ -66,6 +66,8 @@ def setup():
         q = shlex.quote(str(ext))
         sh(f"git clone -q https://github.com/AridHasan/blp27_task2 {q} && git -C {q} checkout -q de491fe8c00a0e41eaad208e9d39a6c39b483f6f")
     py(P / "scripts/prepare_data.py")  # verifies SHA-256 of train/dev/dev_test against the manifest
+    # fetch the METEOR word lists once: two parallel scorers downloading them at the same time read a half-written zip
+    py("-c", f"import sys; sys.path.insert(0, {str(ext)!r}); from scorer.lexical_metrics import lexical_scores; lexical_scores(['ক খ'], ['ক খ'])")
     sh("pip uninstall -y -q torchao || true")  # the image's torchao blocks peft import
     sh(f"pip freeze > {shlex.quote(str(OUTD / 'pip_freeze.txt'))}")
 
