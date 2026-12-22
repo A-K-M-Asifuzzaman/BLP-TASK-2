@@ -28,3 +28,8 @@ The full run starts only after the owner accepts the recommendation.
   parallel scoring processes could both download the METEOR word lists and read a half-written file, which would have
   stopped the run after the GPU work was done. Setup now fetches them once. This is the only change to the script;
   conditions, prompts, decoding, scoring and the six checks are unchanged.
+- **2026-12-23, before any pilot run:** the notebook around the pinned script now stops at once if the accelerator is not
+  T4 x2 or if too little quota is left, and it records the start time, wall time, GPUs and the quota typed in by the
+  collaborator. The pinned code, conditions and six checks are unchanged. **Check 6** uses the collaborator's own reading of
+  the quota afterwards if there is one; otherwise it uses a cautious estimate (quota before, minus twice the wall time),
+  which is labelled as an estimate in the report.

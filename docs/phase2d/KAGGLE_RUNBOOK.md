@@ -18,58 +18,44 @@ settings, and scores them with the official metric. Details are in `docs/phase2d
 
 Kaggle charges a T4 × 2 session at about twice its wall time.
 
-## The package to send (owner)
+## How a run works (no file transfers)
 
-**There is one valid pilot package:** `handoff/phase2d_pilot.zip` on the owner's machine (gitignored: it holds model
-weights). It contains the adapter with its licence, the pinned notebook, `START_HERE.md`, `RUN_REPORT.txt` and checksums.
+| Step | Who | What |
+|---|---|---|
+| 1 | script, owner's login | `python scripts/p2d_remote.py publish`: private model dataset, shared read-only with the collaborator; private notebook with the dataset attached. Kaggle runs it once **on CPU** as a set-up test (no GPU quota) |
+| 2 | owner, once | On the notebook's page: **Share** -> add the collaborator's username -> *can view*. Kaggle's command-line tool cannot do this |
+| 3 | **collaborator** | The five steps below |
+| 4 | script, owner's login | `python scripts/p2d_remote.py watch`: waits for the shared copy to finish, downloads output and log, runs the six pilot checks without showing scores |
 
-| | Value |
-|---|---|
-| Bundle SHA-256 | `3f8b51c716e76c0e2a77e820dddaeb775ee93fbfa4d7fec5b763b8c6a158dc83` |
-| Notebook's pinned code | `4ec136260945e56e78fbbe837b13287100a26b6a` |
-| Adapter SHA-256 (the script refuses any other) | `ddc1b248714c7febbf9c6212b1044611fca5613b0099fd898f354c75e440b3d2` |
+**Why step 3 cannot be automated.** Kaggle's terms do not allow sharing an account or password, so nobody and nothing else
+may start a run on the collaborator's account. Reading a notebook that its author has shared with you is a normal Kaggle
+feature.
 
-**Obsolete, do not use:** every earlier copy, including the bundle with SHA-256 `3cf9a37a...` and any notebook pinned to
-`beeb4d6` or `23544cf`. The `beeb4d6` version can stop after the GPU work is done (`PILOT_GO_NO_GO.md`, change log);
-`23544cf` is an older draft. The pilot check rejects output from both.
+## Each run (collaborator, about 3 minutes)
 
-- **Send it privately,** for example through a cloud-drive file shared only with the collaborator's own address (never
-  "anyone with the link"), and remove the access after the pilot. In person, AirDrop or a USB stick works too. Do not attach
-  it to a GitHub issue, PR or release: this repository is public.
-- `scripts/make_handoff.py` built it. It refuses to replace the bundle without `--force`, because a rebuild changes the
-  checksum.
+In your own browser, signed in as yourself. Never send anyone a password or an API key.
 
-## Each run (collaborator)
-
-**For the pilot, follow `START_HERE.md` in the package;** it is the complete version of these steps. This summary also covers
-the full run.
-
-1. On kaggle.com: **Create → New Notebook → File → Import Notebook**, and choose `p2d_collaborator.ipynb`.
-2. In the right panel, set:
-   - **Accelerator:** GPU T4 × 2. Not P100: this torch build does not support it.
-   - **Internet:** On. Kaggle requires a phone-verified account for this.
-3. Under **Add Input**, add the adapter dataset.
-4. **Write down your remaining GPU hours** (shown under Settings or in the editor) before you start.
-5. In the first code cell, leave `MODE = "pilot"`, or set `MODE = "full"` once the owner has approved the full run.
+1. Open the notebook link you received and choose **Copy & Edit**.
+2. In the right-hand panel: Accelerator **GPU T4 x2**, Internet **On** (needs a phone-verified account). The model file must be
+   listed under *Input*.
+3. In the first code cell, replace `None` in `QUOTA_BEFORE = None` with your remaining GPU hours, shown in the same panel.
    Change nothing else.
-6. Click **Save Version → Save & Run All (Commit) → Save**. This runs in the background and stops by itself. Please do
-   **not** use an interactive session for the full run: it keeps charging GPU time until you stop it.
-7. When the version finishes, open it:
-   - **Output** tab: download `p2d_pilot.zip` (or `p2d_full.zip`);
-   - **Logs:** download them.
-8. **Write down your remaining GPU hours again.**
-9. **Send the owner** the zip, the log, and the two quota readings. The output holds no reference answers and no
-   credentials.
+4. **Save Version -> Save & Run All (Commit) -> Save.** You can close the browser.
+5. **Share** your copy: add the study owner's username, *can view*. Keep it private otherwise.
 
-**If something fails:**
-- Send the log. Do not retry with other settings.
-- If the run stops at its time limit, the completed settings are kept and the rest are marked *not run*. That is
-  expected behaviour, not an error.
+The notebook stops within seconds, before using noticeable quota, if the GPU type is wrong or too little quota is left. If it
+fails later, please do not run it again: the owner can see the log.
+
+**Fallback without sharing:** `handoff/phase2d_pilot.zip` (owner's machine, SHA-256
+`3f8b51c716e76c0e2a77e820dddaeb775ee93fbfa4d7fec5b763b8c6a158dc83`) holds the same model and pinned code
+(`4ec136260945e56e78fbbe837b13287100a26b6a`) with its own `START_HERE.md`. Every bundle or notebook pinned to `beeb4d6` or
+`23544cf` is obsolete; the pilot check rejects their output.
 
 ## After each run (owner)
 
+`p2d_remote.py watch` has already unpacked the output. For the full run, then:
+
 ```
-mkdir -p results/phase2d/kaggle && unzip p2d_full.zip -d results/phase2d/kaggle/
 python scripts/p2d_report.py results/phase2d/kaggle/p2d_full
 ```
 
@@ -85,7 +71,7 @@ Use `notebooks/kaggle/final_test_collaborator.ipynb` after the organisers releas
 owner has given the go-ahead. The preparation and steps are the same, plus one extra input: a dataset holding the official
 Bangla test file. Set `INPUT` to its path. Estimate: 10-20 minutes wall time, 0.4-0.7 GPU-h. See `docs/FINAL_SYSTEM.md`.
 
-## Pilot check (owner)
+## Pilot check by hand (only for the fallback bundle)
 
 - When the pilot comes back (do not open the log or the `.json` score files; the check reads them without showing scores):
   ```
@@ -93,5 +79,5 @@ Bangla test file. Set `INPUT` to its path. Estimate: 10-20 minutes wall time, 0.
   python scripts/p2d_pilot_check.py results/phase2d/kaggle/p2d_pilot --log <log> --quota-before <h> --quota-after <h>
   ```
   This applies `PILOT_GO_NO_GO.md`, projects the cost of the full run and shows no scores.
-- **After an accepted GO**, the full run uses the same notebook, the same dataset and the same settings, with
-  `MODE = "full"` in the first code cell. Nothing else changes. At least 6 GPU-hours must be left.
+- **After an accepted GO**, the owner publishes the same notebook with `MODE = "full"` and the collaborator repeats the five
+  steps. Nothing else changes. The notebook requires at least 6 GPU-hours.

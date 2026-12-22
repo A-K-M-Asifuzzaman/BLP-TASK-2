@@ -3,6 +3,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -159,3 +161,57 @@ def test_numbers_in_the_paper_text_match_the_results():
             "F-C twin": sg(c["pairs"]["F-C"]["none&semantic=twin"]["diff"]), "post hoc": ci(post)}
     missing = {k: v for k, v in want.items() if v not in tex}
     assert not missing, missing
+
+
+def test_fetch_a_shared_copy_and_run_the_pilot_check(tmp_path, monkeypatch, capsys):
+    """p2d_remote.fetch with a faked CLI: finds the copy, unpacks it, reads quota from the run report, applies the six checks"""
+    import shutil
+
+    import p2d_remote as pr
+    src = tmp_path / "src/p2d_pilot"
+    src.mkdir(parents=True)
+    fake_pilot(src)
+    log = (src / "k.log").read_text()
+    (src / "k.log").unlink()
+    z = shutil.make_archive(str(tmp_path / "p2d_pilot"), "zip", tmp_path / "src", "p2d_pilot")
+    rep = {"mode": "pilot", "setup_test_only": False, "quota_before_h": 28.5, "wall_s": 1500}
+
+    def cli(*a, **kw):
+        if a[1] == "list":
+            return "Warning: x\nref,title,author\nme/blp-phase-2d-decoding-run,t,me\nfriend/copy,t,f"
+        if a[1] == "status":
+            return 'friend/copy has status "KernelWorkerStatus.COMPLETE"'
+        d = Path(a[a.index("-p") + 1])
+        shutil.copy(z, d)
+        (d / "run_report.json").write_text(json.dumps(rep))
+        (d / "copy.log").write_text(log)
+        return ""
+    monkeypatch.setattr(pr, "k", cli)
+    monkeypatch.setattr(pr.ka, "verify", lambda a: "me")
+    monkeypatch.setattr(pr.ka, "accounts", lambda: {"secondary": {"username": "friend"}})
+    scripts = [pr.ROOT / "data", pr.ROOT / "results/phase2b"]
+    root = tmp_path / "root"
+    (root / "results").mkdir(parents=True)
+    (root / "data").symlink_to(scripts[0]), (root / "results/phase2b").symlink_to(scripts[1])
+    monkeypatch.setattr(pr, "ROOT", root)
+    pr.watch()  # finds the copy, sees it is complete, fetches it
+    r = json.loads((root / "results/phase2d/kaggle/p2d_pilot/pilot_check.json").read_text())
+    assert r["recommendation"] == "GO", r["checks"]
+    assert r["measured"]["quota_after_h"] == round(28.5 - 3000 / 3600, 2) and "estimate" in r["measured"]["quota_after_is"]
+    assert "0.123456" not in capsys.readouterr().out
+    rep["setup_test_only"] = True
+    with pytest.raises(SystemExit):
+        pr.fetch("friend/copy")
+
+
+def test_notebook_stops_early_on_wrong_gpu_or_quota():
+    cells = ["".join(c["source"]) for c in json.load(open(ROOT / "notebooks/kaggle/p2d_collaborator.ipynb"))["cells"] if c["cell_type"] == "code"]
+    from p2d_pilot_check import COMMIT
+    assert COMMIT in cells[0] and 'MODE = "pilot"' in cells[0]
+    guard = cells[1][cells[1].index("if GPUS:"):]
+    t4 = ["Tesla T4, 15360 MiB"] * 2
+    for gpus, q in ((["Tesla P100"], 20), (t4[:1], 20), (t4, None), (t4, 1.5)):
+        with pytest.raises(AssertionError):
+            exec(guard, {"GPUS": gpus, "QUOTA_BEFORE": q, "MIN_QUOTA": 2})
+    exec(guard, {"GPUS": t4, "QUOTA_BEFORE": 2, "MIN_QUOTA": 2})
+    exec(guard, {"GPUS": [], "QUOTA_BEFORE": None, "MIN_QUOTA": 2})

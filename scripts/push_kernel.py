@@ -30,7 +30,7 @@ def setup():
 a = argparse.ArgumentParser()
 a.add_argument("script"), a.add_argument("--timeout", default="1100"), a.add_argument("--dry", action="store_true")
 a.add_argument("--accelerator", default="NvidiaTeslaT4"), a.add_argument("--kernel-source", action="append", default=[])
-a.add_argument("--account", required=True, help="Kaggle account alias (scripts/kaggle_account.py); never implicit")
+a.add_argument("--account", required=True, choices=["primary"], help="the owner's own account; collaborators launch their own runs")
 a.add_argument("--project", required=True, choices=["BLP"], help="ledger project; other projects use their own repos")
 a.add_argument("--authorized-by", required=True, help="the approval this GPU run is charged against, e.g. 'Phase 2B 2.0 GPU-h'")
 a.add_argument("--slug", help="kernel slug suffix (default: script name)"), a.add_argument("--env", action="append", default=[],

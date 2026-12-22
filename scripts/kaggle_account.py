@@ -1,15 +1,10 @@
-"""Explicit, isolated Kaggle accounts. No credential is ever stored in the repo or printed.
+"""The owner's own Kaggle login, for the owner's own runs. No credential is ever stored in the repo or printed.
 
-Account registry, outside the repo (directory 0700, files 0600):
-  ~/.config/kaggle-accounts/accounts.json   {"primary": {"username": "..."}, "secondary": {"username": "..."}}
-  ~/.config/kaggle-accounts/<alias>/kaggle.json   that account's legacy API key (not needed for primary)
+Only the alias "primary" works: the CLI's normal login (~/.kaggle/access_token). A collaborator's account is never
+operated from here. They sign in and launch notebooks themselves, in their own browser (docs/KAGGLE_ACCOUNTS.md).
+Registry, outside the repo: ~/.config/kaggle-accounts/accounts.json   {"primary": {"username": "..."}}
 
-primary   = the CLI's normal login (~/.kaggle/access_token).
-other     = the CLI runs with HOME and KAGGLE_CONFIG_DIR set to the account's own directory, so the primary's
-            ~/.kaggle/access_token (which the CLI always tries first) is invisible to it.
-Every call names its account; the authenticated username is checked against the registry before anything is pushed.
-
-    python scripts/kaggle_account.py check secondary     # read-only: authenticated username + GPU quota
+    python scripts/kaggle_account.py check primary     # read-only: authenticated username + GPU quota
 """
 import json
 import os
@@ -28,15 +23,9 @@ def accounts():
 
 
 def env(alias):
-    if alias not in accounts():
-        raise SystemExit(f"unknown Kaggle account alias {alias!r}; known: {sorted(accounts())}")
-    e = {k: v for k, v in os.environ.items() if not k.startswith("KAGGLE_")}  # no inherited token or config dir
     if alias != "primary":
-        d = REG / alias
-        if (d / ".kaggle").exists():
-            raise SystemExit(f"{d}/.kaggle must not exist (it would shadow the isolated key)")
-        e |= {"HOME": str(d), "KAGGLE_CONFIG_DIR": str(d)}
-    return e
+        raise SystemExit(f"refusing account {alias!r}: only the owner's own account is used here; collaborators launch their own runs")
+    return {k: v for k, v in os.environ.items() if not k.startswith("KAGGLE_")}  # no inherited token or config dir
 
 
 def run(alias, args, check=True):

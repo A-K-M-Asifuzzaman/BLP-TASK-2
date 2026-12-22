@@ -1,6 +1,6 @@
 """Download a finished kernel's outputs and print its log without HTTP/progress noise.
 
-    python scripts/kernel_log.py <slug> --account primary|secondary
+    python scripts/kernel_log.py <slug> --account primary
 """
 import json
 import re

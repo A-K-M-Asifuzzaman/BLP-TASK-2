@@ -37,19 +37,10 @@ def test_rag2c_contexts_are_train_only_question_ranked_and_reproduce_c():
         assert all(lm.prompt_for({**r, "answer": ""}, "rag4") == lm.prompt_for(r, "rag4") for r in rows[:50])
 
 
-def test_kaggle_env_isolates_secondary(tmp_path, monkeypatch):
+def test_kaggle_tools_refuse_any_account_but_the_owners(monkeypatch):
     import kaggle_account as ka
-    reg = tmp_path / "reg"
-    (reg / "secondary").mkdir(parents=True)
-    (reg / "accounts.json").write_text('{"primary": {"username": "p"}, "secondary": {"username": "s"}}')
-    monkeypatch.setattr(ka, "REG", reg)
     monkeypatch.setenv("KAGGLE_KEY", "x")
-    e = ka.env("secondary")
-    assert e["HOME"] == str(reg / "secondary") and "KAGGLE_KEY" not in e
     assert "KAGGLE_KEY" not in ka.env("primary")
-    (reg / "secondary/.kaggle").mkdir()
-    try:
-        ka.env("secondary")
-        raise AssertionError("shadowing .kaggle not refused")
-    except SystemExit:
-        pass
+    for alias in ("secondary", "collaborator", ""):
+        with pytest.raises(SystemExit):
+            ka.env(alias)
