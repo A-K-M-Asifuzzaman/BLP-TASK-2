@@ -18,8 +18,10 @@ NPROC = "1" if TEST else "2"
 if "LOCAL_RANK" not in os.environ:  # kernel entry: setup, contexts, then torchrun
     if not TEST:
         setup()  # noqa: F821
-    r = subprocess.run([sys.executable, f"{P}/scripts/build_rag.py", "--ctx-only"], capture_output=True, text=True, check=True)
-    print("contexts built", r.stdout.strip().splitlines()[-1], flush=True)  # sha256 must equal the local build
+    r = subprocess.run([sys.executable, f"{P}/scripts/build_rag.py", "--from-config"], capture_output=True, text=True, check=True)
+    got = json.loads(r.stdout.strip().splitlines()[-1])["train"]
+    print("train contexts sha256", got, flush=True)
+    assert got == os.environ.get("TRAIN_SHA", got), "train contexts differ from the audited local build"
     mon = None if TEST else subprocess.Popen("nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader -l 30 >> "
                                              f"{W}/gpu_usage.csv", shell=True)
     tries = [("4", "4"), ("2", "8")] if MODE == "pilot" else [(os.environ["BS"], os.environ["ACCUM"])]
@@ -44,7 +46,7 @@ if lm.DEV == "cuda":
 dist.init_process_group("nccl" if lm.DEV == "cuda" else "gloo", timeout=datetime.timedelta(minutes=60))
 D = f"{P}/data/rag"
 out = f"{W}/p2b_{MODE}_{STYLE}_bs{os.environ['BS']}"
-args = ["train", "--out", out, "--train-file", f"{D}/train.jsonl", "--dev-file", f"{D}/dev.jsonl" if MODE == "full" else "",
+args = ["train", "--out", out, "--train-file", f"{D}/train.jsonl", "--dev-file", "",
         "--style", STYLE, "--epochs", "1", "--bs", os.environ["BS"], "--accum", os.environ["ACCUM"], "--max-len", "384",
         "--stop-at", str(T0 + float(os.environ.get("TRAIN_S", 45 * 60)))]
 if MODE == "pilot":

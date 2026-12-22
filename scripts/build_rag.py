@@ -51,7 +51,26 @@ def rowdot(A, ia, B, ib):
     return np.asarray(A[ia].multiply(B[ib]).sum(1)).ravel()
 
 
+CFG = ROOT / "configs/rag_train_ctx.json.gz"  # train contexts as row indices: Kaggle rebuilds the identical file
+
+
+def write_train(tr, ctx, sims):
+    import gzip
+    p = ROOT / "data/rag/train.jsonl"
+    p.parent.mkdir(exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        for i, r in enumerate(tr):
+            c = [[tr[j]["question"], tr[j]["answer"], round(x, 4)] for j, x in zip(ctx[i], sims[i])]
+            f.write(json.dumps({**r, "ctx": c, "ctx_ids": [tr[j]["id"] for j in ctx[i]]}, ensure_ascii=False) + "\n")
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
 def main():
+    if "--from-config" in sys.argv:  # Kaggle: rebuild exactly the audited train contexts
+        import gzip
+        c = json.loads(gzip.decompress(CFG.read_bytes()))
+        print(json.dumps({"train": write_train(load("train"), c["idx"], c["sim"])}))
+        return
     D = {s: load(s) for s in ("train", "dev", "dev_test")}
     tr = D["train"]
     Nq = {s: [norm(r["question"]) for r in D[s]] for s in D}
@@ -77,7 +96,10 @@ def main():
         assert keep, f"no context left for train row {i}"
         ctx.append(keep)
         sims[i] = ks
+    sims = [[round(x, 4) for x in sims[i]] for i in range(n)]
     ctx_of["train"] = (ctx, sims)
+    import gzip
+    CFG.write_bytes(gzip.compress(json.dumps({"idx": ctx, "sim": sims}).encode(), mtime=0))
     audit["train_candidates_dropped"] = dict(dropped)
     audit["train_rows_with_fewer_than_K"] = sum(len(c) < K for c in ctx)
 
@@ -89,7 +111,8 @@ def main():
 
     # ---- write
     hashes = {}
-    for s in ("train", "dev", "dev_test"):
+    hashes["train"] = write_train(tr, *ctx_of["train"])
+    for s in ("dev", "dev_test"):
         ctx, sims = ctx_of[s]
         p = out_dir / f"{s}.jsonl"
         with open(p, "w", encoding="utf-8") as f:
@@ -108,9 +131,6 @@ def main():
             f.write(json.dumps({**r, "ctx": o["ctx"], "ctx_ids": o["ctx_ids"]}, ensure_ascii=False) + "\n")
     hashes["dev_shuf"] = hashlib.sha256((out_dir / "dev_shuf.jsonl").read_bytes()).hexdigest()
     audit["sha256"] = hashes
-    if "--ctx-only" in sys.argv:  # Kaggle: contexts only (the audit needs the overlap flags from audit_data.py)
-        print(json.dumps(hashes))
-        return
 
     # ---- audit (references read here, after contexts are fixed)
     for s in ("train", "dev", "dev_test", "dev_shuf"):

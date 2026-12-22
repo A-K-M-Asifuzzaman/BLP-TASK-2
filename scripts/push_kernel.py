@@ -35,7 +35,7 @@ a.add_argument("--slug", help="kernel slug suffix (default: script name)"), a.ad
 a = a.parse_args()
 files = {str(f.relative_to(ROOT)): base64.b64encode(f.read_bytes()).decode()
          for f in [*ROOT.glob("src/*.py"), ROOT / "scripts/prepare_data.py", ROOT / "configs/data_manifest.json",
-                   ROOT / "scripts/build_rag.py", ROOT / "scripts/audit_data.py",
+                   ROOT / "scripts/build_rag.py", ROOT / "scripts/audit_data.py", ROOT / "configs/rag_train_ctx.json.gz",
                    (ROOT / a.script).resolve()]
          if not f.name.startswith("._")}
 slug = "blp27-2a-bn-" + (a.slug or Path(a.script).stem.replace("_", "-"))
