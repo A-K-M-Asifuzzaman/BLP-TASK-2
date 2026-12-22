@@ -1,0 +1,12 @@
+{
+ "A": {
+  "copied_share": 0.0223,
+  "f1_copied": 0.6336,
+  "f1_not_copied": 0.5098,
+  "ctx_has_ref_share": 0.1179,
+  "f1_ctx_has_ref": 0.5382,
+  "f1_ctx_lacks_ref": 0.5092,
+  "copied_share_when_ctx_has_ref": 0.0631,
+  "copied_share_when_ctx_lacks_ref": 0.0169
+ }
+}

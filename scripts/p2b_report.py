@@ -20,6 +20,10 @@ ov = json.load(open(ROOT / f"data/flags_{split}.json"))
 comp = json.load(open(ROOT / f"data/flags_comp_{split}.json"))
 slices = {"all": ids, **{f"overlap={c}": [i for i in ids if ov[i] == c] for c in ("exact", "near", "none")},
           **{f"comp={c}": [i for i in ids if comp[i] == c] for c in sorted(set(comp.values()))}}
+cr = ROOT / f"data/flags_ctxref_{split}.json"  # does the retrieved context contain a near-identical reference? (analysis)
+if cr.exists():
+    cr = json.load(open(cr))
+    slices |= {f"ctx={c}": [i for i in ids if cr[i] == c] for c in ("has_ref", "lacks_ref")}
 rng = np.random.default_rng(0)
 
 
@@ -45,4 +49,4 @@ for s, v in rep["slice_f1"].items():
 print("pairs (all / exact / near / none):")
 for k, v in rep["pairs"].items():
     print(f"  {k:10s}", *[f"{s.split('=')[-1]}: {v[s]['diff']:+.4f} {v[s]['ci95']}{'*' if v[s]['significant'] else ''}"
-                         for s in ("all", "overlap=exact", "overlap=near", "overlap=none") if s in v])
+                         for s in ("all", "overlap=exact", "overlap=near", "overlap=none", "ctx=lacks_ref") if s in v])
