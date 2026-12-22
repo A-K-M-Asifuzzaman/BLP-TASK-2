@@ -30,3 +30,5 @@ __pycache__/
 
 /submissions/
 /data/rag/
+/results/phase2b/review/sheet.csv
+/results/phase2b/review/key.json
