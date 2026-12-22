@@ -3,27 +3,47 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+env:
+  DATA_COMMIT: de491fe8c00a0e41eaad208e9d39a6c39b483f6f
 jobs:
-  test:
+  tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: {python-version: "3.12"}
       - name: Install (CPU torch; the rest pinned in requirements.txt)
         run: |
-          python -m pip install --upgrade pip
-          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
-          grep -v '^torch==' requirements.txt > /tmp/req.txt
-          pip install -r /tmp/req.txt
+          pip install -q torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -v '^torch==' requirements.txt > /tmp/req.txt && pip install -q -r /tmp/req.txt
       - name: Official data at the pinned commit (verified against configs/data_manifest.json)
         run: |
           git clone -q https://github.com/AridHasan/blp27_task2 external/blp27_task2
-          git -C external/blp27_task2 checkout -q de491fe8c00a0e41eaad208e9d39a6c39b483f6f
+          git -C external/blp27_task2 checkout -q $DATA_COMMIT
           python scripts/prepare_data.py
           python scripts/audit_data.py > /dev/null
           python scripts/build_rag.py > /dev/null
-      - name: Tests (gitignored heavy artefacts are skipped)
-        run: python -m pytest -q tests
+      - name: Tests (those needing gitignored heavy artefacts are skipped)
+        run: python -m pytest -q -rs tests
+
+  kaggle-smoke:  # the Phase 2D Kaggle script on a tiny random model, with the library versions of the Kaggle image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: {part: [pilot, predict]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Install Kaggle-image versions (CPU)
+        run: |
+          pip install -q torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers==5.17.0 peft==0.21.2 scikit-learn sentencepiece protobuf nltk
+          pip install -q bert-score==0.3.13 rouge-score==0.1.2 sacrebleu==2.6.0 'git+https://github.com/csebuetnlp/normalizer@d405944dde5ceeacb7c2fd3245ae2a9dea5f35c9'
+      - run: |
+          git clone -q https://github.com/AridHasan/blp27_task2 external/blp27_task2
+          git -C external/blp27_task2 checkout -q $DATA_COMMIT
+          python scripts/prepare_data.py
+      - run: python tests/smoke_p2d.py ${{ matrix.part }}

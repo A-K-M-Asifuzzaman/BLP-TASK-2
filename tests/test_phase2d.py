@@ -1,6 +1,5 @@
 """Phase 2D checks on SYNTHETIC inputs (test fixtures, not results). Run: .venv/bin/python -m pytest -q tests/test_phase2d.py"""
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -55,3 +54,11 @@ def test_hidden_test_contexts_use_questions_only_and_match_c(tmp_path, monkeypat
     old = [json.loads(l) for l in open(ROOT / "data/rag/dev.jsonl", encoding="utf-8")][:40]
     assert all("answer" not in g for g in got)
     assert [[c[:2] for c in g["ctx"]] for g in got] == [[c[:2] for c in o["ctx"]] for o in old]
+
+
+def test_frozen_dev_contexts_rebuild_byte_identically(monkeypatch):
+    monkeypatch.setenv("MODE", "full")
+    sys.modules.pop("p2d", None)
+    sys.path.insert(0, str(ROOT / "notebooks/kaggle"))
+    import p2d
+    assert len(p2d.dev_rows()) == len(DEV)  # dev_rows asserts the audited SHA-256 itself

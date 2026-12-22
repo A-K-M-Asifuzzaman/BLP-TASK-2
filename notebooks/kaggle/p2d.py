@@ -9,6 +9,7 @@ Env: PROJ (repo root), OUT (output root, default /kaggle/working), BUDGET_S (gen
 Local CPU smoke test (tiny random model, a few questions):  P2D_TEST=1 OUT=/tmp/o python notebooks/kaggle/p2d.py
 """
 import glob
+import gzip
 import hashlib
 import json
 import os
@@ -82,11 +83,15 @@ def find_adapter():
 
 
 def dev_rows():
-    p = P / "data/rag/dev.jsonl"
-    if not TEST:
-        py(P / "scripts/build_rag.py", stdout=open(OUTD / "build_rag.log", "w"))  # train-only TF-IDF, questions only
-    assert sha(p) == DEV_CTX_SHA, "dev contexts differ from the Phase 2B audited build"
-    rows = [json.loads(l) for l in open(p, encoding="utf-8")]
+    """frozen C contexts, rebuilt from shipped train-row indices: a TF-IDF rebuild is not byte-identical across library versions"""
+    sys.path.insert(0, str(P / "scripts"))
+    from audit_data import load
+    tr, dev = load("train"), load("dev")
+    c = json.loads(gzip.decompress((P / "configs/rag_dev_ctx.json.gz").read_bytes()))
+    lines = [json.dumps({**r, "ctx": [[tr[j]["question"], tr[j]["answer"], x] for j, x in zip(ix, sm)], "ctx_ids": [tr[j]["id"] for j in ix]},
+                        ensure_ascii=False) + "\n" for r, ix, sm in zip(dev, c["idx"], c["sim"])]
+    assert hashlib.sha256("".join(lines).encode()).hexdigest() == DEV_CTX_SHA, "dev contexts differ from the Phase 2B audited build"
+    rows = [json.loads(l) for l in lines]
     if MODE == "pilot" or TEST:
         rows = random.Random(0).sample(rows, 8 if TEST else 160)
     return rows
@@ -101,6 +106,11 @@ def predict_rows():
     qs = [{k: r[k] for k in ("id", "lang", "question") if k in r} for r in map(json.loads, open(os.environ["INPUT"], encoding="utf-8"))]
     qv, Tq = tfidf([norm(r["question"]) for r in tr])
     I, S = top(qv.transform([norm(r["question"]) for r in qs]), Tq, K)
+    froz = json.loads(gzip.decompress((P / "configs/rag_dev_ctx.json.gz").read_bytes()))["idx"]
+    Id, _ = top(qv.transform([norm(r["question"]) for r in load("dev")]), Tq, K)
+    agree = sum(list(map(int, a[:2])) == b[:2] for a, b in zip(Id, froz)) / len(froz)
+    print(f"retriever check: top-2 identical to the frozen dev contexts for {agree:.4f} of dev questions", flush=True)
+    assert agree >= 0.98, "this platform's TF-IDF retrieval does not reproduce System C"
     return [{**q, "ctx": [[tr[j]["question"], tr[j]["answer"], round(float(s), 4)] for j, s in zip(I[n], S[n])]}
             for n, q in enumerate(qs)]
 
@@ -213,7 +223,12 @@ def main():
             files["E0"] = {r["id"]: f"{files['C0'][r['id']]} {r['question'].strip()}".strip() for r in rows}
         for c, ans in files.items():
             lm.write_task(OUTD / f"{c}.jsonl", rows, ans, NAME)
-            py(P / "src/evaluate.py", "--gold", gold, "--pred", OUTD / f"{c}.jsonl", "--out", OUTD / c, *([] if TEST else ["--device", "cuda"]))
+        todo = list(files)
+        for i in range(0, len(todo), 2):  # two files at a time, one per GPU
+            ps = [subprocess.Popen([sys.executable, str(P / "src/evaluate.py"), "--gold", str(gold), "--pred", str(OUTD / f"{c}.jsonl"),
+                                    "--out", str(OUTD / c), *([] if TEST else ["--device", "cuda"])],
+                                   env={**os.environ, "CUDA_VISIBLE_DEVICES": str(g)}) for g, c in enumerate(todo[i:i + 2])]
+            assert [q.wait() for q in ps] == [0] * len(ps), f"scoring failed for {todo[i:i + 2]}"
         gold.unlink()  # reference text stays out of the downloadable output
         (OUTD / "rows.jsonl").unlink()
     meta["total_seconds"] = round(time.time() - T0)

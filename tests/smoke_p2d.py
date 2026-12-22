@@ -1,6 +1,6 @@
 """CPU smoke test of the Phase 2D Kaggle script with a tiny RANDOM model (not collected by pytest by default).
 
-    .venv/bin/python tests/smoke_p2d.py
+    .venv/bin/python tests/smoke_p2d.py pilot      # and, independently: tests/smoke_p2d.py predict
 Exercises: both workers, every condition (greedy, min-length, beam), resumable shards, merge, the E0 control,
 official scoring, and the predict mode with the official format checker. Outputs are meaningless by design.
 """
@@ -33,10 +33,14 @@ def run(env):
     return r.stdout
 
 
-def main():
+def setup():
     d = Path(tempfile.mkdtemp())
     tiny(d)
-    base = {"P2D_TEST": "1", "TINY": str(d / "tiny"), "ADAPTER": str(d / "adapter"), "OUT": str(d / "out"), "PROJ": str(ROOT)}
+    return d, {"P2D_TEST": "1", "TINY": str(d / "tiny"), "ADAPTER": str(d / "adapter"), "OUT": str(d / "out"), "PROJ": str(ROOT)}
+
+
+def pilot():
+    d, base = setup()
     run({**base, "MODE": "pilot"})
     o = d / "out/p2d_pilot"
     meta = json.loads((o / "meta.json").read_text())
@@ -46,6 +50,10 @@ def main():
     assert not (o / "gold.jsonl").exists() and not (o / "rows.jsonl").exists(), "reference text left in the output"
     m24 = [json.loads(l)["answer_tokens"] for l in open(o / "M24.tokens.jsonl")]
     print("pilot ok; M24 answer tokens:", m24)
+
+
+def predict():
+    d, base = setup()
     q = d / "questions.jsonl"  # a blind question file, like the hidden test set
     rows = [json.loads(l) for l in open(ROOT / "data/dev.jsonl", encoding="utf-8")][:6]
     q.write_text("".join(json.dumps({"id": r["id"], "lang": r["lang"], "question": r["question"]}, ensure_ascii=False) + "\n" for r in rows))
@@ -56,4 +64,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    {"pilot": pilot, "predict": predict}[sys.argv[1]]()
