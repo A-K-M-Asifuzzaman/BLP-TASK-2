@@ -1,3 +1,5 @@
+> **Superseded** by `main.tex` (the current draft). Kept as a record of the Phase 2A plan.
+
 # <Team Name> at BLP-2027 Task 2: <title to be fixed after Phase 2B>
 
 Working title: *What BERTScore Rewards in Bangla Cultural QA: A Bangla-Pretrained LLM, Train-Overlap Slices and a Retrieval Control*

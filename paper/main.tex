@@ -43,7 +43,7 @@ References are used here only to analyse results, never for retrieval.
 
 \section{System}
 
-\paragraph{Generator.} We fine-tune TituLM-Llama-3.2-3B~v2.0 \citep{nahin2025titullms}, a Llama model with continued Bangla pre-training, with LoRA \citep{hu2021lora} ($r{=}16$) for one epoch on the Bangla training split. The loss covers the answer and end-of-sequence token only. Training took 12 minutes on two T4 GPUs.
+\paragraph{Generator.} We fine-tune TituLM-Llama-3.2-3B~v2.0 \citep{nahin2025titullms}, a Llama model with continued Bangla pre-training, with LoRA \citep{hu2021lora} ($r{=}16$) for one epoch on the Bangla training split. The loss covers the answer and end-of-sequence token only. We use AdamW with a peak learning rate of $2{\times}10^{-4}$, cosine decay, an effective batch size of 32 and one seed. Training took 12 minutes on two T4 GPUs. % experiments/registry.jsonl, M01
 
 \paragraph{Decoding.} Greedy decoding fell into repetition loops in 9.2\% of answers. The standard library option that bans repeated $n$-grams also counts the prompt; since Bangla answers often restate the question, it altered 862 of 1,883 answers, broke some spellings, and gave no significant gain. Banning repeated 4-grams only \emph{within the answer} removed the loops and improved development F1 by +.0086 [+.0072, +.0101]. % docs/phase2a/ERROR_ANALYSIS.md
 
@@ -69,7 +69,7 @@ System & F1 & P & R & ROUGE-L & F1 (none) & F1 & F1 (none) \\
 \end{table*}
 
 \paragraph{Does retrieval help?} Yes (Table~\ref{tab:main}). Two TF-IDF pairs improve F1 by +.0315 [+.0257, +.0374] on development and +.0323 [+.0280, +.0365] on development-test, where the gain on questions without lexical overlap is +.0207 [+.0158, +.0257]. Shuffling the pairs between questions removes the gain, so it is not a formatting effect. % results/phase2b/report_dev.json, report_dev_test.json
-However, copying the answer of the nearest training question, with no model at all, is a strong control: \textsc{Base} does not significantly beat it on development-test (+.0039 [$-$.0015, +.0090]). Copying wins where training contains the answer and loses elsewhere.
+However, copying the answer of the nearest training question, with no model at all, is a strong control: \textsc{Base} does not significantly beat it on development-test (+.0039 [$-$.0015, +.0090]). The overlap classes explain why: against copying, \textsc{Base} scores $-$.0813 [$-$.1131, $-$.0500] on \emph{exact} and $-$.0283 [$-$.0382, $-$.0193] on \emph{near} questions, but +.0252 [+.0195, +.0312] on \emph{none}. Copying wins where training holds a matching question and loses elsewhere.
 
 \paragraph{Does retrieval-aware training help?} No. A LoRA trained with retrieved pairs in the prompt, after removing training contexts whose answer lexically matched the target, does not beat prompting the original model ($-$.0043 [$-$.0092, +.0011]). This is one configuration and one seed.
 

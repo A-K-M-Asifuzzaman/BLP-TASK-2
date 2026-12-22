@@ -18,19 +18,31 @@ settings, and scores them with the official metric. Details are in `docs/phase2d
 
 Kaggle charges a T4 × 2 session at about twice its wall time.
 
-## One-time preparation (owner)
+## The package to send (owner)
 
-1. **Make the adapter available to the collaborator.** It is the folder `checkpoints/m01_epoch1/` (93 MB:
-   `adapter_model.safetensors`, `adapter_config.json`, `README.md`). Either:
-   - **(a)** upload it on kaggle.com as a **private Dataset** from your own account (datasets use no GPU quota), and
-     share it with the collaborator under Dataset → Settings → Sharing; or
-   - **(b)** send the folder to the collaborator, who uploads it as their own private Dataset.
+**There is one valid pilot package:** `handoff/phase2d_pilot.zip` on the owner's machine (gitignored: it holds model
+weights). It contains the adapter with its licence, the pinned notebook, `START_HERE.md`, `RUN_REPORT.txt` and checksums.
 
-   Either way the script refuses to run unless `adapter_model.safetensors` has SHA-256
-   `ddc1b248714c7febbf9c6212b1044611fca5613b0099fd898f354c75e440b3d2`.
-2. **Send the collaborator** the notebook file `notebooks/kaggle/p2d_collaborator.ipynb` (or its GitHub link).
+| | Value |
+|---|---|
+| Bundle SHA-256 | `3f8b51c716e76c0e2a77e820dddaeb775ee93fbfa4d7fec5b763b8c6a158dc83` |
+| Notebook's pinned code | `4ec136260945e56e78fbbe837b13287100a26b6a` |
+| Adapter SHA-256 (the script refuses any other) | `ddc1b248714c7febbf9c6212b1044611fca5613b0099fd898f354c75e440b3d2` |
+
+**Obsolete, do not use:** every earlier copy, including the bundle with SHA-256 `3cf9a37a...` and any notebook pinned to
+`beeb4d6` or `23544cf`. The `beeb4d6` version can stop after the GPU work is done (`PILOT_GO_NO_GO.md`, change log);
+`23544cf` is an older draft. The pilot check rejects output from both.
+
+- **Send it privately,** for example through a cloud-drive file shared only with the collaborator's own address (never
+  "anyone with the link"), and remove the access after the pilot. In person, AirDrop or a USB stick works too. Do not attach
+  it to a GitHub issue, PR or release: this repository is public.
+- `scripts/make_handoff.py` built it. It refuses to replace the bundle without `--force`, because a rebuild changes the
+  checksum.
 
 ## Each run (collaborator)
+
+**For the pilot, follow `START_HERE.md` in the package;** it is the complete version of these steps. This summary also covers
+the full run.
 
 1. On kaggle.com: **Create → New Notebook → File → Import Notebook**, and choose `p2d_collaborator.ipynb`.
 2. In the right panel, set:
@@ -73,14 +85,8 @@ Use `notebooks/kaggle/final_test_collaborator.ipynb` after the organisers releas
 owner has given the go-ahead. The preparation and steps are the same, plus one extra input: a dataset holding the official
 Bangla test file. Set `INPUT` to its path. Estimate: 10-20 minutes wall time, 0.4-0.7 GPU-h. See `docs/FINAL_SYSTEM.md`.
 
-## Pilot package and check (owner)
+## Pilot check (owner)
 
-- `python scripts/make_handoff.py` builds `handoff/phase2d_pilot/` (gitignored, about 90 MB): adapter zip with licence and
-  notice, the pinned notebook, `START_HERE.md`, `RUN_REPORT.txt` and checksums. It also packs the folder into one file,
-  `handoff/phase2d_pilot.zip`.
-- **Send that one file privately**, for example through a cloud-drive file shared only with the collaborator's own address
-  (never "anyone with the link"), and remove the access after the pilot. In person, AirDrop or a USB stick works too. Do not
-  attach it to a GitHub issue, PR or release: this repository is public.
 - When the pilot comes back (do not open the log or the `.json` score files; the check reads them without showing scores):
   ```
   mkdir -p results/phase2d/kaggle && unzip p2d_pilot.zip -d results/phase2d/kaggle/

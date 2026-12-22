@@ -154,6 +154,7 @@ def test_numbers_in_the_paper_text_match_the_results():
     post = J("results/phase2c/posthoc_ctxref.json")["F"]["neither"]
     want = {"C-A dev": ci(dev["pairs"]["C-A"]["all"]), "C-A dev-test": ci(dt["pairs"]["C-A"]["all"]), "C-A dev-test none": ci(dt["pairs"]["C-A"]["overlap=none"]),
             "C-B dev-test": ci(dt["pairs"]["C-B"]["all"]), "D-C dev": ci(dev["pairs"]["D-C"]["all"]), "F-F-mix4": ci(c["pairs"]["F-F-mix4"]["overlap=none"]),
+            **{f"C-B dev-test {s}": ci(dt["pairs"]["C-B"][f"overlap={s}"]) for s in ("exact", "near", "none")},
             "F-C clean": ci(c["pairs"]["F-C"]["none&semantic=clean"]), "F-C primary": sg(c["primary"]["F-C"]["diff"]),
             "F-C twin": sg(c["pairs"]["F-C"]["none&semantic=twin"]["diff"]), "post hoc": ci(post)}
     missing = {k: v for k, v in want.items() if v not in tex}

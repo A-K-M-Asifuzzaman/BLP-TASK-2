@@ -1,6 +1,7 @@
 """Build the collaborator's pilot package in handoff/ (gitignored: it holds model weights). Never uploads anything.
 
-    python scripts/make_handoff.py
+    python scripts/make_handoff.py [--force]
+Refuses to replace an existing bundle without --force: a rebuild changes its checksum (docs/phase2d/KAGGLE_RUNBOOK.md).
 Stops unless the adapter matches the pinned SHA-256, the notebook is in pilot mode and its pinned commit is on GitHub.
 """
 import hashlib
@@ -50,6 +51,9 @@ def main():
     on = subprocess.run(["git", "-C", str(ROOT), "branch", "-r", "--contains", commit], capture_output=True, text=True).stdout
     assert "origin/" in on, "pinned commit is not on GitHub"
     out = ROOT / "handoff/phase2d_pilot"
+    bundle = out.with_suffix(".zip")  # one file to send
+    if bundle.exists() and "--force" not in sys.argv:
+        sys.exit(f"{bundle} exists (sha256 {sha(bundle)}); use --force to replace it")
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     with zipfile.ZipFile(out / "m01_epoch1.zip", "w", zipfile.ZIP_DEFLATED) as z:
@@ -62,7 +66,6 @@ def main():
     (out / "RUN_REPORT.txt").write_text(REPORT)
     files = sorted(f for f in out.iterdir())
     (out / "SHA256SUMS").write_text("".join(f"{sha(f)}  {f.name}\n" for f in files))
-    bundle = out.with_suffix(".zip")  # one file to send
     with zipfile.ZipFile(bundle, "w", zipfile.ZIP_STORED) as z:
         for f in sorted(out.iterdir()):
             z.write(f, f"{out.name}/{f.name}")
