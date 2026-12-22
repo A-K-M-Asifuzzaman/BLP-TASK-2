@@ -1,0 +1,14 @@
+{
+ "adapter": "checkpoints/m01_epoch1",
+ "split": "rag2c/dense/dev",
+ "device": "mps",
+ "style": "rag4",
+ "decoding": {
+  "do_sample": false,
+  "answer_no_repeat": 4
+ },
+ "max_new_tokens": 160,
+ "bs": 16,
+ "seconds": 2670,
+ "torch": "2.16.0"
+}

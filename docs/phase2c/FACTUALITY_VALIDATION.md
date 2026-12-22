@@ -14,7 +14,7 @@ exploratory. No paper may claim validated factual superiority for any system unt
 | Reviewer packages for the Phase 2B 60-item sheet | built: 240 rows; reviewer 2 has items 1-30 (120 rows: 9 exact, 9 near, 12 none). Gitignored, not sent to anyone. |
 | Human reviewers recruited | **no.** The study owner has to find two native Bangla speakers. |
 | Analysis script (human only; agreement; LLM-vs-human check) | `scripts/human_review_analysis.py` |
-| Fresh blinded sheet, Phase 2C candidate vs C | built only if a candidate passes criteria 1-5 (see RETRIEVAL_RESULTS.md) |
+| Fresh blinded sheet, Phase 2C F vs C | built (81 new questions: 3 exact / 25 near / 53 none; reviewer 2 has items 1-30). F was not selected, but it copies more, so it needs checking. Gitignored. **No labels.** No LLM labels were made for this sheet. |
 
 ## 1. Correction: the 20/20/20 review sample is not the dev population
 

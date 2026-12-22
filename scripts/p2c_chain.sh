@@ -10,7 +10,11 @@ run() {  # label split style
   .venv/bin/python src/evaluate.py --gold data/dev.jsonl --pred $o.jsonl --out $o --flags data/flags_dev.json --device mps || return 1
   echo "$(date +%T) done $1"
 }
-for spec in "D rag2c/tfidf/dev rag4" "E rag2c/dense/dev rag2" "F rag2c/dense/dev rag4" "G rag2c/hybrid/dev rag2"; do
+[ "$1" = controls ] || for spec in "D rag2c/tfidf/dev rag4" "E rag2c/dense/dev rag2" "F rag2c/dense/dev rag4" "G rag2c/hybrid/dev rag2"; do
   run ${=spec} || { echo "FAILED $spec"; exit 1; }
 done
 echo ALL_DONE
+# Controls for the strongest candidate by none-slice F1 (F, K=4), as pre-registered:
+[ "$1" = controls ] && for spec in "F-shuf rag2c/dense/dev_shuf rag4" "F-mix4 rag2c/dense/dev_mix4 rag4"; do
+  run ${=spec} || { echo "FAILED $spec"; exit 1; }
+done; echo CONTROLS_DONE

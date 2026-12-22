@@ -1,0 +1,93 @@
+18:39:03 start D rag2c/tfidf/dev rag4
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:14<00:14, 14.53s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:18<00:00,  8.34s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:18<00:00,  9.27s/it]
+/Volumes/ssd(mac)2/BLP TASK 2/BLP-TASK-2/.venv/lib/python3.12/site-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['kasa_config', 'lora_ga_config', 'monteclora_config', 'use_bdlora', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+gen 16/1883 26s
+gen 176/1883 310s
+gen 336/1883 561s
+gen 496/1883 826s
+gen 656/1883 1084s
+gen 816/1883 1284s
+gen 976/1883 1484s
+gen 1136/1883 1666s
+gen 1296/1883 1840s
+gen 1456/1883 1987s
+gen 1616/1883 2097s
+gen 1776/1883 2188s
+done results/phase2c/dev/D.jsonl 2270 s
+INFO : Checking format of results/phase2c/dev/D.jsonl
+INFO : results/phase2c/dev/D.jsonl: format check PASSED.
+INFO : Tracks found -> 2A (Monolingual QA): Bangla
+INFO : Loading BERTScore encoder csebuetnlp/banglabert (layer 9) on mps
+results/phase2c/dev/D {'n': 1883, 'bertscore_f1': 0.5477, 'bertscore_precision': 0.6054, 'bertscore_recall': 0.5151, 'rouge1': 0.2477, 'rouge2': 0.1067, 'rougeL': 0.2266, 'meteor': 0.173, 'bleu': 0.0569, 'script_fidelity': 0.991, 'answer_words_mean': 13.6033, 'ref_words_mean': 26.3898}
+19:17:54 done D
+19:17:54 start E rag2c/dense/dev rag2
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:08<00:08,  8.62s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:43<00:00, 24.13s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:43<00:00, 21.81s/it]
+/Volumes/ssd(mac)2/BLP TASK 2/BLP-TASK-2/.venv/lib/python3.12/site-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['kasa_config', 'lora_ga_config', 'monteclora_config', 'use_bdlora', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+gen 16/1883 14s
+gen 176/1883 221s
+gen 336/1883 426s
+gen 496/1883 612s
+gen 656/1883 755s
+gen 816/1883 899s
+gen 976/1883 1055s
+gen 1136/1883 1198s
+gen 1296/1883 1327s
+gen 1456/1883 1455s
+gen 1616/1883 1566s
+gen 1776/1883 1663s
+done results/phase2c/dev/E.jsonl 1722 s
+INFO : Checking format of results/phase2c/dev/E.jsonl
+INFO : results/phase2c/dev/E.jsonl: format check PASSED.
+INFO : Tracks found -> 2A (Monolingual QA): Bangla
+INFO : Loading BERTScore encoder csebuetnlp/banglabert (layer 9) on mps
+results/phase2c/dev/E {'n': 1883, 'bertscore_f1': 0.5518, 'bertscore_precision': 0.6089, 'bertscore_recall': 0.5203, 'rouge1': 0.2537, 'rouge2': 0.114, 'rougeL': 0.2318, 'meteor': 0.1816, 'bleu': 0.0625, 'script_fidelity': 0.9936, 'answer_words_mean': 13.8093, 'ref_words_mean': 26.3898}
+19:47:57 done E
+19:47:57 start F rag2c/dense/dev rag4
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:08<00:08,  8.31s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:11<00:00,  5.50s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:11<00:00,  5.92s/it]
+/Volumes/ssd(mac)2/BLP TASK 2/BLP-TASK-2/.venv/lib/python3.12/site-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['kasa_config', 'lora_ga_config', 'monteclora_config', 'use_bdlora', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+gen 16/1883 34s
+gen 176/1883 330s
+gen 336/1883 607s
+gen 496/1883 851s
+gen 656/1883 1114s
+gen 816/1883 1322s
+gen 976/1883 1732s
+gen 1136/1883 1903s
+gen 1296/1883 2073s
+gen 1456/1883 2318s
+gen 1616/1883 2452s
+gen 1776/1883 2601s
+done results/phase2c/dev/F.jsonl 2670 s
+INFO : Checking format of results/phase2c/dev/F.jsonl
+INFO : results/phase2c/dev/F.jsonl: format check PASSED.
+INFO : Tracks found -> 2A (Monolingual QA): Bangla
+INFO : Loading BERTScore encoder csebuetnlp/banglabert (layer 9) on mps
+results/phase2c/dev/F {'n': 1883, 'bertscore_f1': 0.5538, 'bertscore_precision': 0.6086, 'bertscore_recall': 0.5243, 'rouge1': 0.2623, 'rouge2': 0.1191, 'rougeL': 0.2387, 'meteor': 0.189, 'bleu': 0.0727, 'script_fidelity': 0.9926, 'answer_words_mean': 14.6872, 'ref_words_mean': 26.3898}
+20:33:19 done F
+20:33:19 start G rag2c/hybrid/dev rag2
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:46<00:46, 46.31s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:50<00:00, 21.30s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:50<00:00, 25.06s/it]
+/Volumes/ssd(mac)2/BLP TASK 2/BLP-TASK-2/.venv/lib/python3.12/site-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['kasa_config', 'lora_ga_config', 'monteclora_config', 'use_bdlora', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+gen 16/1883 32s
+gen 176/1883 237s
+gen 336/1883 460s
+gen 496/1883 677s
+gen 656/1883 845s
+gen 816/1883 1036s
+gen 976/1883 1173s
+gen 1136/1883 1341s
+gen 1296/1883 1473s
+gen 1456/1883 1572s
+gen 1616/1883 1673s
+gen 1776/1883 1745s
+done results/phase2c/dev/G.jsonl 1797 s
+INFO : Checking format of results/phase2c/dev/G.jsonl
+INFO : results/phase2c/dev/G.jsonl: format check PASSED.
+INFO : Tracks found -> 2A (Monolingual QA): Bangla
+INFO : Loading BERTScore encoder csebuetnlp/banglabert (layer 9) on mps
+results/phase2c/dev/G {'n': 1883, 'bertscore_f1': 0.5481, 'bertscore_precision': 0.6077, 'bertscore_recall': 0.5147, 'rouge1': 0.2466, 'rouge2': 0.1067, 'rougeL': 0.2251, 'meteor': 0.1733, 'bleu': 0.0563, 'script_fidelity': 0.9915, 'answer_words_mean': 13.6484, 'ref_words_mean': 26.3898}
+21:04:49 done G
+ALL_DONE
