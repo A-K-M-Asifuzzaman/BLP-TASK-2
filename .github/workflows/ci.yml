@@ -1,0 +1,29 @@
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU torch; the rest pinned in requirements.txt)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -v '^torch==' requirements.txt > /tmp/req.txt
+          pip install -r /tmp/req.txt
+      - name: Official data at the pinned commit (verified against configs/data_manifest.json)
+        run: |
+          git clone -q https://github.com/AridHasan/blp27_task2 external/blp27_task2
+          git -C external/blp27_task2 checkout -q de491fe8c00a0e41eaad208e9d39a6c39b483f6f
+          python scripts/prepare_data.py
+          python scripts/audit_data.py > /dev/null
+          python scripts/build_rag.py > /dev/null
+      - name: Tests (gitignored heavy artefacts are skipped)
+        run: python -m pytest -q tests

@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -18,6 +19,7 @@ def test_holm_and_bootstrap_p():
     assert boot(np.random.default_rng(2).normal(0, 1, 200), np.random.default_rng(0))["p"] > 0.05
 
 
+@pytest.mark.skipif(not (ROOT / "data/rag2c/dense/dev.jsonl").exists(), reason="dense contexts not built (scripts/build_rag2c.py needs the e5 encoder)")
 def test_rag2c_contexts_are_train_only_question_ranked_and_reproduce_c():
     tr = {json.loads(l)["id"] for l in open(ROOT / "data/train.jsonl")}
     man = json.load(open(ROOT / "results/phase2c/retrieval/manifest.json"))
