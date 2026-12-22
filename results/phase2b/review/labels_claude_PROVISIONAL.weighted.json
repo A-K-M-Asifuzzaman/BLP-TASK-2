@@ -1,0 +1,184 @@
+{
+ "labels": "labels_claude_PROVISIONAL.csv",
+ "provisional": true,
+ "weights": {
+  "none": 0.658,
+  "near": 0.3064,
+  "exact": 0.0356
+ },
+ "n_per_stratum": {
+  "none": 20,
+  "near": 20,
+  "exact": 20
+ },
+ "systems": {
+  "A": {
+   "population_weighted": {
+    "estimate": 0.322,
+    "ci95": [
+     0.226,
+     0.424
+    ]
+   },
+   "unweighted_sample_mean": 0.417,
+   "stratum_none": {
+    "mean": 0.25,
+    "ci95": [
+     0.125,
+     0.375
+    ]
+   },
+   "stratum_near": {
+    "mean": 0.45,
+    "ci95": [
+     0.275,
+     0.625
+    ]
+   },
+   "stratum_exact": {
+    "mean": 0.55,
+    "ci95": [
+     0.375,
+     0.725
+    ]
+   }
+  },
+  "B": {
+   "population_weighted": {
+    "estimate": 0.566,
+    "ci95": [
+     0.437,
+     0.694
+    ]
+   },
+   "unweighted_sample_mean": 0.692,
+   "stratum_none": {
+    "mean": 0.475,
+    "ci95": [
+     0.3,
+     0.65
+    ]
+   },
+   "stratum_near": {
+    "mean": 0.725,
+    "ci95": [
+     0.55,
+     0.875
+    ]
+   },
+   "stratum_exact": {
+    "mean": 0.875,
+    "ci95": [
+     0.75,
+     0.975
+    ]
+   }
+  },
+  "C": {
+   "population_weighted": {
+    "estimate": 0.563,
+    "ci95": [
+     0.453,
+     0.676
+    ]
+   },
+   "unweighted_sample_mean": 0.667,
+   "stratum_none": {
+    "mean": 0.475,
+    "ci95": [
+     0.325,
+     0.65
+    ]
+   },
+   "stratum_near": {
+    "mean": 0.725,
+    "ci95": [
+     0.625,
+     0.825
+    ]
+   },
+   "stratum_exact": {
+    "mean": 0.8,
+    "ci95": [
+     0.65,
+     0.925
+    ]
+   }
+  },
+  "D": {
+   "population_weighted": {
+    "estimate": 0.483,
+    "ci95": [
+     0.376,
+     0.59
+    ]
+   },
+   "unweighted_sample_mean": 0.592,
+   "stratum_none": {
+    "mean": 0.425,
+    "ci95": [
+     0.275,
+     0.575
+    ]
+   },
+   "stratum_near": {
+    "mean": 0.575,
+    "ci95": [
+     0.425,
+     0.725
+    ]
+   },
+   "stratum_exact": {
+    "mean": 0.775,
+    "ci95": [
+     0.65,
+     0.9
+    ]
+   }
+  }
+ },
+ "differences": {
+  "A-B": {
+   "estimate": -0.244,
+   "ci95": [
+    -0.412,
+    -0.084
+   ]
+  },
+  "A-C": {
+   "estimate": -0.241,
+   "ci95": [
+    -0.374,
+    -0.116
+   ]
+  },
+  "A-D": {
+   "estimate": -0.161,
+   "ci95": [
+    -0.273,
+    -0.054
+   ]
+  },
+  "B-C": {
+   "estimate": 0.003,
+   "ci95": [
+    -0.089,
+    0.095
+   ]
+  },
+  "B-D": {
+   "estimate": 0.082,
+   "ci95": [
+    -0.052,
+    0.226
+   ]
+  },
+  "C-D": {
+   "estimate": 0.08,
+   "ci95": [
+    -0.027,
+    0.194
+   ]
+  }
+ }
+}

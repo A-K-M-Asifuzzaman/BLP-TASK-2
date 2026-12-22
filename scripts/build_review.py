@@ -18,17 +18,22 @@ p = argparse.ArgumentParser()
 p.add_argument("systems", nargs="+", help="NAME=predictions.jsonl")
 p.add_argument("--per-class", type=int, default=20)
 p.add_argument("--seed", type=int, default=2027)
+p.add_argument("--proportional", type=int, default=0, help="N questions allocated by dev overlap prevalence (overrides --per-class)")
+p.add_argument("--exclude-key", action="append", default=[], help="key.json of an earlier sheet: its questions are not reused")
+p.add_argument("--out", default="results/phase2b/review")
 a = p.parse_args()
 sys_pred = {n: {json.loads(l)["id"]: json.loads(l)["answer"] for l in open(ROOT / f)} for n, f in (s.split("=", 1) for s in a.systems)}
 dev = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "data/dev.jsonl", encoding="utf-8")}
 flags = json.load(open(ROOT / "data/flags_dev.json"))
 rng = random.Random(a.seed)
+used = {v["id"] for k in a.exclude_key for v in json.load(open(ROOT / k)).values()}
 items = []
 for cls in ("exact", "near", "none"):
-    ids = sorted(i for i in dev if flags[i] == cls)
-    items += [(i, cls) for i in rng.sample(ids, a.per_class)]
+    ids = sorted(i for i in dev if flags[i] == cls and i not in used)
+    n = round(a.proportional * sum(f == cls for f in flags.values()) / len(flags)) if a.proportional else a.per_class
+    items += [(i, cls) for i in rng.sample(ids, n)]
 rng.shuffle(items)
-out = ROOT / "results/phase2b/review"
+out = ROOT / a.out
 out.mkdir(parents=True, exist_ok=True)
 names, key = list(sys_pred), {}
 with open(out / "sheet.csv", "w", newline="", encoding="utf-8") as f, open(out / "labels_template.csv", "w", newline="") as g:
