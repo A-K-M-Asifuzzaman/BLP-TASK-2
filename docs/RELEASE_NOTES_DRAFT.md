@@ -16,7 +16,8 @@ scores and negative results.
 
 - [ ] Phase 2D run and decision (or an explicit decision to skip it)
 - [ ] Blind-test submission and official score
-- [ ] Merge order: PR #1, then #2, #3, #4
+- [ ] Pull requests: Phases 2A-2C and the human-review preparation reached `main` through PR #4 on 2026-12-22, so PRs #2 and #3
+      are still open but add nothing to `main`. PR #5 (Phase 2D preparation) is open.
 - [ ] **Licence for the code.** The repository has no LICENSE file, so by default nobody may reuse it. Owner's choice.
 - [ ] Whether to publish the adapter. It derives from a Llama 3.2 model (Llama 3.2 Community Licence) and was trained on
       CC BY-NC-SA data, so both sets of terms apply.

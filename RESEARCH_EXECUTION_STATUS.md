@@ -4,9 +4,9 @@ Updated 2026-12-22.
 
 | Phase | State | Outcome |
 |---|---|---|
-| 2A baseline, fine-tuning | complete (PR #1, open) | I1b: dev 0.5126, dev-test 0.4948 |
-| 2B retrieval | complete (PR #2, open) | **System C**: dev 0.5441, dev-test 0.5271 |
-| 2C stronger retrieval | complete, accepted by the owner (PR #3, open) | no candidate passes the frozen rule; C retained |
+| 2A baseline, fine-tuning | complete (in `main`) | I1b: dev 0.5126, dev-test 0.4948 |
+| 2B retrieval | complete (in `main` via PR #4; PR #2 still open) | **System C**: dev 0.5441, dev-test 0.5271 |
+| 2C stronger retrieval | complete, accepted by the owner (in `main` via PR #4; PR #3 still open) | no candidate passes the frozen rule; C retained |
 | 2D answer length | **prepared, not run**: pre-registered, scripts tested on CPU | waits for the collaborator's Kaggle launch |
 | Human factuality review | **not performed** (optional by owner decision); packages ready | no factuality claim is made |
 | Blind-test submission | **not possible before 15 January 2027** | pipeline ready, tested with a tiny model only |
