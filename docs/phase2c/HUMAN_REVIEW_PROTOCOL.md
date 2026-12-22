@@ -79,3 +79,31 @@ If Phase 2C selects a candidate (see PREREGISTRATION.md), build a new blinded sh
 - **Allocation:** proportional to dev prevalence, so about 3 exact, 25 near and 52 no-overlap questions.
 - **Questions:** new ones, not in the Phase 2B sheet.
 - **Same fields and the same reviewers.** If a second reviewer is available, they label 30 or more shared questions.
+
+## 7. Owner checklist: sending out and collecting
+
+1. **Send each reviewer only their own folder.**
+   - Reviewer 1: `review_packages/reviewer1/`, containing INSTRUCTIONS.md, sheet_A.csv (Phase 2B, 240 rows) and
+     sheet_B.csv (Phase 2C, 162 rows).
+   - Reviewer 2: `review_packages/reviewer2/` (120 and 60 rows, all shared with reviewer 1).
+   - `review_packages/` is gitignored and contains no system names. **Never send `key.json`.**
+2. **Tell each reviewer the other's identity only if unavoidable.** Ask both not to talk about the items before both
+   have handed in.
+3. **On return, copy the files back:**
+   - `sheet_A.csv` → `results/phase2b/review/human/reviewer<N>.csv`
+   - `sheet_B.csv` → `results/phase2c/review/human/reviewer<N>.csv`
+4. **Run the analysis:**
+   - `python scripts/human_review_analysis.py results/phase2b/review --split dev`
+   - `python scripts/human_review_analysis.py results/phase2c/review --split dev`
+
+   The script stops on any missing or invalid label and names the file and line. Ask the reviewer to fix it; never fill
+   it in yourself.
+5. **Report:**
+   - human results only, labelled HUMAN;
+   - agreement (Cohen's kappa per field; weighted kappa for `factual`);
+   - the LLM-vs-human check separately.
+
+   If factual kappa is below 0.4, report low agreement before any settling discussion (section 5).
+
+**Pipeline check, 2026-12-22:** the analysis was run once on random placeholder labels to test the pipeline. They were
+written to a scratch directory and deleted afterwards. No labels of any kind are stored for sheet B.

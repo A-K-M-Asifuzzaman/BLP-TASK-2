@@ -35,3 +35,4 @@ __pycache__/
 /results/*/review/human/
 /results/*/review/sheet.csv
 /results/*/review/key.json
+/review_packages/
