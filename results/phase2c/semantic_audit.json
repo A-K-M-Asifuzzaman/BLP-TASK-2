@@ -1,0 +1,108 @@
+{
+ "encoder": "intfloat/multilingual-e5-base@d128750",
+ "dev_question_max_cos": {
+  "exact": {
+   "n": 67,
+   "median": 1.0,
+   ">=0.85": 1.0,
+   ">=0.9": 1.0,
+   ">=0.95": 1.0
+  },
+  "near": {
+   "n": 577,
+   "median": 0.983,
+   ">=0.85": 1.0,
+   ">=0.9": 1.0,
+   ">=0.95": 0.95
+  },
+  "none": {
+   "n": 1239,
+   "median": 0.956,
+   ">=0.85": 1.0,
+   ">=0.9": 0.996,
+   ">=0.95": 0.604
+  }
+ },
+ "dev_reference_max_cos_to_train_answer": {
+  "exact": {
+   "n": 67,
+   "median": 0.954,
+   ">=0.85": 1.0,
+   ">=0.9": 0.851,
+   ">=0.95": 0.522
+  },
+  "near": {
+   "n": 577,
+   "median": 0.929,
+   ">=0.85": 0.976,
+   ">=0.9": 0.695,
+   ">=0.95": 0.38
+  },
+  "none": {
+   "n": 1239,
+   "median": 0.897,
+   ">=0.85": 0.909,
+   ">=0.9": 0.48,
+   ">=0.95": 0.214
+  }
+ },
+ "random_train_pair_cos": {
+  "question": {
+   "median": 0.828,
+   "p99": 0.894
+  },
+  "answer": {
+   "median": 0.732,
+   "p99": 0.834
+  }
+ },
+ "none_rows_with_semantic_answer_twin_ge_0.95": 265,
+ "phase2b_train_ctx_answer_cos": {
+  "pairs": 27818,
+  "median": 0.816,
+  ">=0.85": 0.2768,
+  ">=0.9": 0.0743,
+  ">=0.95": 0.0097
+ },
+ "topk_id_overlap": {
+  "K2": {
+   "tfidf-dense": 0.346,
+   "tfidf-hybrid": 0.587,
+   "dense-hybrid": 0.574
+  },
+  "K4": {
+   "tfidf-dense": 0.38,
+   "tfidf-hybrid": 0.608,
+   "dense-hybrid": 0.605
+  }
+ },
+ "prompt_tokens": {
+  "tfidf-K2": {
+   "mean": 129.4,
+   "p95": 183
+  },
+  "tfidf-K4": {
+   "mean": 243.4,
+   "p95": 331
+  },
+  "dense-K2": {
+   "mean": 129.3,
+   "p95": 188
+  },
+  "dense-K4": {
+   "mean": 243.5,
+   "p95": 341
+  },
+  "hybrid-K2": {
+   "mean": 128.5,
+   "p95": 185
+  },
+  "hybrid-K4": {
+   "mean": 241.5,
+   "p95": 335
+  },
+  "plain": {
+   "mean": 14.6
+  }
+ }
+}

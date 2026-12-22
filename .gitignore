@@ -32,3 +32,6 @@ __pycache__/
 /data/rag/
 /results/phase2b/review/sheet.csv
 /results/phase2b/review/key.json
+/results/*/review/human/
+/results/*/review/sheet.csv
+/results/*/review/key.json

@@ -1,12 +1,12 @@
-"""The account the CLI is really logged in as (kaggle.json on this machine names a different, unused account)."""
-import re
-import subprocess
+"""Authenticated username for an explicit account alias (see scripts/kaggle_account.py)."""
+import sys
+
+import kaggle_account
 
 
-def user():
-    out = subprocess.run(["kaggle", "config", "view"], capture_output=True, text=True, check=True).stdout
-    return re.search(r"username: (\S+)", out).group(1)
+def user(alias):
+    return kaggle_account.verify(alias)
 
 
 if __name__ == "__main__":
-    print(user())
+    print(user(sys.argv[1]))
