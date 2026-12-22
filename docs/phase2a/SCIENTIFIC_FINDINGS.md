@@ -18,7 +18,7 @@ there still needs the check listed with it. All numbers are measured in this rep
 ## 2. Reproduced (partly) baseline
 
 - The official mT5 baseline trained for **1 of its 5 epochs** (budget) gives dev 0.5027 and dev-test 0.4903, against the
-  organisers' reported 0.5081 (split not stated on the leaderboard). This is a **partial** reproduction, not a reproduction.
+  organisers' reported dev-test 0.5081 (official README, 5 epochs). This is a **partial** reproduction, not a reproduction.
 - Our first LoRA model (M01, dev 0.5040) does **not** beat this 1-epoch mT5: +0.0013 on dev (95% CI [-0.0046, 0.0068]),
   -0.0037 on dev-test ([-0.0074, 0.0005]). With the decoding fix (I1b) it is ahead on dev-test by +0.0044 ([0.0008, 0.0085]).
   A 3B LLM trained for one epoch is, by this metric, tied with a small seq2seq baseline.

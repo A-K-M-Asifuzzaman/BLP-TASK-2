@@ -13,7 +13,7 @@ tokens (I1b).
 | dev-test | 0.4948 | 0.1565 | 0.9918 |
 
 Against our 1-epoch run of the official mT5 recipe on dev-test (0.4903): +0.0044, 95% CI [0.0008, 0.0085]. Against
-copying the nearest train answer on dev-test (0.5232): -0.0284. Public leaderboard: top 0.5837, organisers 0.5081. **No
+copying the nearest train answer on dev-test (0.5232): -0.0284. Organisers' reported mT5 on dev-test: 0.5081 (official README). Public leaderboard top: 0.5837. **No
 submission has been made.**
 
 ## Task checklist

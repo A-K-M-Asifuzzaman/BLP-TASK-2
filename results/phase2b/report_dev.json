@@ -1,0 +1,95 @@
+{
+ "split": "dev",
+ "systems": {
+  "A": "results/dev/m01_ansrep4",
+  "B": "results/dev/knn1_train"
+ },
+ "overall": {
+  "A": {
+   "n": 1883,
+   "bertscore_f1": 0.5125999631665833,
+   "bertscore_precision": 0.5829769717336524,
+   "bertscore_recall": 0.47025341119180003,
+   "rouge1": 0.18906354916841728,
+   "rouge2": 0.051463124848966924,
+   "rougeL": 0.17010824283421438,
+   "meteor": 0.11106634478664938,
+   "bleu": 0.013407639203845752,
+   "script_fidelity": 0.9909718534253851,
+   "answer_words_mean": 12.338289962825279,
+   "ref_words_mean": 26.38980350504514
+  },
+  "B": {
+   "n": 1883,
+   "bertscore_f1": 0.5209428064141322,
+   "bertscore_precision": 0.524067452492957,
+   "bertscore_recall": 0.5345336088254866,
+   "rouge1": 0.23191015822083857,
+   "rouge2": 0.12012557095656616,
+   "rougeL": 0.20956124196593254,
+   "meteor": 0.1958107938447835,
+   "bleu": 0.1270291292670137,
+   "script_fidelity": 0.9920339883165162,
+   "answer_words_mean": 27.57036643653744,
+   "ref_words_mean": 26.38980350504514
+  }
+ },
+ "slice_f1": {
+  "all": {
+   "A": 0.5126,
+   "B": 0.5209,
+   "n": 1883
+  },
+  "overlap=exact": {
+   "A": 0.5119,
+   "B": 0.6674,
+   "n": 67
+  },
+  "overlap=near": {
+   "A": 0.5214,
+   "B": 0.585,
+   "n": 577
+  },
+  "overlap=none": {
+   "A": 0.5085,
+   "B": 0.4832,
+   "n": 1239
+  },
+  "comp=exact|different_answer": {
+   "A": 0.5147,
+   "B": 0.5007,
+   "n": 32
+  },
+  "comp=exact|related_answer": {
+   "A": 0.4865,
+   "B": 0.719,
+   "n": 20
+  },
+  "comp=exact|same_answer": {
+   "A": 0.5398,
+   "B": 0.954,
+   "n": 15
+  },
+  "comp=near|different_answer": {
+   "A": 0.511,
+   "B": 0.4834,
+   "n": 409
+  },
+  "comp=near|related_answer": {
+   "A": 0.5452,
+   "B": 0.6792,
+   "n": 76
+  },
+  "comp=near|same_answer": {
+   "A": 0.5483,
+   "B": 0.9587,
+   "n": 92
+  },
+  "comp=none": {
+   "A": 0.5085,
+   "B": 0.4832,
+   "n": 1239
+  }
+ },
+ "pairs": {}
+}

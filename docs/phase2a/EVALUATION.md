@@ -10,7 +10,7 @@ not released.
 
 | System | Evaluation split | BERTScore F1 | ROUGE-L | Script fidelity | Status |
 |---|---|---|---|---|---|
-| Organisers' mT5 baseline | leaderboard (split not stated) | 0.5081 | not published | not published | external number, not reproduced |
+| Organisers' mT5-base, 5 epochs (reported in the official README) | dev-test | 0.5081 | 0.1738 | not published | organiser-reported, not run by us |
 | B01: official mT5 recipe, 1 of 5 epochs | dev | 0.5027 | 0.1735 | 0.9995 | partial reproduction |
 | B01 | dev-test | 0.4903 | 0.1642 | 0.9997 | partial reproduction |
 | kNN-1: copy the nearest train answer | dev | 0.5209 | 0.2096 | 0.9920 | diagnostic control, not a submission |

@@ -135,7 +135,7 @@ def main():
         byq = defaultdict(list)
         for j, q in enumerate(Nq["train"]):
             byq[q].append(j)
-        kinds = Counter()
+        kinds, comp = Counter(), {r["id"]: "none" for r in rows}
         for i, r in enumerate(rows):
             cls = flags[r["id"]]
             if cls == "none":
@@ -145,8 +145,10 @@ def main():
                 best = float(max(rowdot(ref, [i] * len(js), a_all, js)))
             else:
                 best = float(rowdot(ref, [i], a_all, [tr_index(tr, r["ctx_ids"][0])])[0])
-            kinds[f"{cls}|" + ("same_answer" if best >= LEAK else "related_answer" if best >= 0.5 else "different_answer")] += 1
+            comp[r["id"]] = f"{cls}|" + ("same_answer" if best >= LEAK else "related_answer" if best >= 0.5 else "different_answer")
+            kinds[comp[r["id"]]] += 1
         audit[f"{s}_overlap_composition"] = dict(sorted(kinds.items()))
+        json.dump(comp, open(ROOT / f"data/flags_comp_{s}.json", "w"))  # analysis slices only: built from references
     byq = defaultdict(list)
     for j, q in enumerate(Nq["train"]):
         byq[q].append(j)
