@@ -1,0 +1,48 @@
+ALL_DONE
+21:05:32 start F-shuf rag2c/dense/dev_shuf rag4
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:10<00:10, 10.30s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:13<00:00,  6.20s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:13<00:00,  6.81s/it]
+/Volumes/ssd(mac)2/BLP TASK 2/BLP-TASK-2/.venv/lib/python3.12/site-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['kasa_config', 'lora_ga_config', 'monteclora_config', 'use_bdlora', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+gen 16/1883 19s
+gen 176/1883 248s
+gen 336/1883 459s
+gen 496/1883 663s
+gen 656/1883 827s
+gen 816/1883 996s
+gen 976/1883 1199s
+gen 1136/1883 1378s
+gen 1296/1883 1496s
+gen 1456/1883 1637s
+gen 1616/1883 1795s
+gen 1776/1883 1922s
+done results/phase2c/dev/F-shuf.jsonl 2006 s
+INFO : Checking format of results/phase2c/dev/F-shuf.jsonl
+INFO : results/phase2c/dev/F-shuf.jsonl: format check PASSED.
+INFO : Tracks found -> 2A (Monolingual QA): Bangla
+INFO : Loading BERTScore encoder csebuetnlp/banglabert (layer 9) on mps
+results/phase2c/dev/F-shuf {'n': 1883, 'bertscore_f1': 0.5091, 'bertscore_precision': 0.5798, 'bertscore_recall': 0.4659, 'rouge1': 0.1864, 'rouge2': 0.0488, 'rougeL': 0.1688, 'meteor': 0.1093, 'bleu': 0.0105, 'script_fidelity': 0.9942, 'answer_words_mean': 11.0589, 'ref_words_mean': 26.3898}
+21:39:56 done F-shuf
+21:39:56 start F-mix4 rag2c/dense/dev_mix4 rag4
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:08<00:08,  8.49s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:47<00:00, 26.33s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:47<00:00, 23.66s/it]
+/Volumes/ssd(mac)2/BLP TASK 2/BLP-TASK-2/.venv/lib/python3.12/site-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['kasa_config', 'lora_ga_config', 'monteclora_config', 'use_bdlora', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+gen 16/1883 24s
+gen 176/1883 305s
+gen 336/1883 561s
+gen 496/1883 833s
+gen 656/1883 1072s
+gen 816/1883 1292s
+gen 976/1883 1493s
+gen 1136/1883 1703s
+gen 1296/1883 1868s
+gen 1456/1883 2026s
+gen 1616/1883 2198s
+gen 1776/1883 2356s
+done results/phase2c/dev/F-mix4.jsonl 2415 s
+INFO : Checking format of results/phase2c/dev/F-mix4.jsonl
+INFO : results/phase2c/dev/F-mix4.jsonl: format check PASSED.
+INFO : Tracks found -> 2A (Monolingual QA): Bangla
+INFO : Loading BERTScore encoder csebuetnlp/banglabert (layer 9) on mps
+results/phase2c/dev/F-mix4 {'n': 1883, 'bertscore_f1': 0.5531, 'bertscore_precision': 0.6076, 'bertscore_recall': 0.5237, 'rouge1': 0.2561, 'rouge2': 0.1152, 'rougeL': 0.2333, 'meteor': 0.1846, 'bleu': 0.0679, 'script_fidelity': 0.9936, 'answer_words_mean': 14.5093, 'ref_words_mean': 26.3898}
+22:21:37 done F-mix4
+CONTROLS_DONE

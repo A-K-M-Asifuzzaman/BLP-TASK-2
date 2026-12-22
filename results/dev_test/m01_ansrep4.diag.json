@@ -1,0 +1,40 @@
+{
+ "empty": 0.0,
+ "not_bangla_script": 0.008181074447777475,
+ "much_shorter_than_ref": 0.46332151622579765,
+ "much_longer_than_ref": 0.007908371966184892,
+ "ends_mid_sentence": 0.27024815925824924,
+ "repetition_loop": 0.0,
+ "mostly_restates_question": 0.059449140987182986,
+ "generic_repeated_answer": 0.06681210799018271,
+ "continues_with_new_question": 0.0,
+ "number_mismatch": 0.11344423234251431,
+ "number_match": 0.06490319061903463,
+ "ref_has_number": 0.4346877556585765,
+ "number_match_given_ref_number": 0.1493099121706399,
+ "n": 3667,
+ "n_ref_has_number": 1594,
+ "distinct_answers": 0.8715571311698936,
+ "most_common_answers": [
+  [
+   "রবীন্দ্রনাথ ঠাকুর",
+   22
+  ],
+  [
+   "দার্জিলিং",
+   16
+  ],
+  [
+   "সুন্দরবন",
+   15
+  ],
+  [
+   "কলকাতা বন্দর",
+   14
+  ],
+  [
+   "ভাত",
+   13
+  ]
+ ]
+}

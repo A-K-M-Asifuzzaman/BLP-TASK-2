@@ -1,0 +1,6 @@
+{"project": "BLP", "account": "primary", "kernel": "P01-probe-v1", "authorized_by": "Phase 2A 3.0 GPU-h", "gpu_h_charged": 0.15, "source": "quota delta, see experiments/registry.jsonl"}
+{"project": "BLP", "account": "primary", "kernel": "P02-probe-v2", "authorized_by": "Phase 2A 3.0 GPU-h", "gpu_h_charged": 0.34, "source": "quota delta, see experiments/registry.jsonl"}
+{"project": "BLP", "account": "primary", "kernel": "R01-main-v1", "authorized_by": "Phase 2A 3.0 GPU-h", "gpu_h_charged": 1.46, "source": "quota delta, see experiments/registry.jsonl"}
+{"project": "BLP", "account": "primary", "kernel": "M01", "authorized_by": "Phase 2A 3.0 GPU-h", "gpu_h_charged": 1.04, "source": "quota delta, see experiments/registry.jsonl"}
+{"project": "BLP", "account": "primary", "kernel": "P2B-pilot", "authorized_by": "Phase 2B 2.0 GPU-h", "gpu_h_charged": 0.34, "source": "quota delta, see experiments/registry.jsonl"}
+{"project": "BLP", "account": "primary", "kernel": "D-train", "authorized_by": "Phase 2B 2.0 GPU-h", "gpu_h_charged": 1.2, "source": "quota delta, see experiments/registry.jsonl"}

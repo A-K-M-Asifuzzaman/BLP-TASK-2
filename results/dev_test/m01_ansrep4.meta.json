@@ -1,0 +1,13 @@
+{
+ "adapter": "checkpoints/m01_epoch1",
+ "split": "dev_test",
+ "device": "mps",
+ "decoding": {
+  "do_sample": false,
+  "answer_no_repeat": 4
+ },
+ "max_new_tokens": 160,
+ "bs": 48,
+ "seconds": 1875,
+ "torch": "2.16.0"
+}

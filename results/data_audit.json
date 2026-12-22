@@ -1,0 +1,237 @@
+{
+ "train": {
+  "rows": 13909,
+  "region": {
+   "bd": 7018,
+   "in": 6891
+  },
+  "category": {
+   "general": 1300,
+   "literature": 1088,
+   "names": 1076,
+   "animals": 1013,
+   "geography": 1003,
+   "religion": 919,
+   "tradition": 748,
+   "business": 686,
+   "immigration": 684,
+   "food_drinks": 679,
+   "education": 669,
+   "plants": 635,
+   "sports": 631,
+   "weather": 617,
+   "travel": 614,
+   "events": 598,
+   "language": 574,
+   "cloths": 375
+  },
+  "question_words": {
+   "1": 3.0,
+   "5": 3.0,
+   "25": 4.0,
+   "50": 5.0,
+   "75": 6.0,
+   "95": 8.0,
+   "99": 11.0,
+   "100": 29.0,
+   "mean": 5.484937810051046
+  },
+  "answer_words": {
+   "1": 1.0,
+   "5": 2.0,
+   "25": 13.0,
+   "50": 27.0,
+   "75": 38.0,
+   "95": 49.0,
+   "99": 72.0,
+   "100": 876.0,
+   "mean": 26.938672801783017
+  },
+  "answers_1_3_words": 972,
+  "answers_over_150_words": 33,
+  "empty_answers": 0,
+  "answers_without_bengali_script": 79,
+  "answers_web_artifacts": 138,
+  "answers_no_final_punct": 1797,
+  "question_equals_answer": 0,
+  "duplicate_question_rows": 213,
+  "duplicate_questions_with_conflicting_answers": 160,
+  "rows_sharing_an_answer": 2496,
+  "time_sensitive_questions": 938,
+  "place_named_questions": 3809,
+  "questions_in_both_regions": 209
+ },
+ "dev": {
+  "rows": 1883,
+  "region": {
+   "bd": 953,
+   "in": 930
+  },
+  "category": {
+   "general": 166,
+   "names": 149,
+   "animals": 138,
+   "geography": 127,
+   "education": 121,
+   "literature": 116,
+   "tradition": 109,
+   "religion": 103,
+   "plants": 102,
+   "immigration": 95,
+   "business": 95,
+   "sports": 93,
+   "food_drinks": 90,
+   "weather": 84,
+   "events": 82,
+   "travel": 80,
+   "language": 79,
+   "cloths": 54
+  },
+  "question_words": {
+   "1": 3.0,
+   "5": 3.0,
+   "25": 4.0,
+   "50": 5.0,
+   "75": 6.0,
+   "95": 8.0,
+   "99": 12.0,
+   "100": 20.0,
+   "mean": 5.548592671269251
+  },
+  "answer_words": {
+   "1": 1.0,
+   "5": 3.0,
+   "25": 12.0,
+   "50": 22.0,
+   "75": 36.0,
+   "95": 52.0,
+   "99": 128.36000000000013,
+   "100": 404.0,
+   "mean": 26.38980350504514
+  },
+  "answers_1_3_words": 129,
+  "answers_over_150_words": 12,
+  "empty_answers": 0,
+  "answers_without_bengali_script": 4,
+  "answers_web_artifacts": 12,
+  "answers_no_final_punct": 262,
+  "question_equals_answer": 0,
+  "duplicate_question_rows": 6,
+  "duplicate_questions_with_conflicting_answers": 2,
+  "rows_sharing_an_answer": 89,
+  "time_sensitive_questions": 133,
+  "place_named_questions": 526,
+  "overlap_with_train": {
+   "question": {
+    "none": 1239,
+    "near": 577,
+    "exact": 67
+   },
+   "nearest_train_answer_identical": {
+    "none": 26,
+    "near": 64,
+    "exact": 9
+   },
+   "answer_verbatim_in_train": 286,
+   "answer_verbatim_in_train_over_5_words": 248,
+   "nearest_question_cosine": {
+    "1": 0.36853328347206116,
+    "5": 0.4678632616996765,
+    "25": 0.6180083751678467,
+    "50": 0.7283387184143066,
+    "75": 0.8421689867973328,
+    "95": 0.9907476902008057,
+    "99": 1.0000001192092896,
+    "100": 1.000000238418579,
+    "mean": 0.7258046865463257
+   }
+  }
+ },
+ "dev_test": {
+  "rows": 3667,
+  "region": {
+   "bd": 1521,
+   "in": 2146
+  },
+  "category": {
+   "general": 350,
+   "literature": 331,
+   "animals": 283,
+   "names": 266,
+   "geography": 249,
+   "religion": 240,
+   "tradition": 197,
+   "immigration": 189,
+   "food_drinks": 183,
+   "business": 176,
+   "sports": 169,
+   "plants": 169,
+   "education": 165,
+   "weather": 160,
+   "events": 156,
+   "language": 148,
+   "travel": 147,
+   "cloths": 89
+  },
+  "question_words": {
+   "1": 3.0,
+   "5": 3.0,
+   "25": 4.0,
+   "50": 5.0,
+   "75": 6.0,
+   "95": 8.0,
+   "99": 11.0,
+   "100": 22.0,
+   "mean": 5.414507772020725
+  },
+  "answer_words": {
+   "1": 1.0,
+   "5": 5.0,
+   "25": 18.0,
+   "50": 31.0,
+   "75": 40.0,
+   "95": 49.0,
+   "99": 54.0,
+   "100": 77.0,
+   "mean": 29.19443686937551
+  },
+  "answers_1_3_words": 130,
+  "answers_over_150_words": 0,
+  "empty_answers": 0,
+  "answers_without_bengali_script": 4,
+  "answers_web_artifacts": 37,
+  "answers_no_final_punct": 222,
+  "question_equals_answer": 0,
+  "duplicate_question_rows": 18,
+  "duplicate_questions_with_conflicting_answers": 10,
+  "rows_sharing_an_answer": 355,
+  "time_sensitive_questions": 247,
+  "place_named_questions": 1098,
+  "overlap_with_train": {
+   "question": {
+    "none": 2327,
+    "exact": 123,
+    "near": 1217
+   },
+   "nearest_train_answer_identical": {
+    "none": 85,
+    "exact": 36,
+    "near": 126
+   },
+   "answer_verbatim_in_train": 742,
+   "answer_verbatim_in_train_over_5_words": 689,
+   "nearest_question_cosine": {
+    "1": 0.3759843409061432,
+    "5": 0.4761630892753601,
+    "25": 0.6206653118133545,
+    "50": 0.7374916672706604,
+    "75": 0.8497299551963806,
+    "95": 0.982660174369812,
+    "99": 1.0,
+    "100": 1.000000238418579,
+    "mean": 0.7331891059875488
+   }
+  }
+ },
+ "dev_vs_dev_test_exact_questions": 19
+}

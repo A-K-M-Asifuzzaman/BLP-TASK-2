@@ -1,0 +1,40 @@
+{
+ "empty": 0.0,
+ "not_bangla_script": 0.0002727024815925825,
+ "much_shorter_than_ref": 0.6032178892827925,
+ "much_longer_than_ref": 0.00109080992637033,
+ "ends_mid_sentence": 0.024815925824925006,
+ "repetition_loop": 0.0,
+ "mostly_restates_question": 0.2817016634851377,
+ "generic_repeated_answer": 0.0,
+ "continues_with_new_question": 0.0,
+ "number_mismatch": 0.09626397600218162,
+ "number_match": 0.02836105808562858,
+ "ref_has_number": 0.4346877556585765,
+ "number_match_given_ref_number": 0.06524466750313676,
+ "n": 3667,
+ "n_ref_has_number": 1594,
+ "distinct_answers": 0.9743659667302973,
+ "most_common_answers": [
+  [
+   "বাংলাদেশের সবচেয়ে প্রিয় খাবার হল মাছ।",
+   4
+  ],
+  [
+   "পথের পাঁচালী",
+   4
+  ],
+  [
+   "বাংলাদেশের সর্বনিম্ন তাপমাত্রা ১৬ ডিগ্রি সেলসিয়াস।",
+   3
+  ],
+  [
+   "সুন্দরবন হল ভারতের বৃহত্তম বন্দর।",
+   3
+  ],
+  [
+   "ক্রিকেট বিশ্বের সবচেয়ে জনপ্রিয় খেলা।",
+   3
+  ]
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "n_queries": 2000,
+ "none_like": 1337,
+ "with_paraphrase_partner": 511,
+ "encode_seconds_incl_cache": {
+  "e5-base-q": 26.6,
+  "e5-base-qa": 77.6,
+  "bge-m3-q": 107.9,
+  "bge-m3-qa": 250.9
+ },
+ "systems": {
+  "tfidf-q": {
+   "ans_bs2_all": 0.5533,
+   "ans_bs2_none_like": 0.5223,
+   "para_r2": 0.3738,
+   "para_r2_none_like": 0.2959
+  },
+  "e5-base-q": {
+   "ans_bs2_all": 0.5742,
+   "ans_bs2_none_like": 0.5475,
+   "para_r2": 0.501,
+   "para_r2_none_like": 0.4682
+  },
+  "e5-base-qa": {
+   "ans_bs2_all": 0.5896,
+   "ans_bs2_none_like": 0.5638,
+   "para_r2": 0.5675,
+   "para_r2_none_like": 0.5581
+  },
+  "bge-m3-q": {
+   "ans_bs2_all": 0.5808,
+   "ans_bs2_none_like": 0.5559,
+   "para_r2": 0.5303,
+   "para_r2_none_like": 0.5169
+  },
+  "bge-m3-qa": {
+   "ans_bs2_all": 0.5787,
+   "ans_bs2_none_like": 0.558,
+   "para_r2": 0.5382,
+   "para_r2_none_like": 0.5393
+  }
+ }
+}

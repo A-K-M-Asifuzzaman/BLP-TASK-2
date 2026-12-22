@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/AridHasan/blp27_task2",
+  "commit": "de491fe8c00a0e41eaad208e9d39a6c39b483f6f",
+  "files": {
+    "train": {
+      "rows": 13909,
+      "sha256": "3fac9940f41e240bd82409bd0e33863fcccf52ca5f964ba6a458bd4414b9b88a"
+    },
+    "dev": {
+      "rows": 1883,
+      "sha256": "0fca4db93236049d3c1c0f3ba20f1649dc0f30368eb72328ac4913d3f572416e"
+    },
+    "dev_test": {
+      "rows": 3667,
+      "sha256": "99ac2f7e44f129e26cc05cfa4255e50f25715d03089108196c1b5d7bc08e47e7"
+    }
+  }
+}

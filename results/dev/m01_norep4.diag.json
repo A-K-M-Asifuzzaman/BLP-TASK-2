@@ -1,0 +1,40 @@
+{
+ "empty": 0.0,
+ "not_bangla_script": 0.009559214020180564,
+ "much_shorter_than_ref": 0.3377588953797132,
+ "much_longer_than_ref": 0.02177376526818906,
+ "ends_mid_sentence": 0.2703133297928837,
+ "repetition_loop": 0.0,
+ "mostly_restates_question": 0.017525225703664365,
+ "generic_repeated_answer": 0.024429102496016993,
+ "continues_with_new_question": 0.0,
+ "number_mismatch": 0.11842804036112586,
+ "number_match": 0.0647902283590016,
+ "ref_has_number": 0.3898035050451407,
+ "number_match_given_ref_number": 0.16621253405994552,
+ "n": 1883,
+ "n_ref_has_number": 734,
+ "distinct_answers": 0.924057355284121,
+ "most_common_answers": [
+  [
+   "রবীন্দ্রনাথ ঠাকুর",
+   17
+  ],
+  [
+   "সুন্দরবন",
+   7
+  ],
+  [
+   "ক্রিকেট",
+   6
+  ],
+  [
+   "কলকাতা।",
+   6
+  ],
+  [
+   "চীন",
+   5
+  ]
+ ]
+}

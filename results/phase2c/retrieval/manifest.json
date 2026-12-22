@@ -1,0 +1,26 @@
+{
+ "train_pool": 13909,
+ "top_n": 8,
+ "rrf_k": 60,
+ "fusion_pool": 50,
+ "encoder": "e5-base",
+ "encoder_id": "intfloat/multilingual-e5-base",
+ "encoder_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+ "pooling": "mean",
+ "field": "qa",
+ "query": "dev question only",
+ "files": {
+  "tfidf/dev.jsonl": "075743131f984e610a3a1e64f03cdbde721061ce76ceee1183caf3e22860bc76",
+  "tfidf/dev_shuf.jsonl": "797f203d036e84f4b63d2ea625982864cefb36c93167cb388559a2fd564a3a87",
+  "tfidf/dev_mix4.jsonl": "62d0fc90e0ac3c2ec17fa50231193895ec8b1f5c94b9ef4fe0a9a626274ff210",
+  "tfidf_dev_ranking.json": "78dcc2a095e42267a1304ef678b4795a1f6aaaca95631259cdb29a5c14fb5109",
+  "dense/dev.jsonl": "5383a7391e3f7308d170d9d01c3c3e2d349d8fc38923e4f44b4b4cdade63001d",
+  "dense/dev_shuf.jsonl": "40df0c3ac3c2f5ff9b74ce8c3aee4b0b76c15c7bf3541211ea437a76ff99d0af",
+  "dense/dev_mix4.jsonl": "15a888f670644141c34f8caf04d42c7d539a51059c3631ebf6fceec9a6194c62",
+  "dense_dev_ranking.json": "77a218ffdff0c4f35ae75f8c694346cce6e1cbcdd0bbb09e47d41297a7725b7a",
+  "hybrid/dev.jsonl": "30edaa690f22b1839db1bd1f41c67037551ad5de96603333627d7c1f18f144b7",
+  "hybrid/dev_shuf.jsonl": "fea6819b7d1c26f8fbe7c6e6b04c5e1ebebf2a91072a8644177c5aa9ce371356",
+  "hybrid/dev_mix4.jsonl": "8ebb767ab162ddc0a8a7aa5e2daae673fc46364d391e12a498f9526b60f30d03",
+  "hybrid_dev_ranking.json": "55723d70c5fa8d4c18c187436b21abef55dd4ec09b68add7a6afb8fd7a6c03e4"
+ }
+}

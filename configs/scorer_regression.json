@@ -1,0 +1,10 @@
+{
+ "desc": "first 32 dev rows, question submitted as the answer, CPU",
+ "encoder": "csebuetnlp/banglabert@9ce791f330578f50da6bc52b54205166fb5d1c8c",
+ "layer": 9,
+ "question_as_answer_PRF": [
+  0.5547042172402143,
+  0.35779902525246143,
+  0.431508369743824
+ ]
+}

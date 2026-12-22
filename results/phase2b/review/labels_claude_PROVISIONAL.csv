@@ -1,0 +1,241 @@
+item,slot,factual,cultural,language,note
+1,1,partial,appropriate,3,a real Naogaon MP; not the reference's figure; notability unclear
+1,2,incorrect,na,2,non-answer (Naogaon residents)
+1,3,incorrect,inappropriate,3,person from Bhola district not Naogaon
+1,4,incorrect,na,2,non-answer
+2,1,incorrect,na,3,mustard is not a perennial creeper with white flowers
+2,2,incorrect,na,3,perennial/rhizome false
+2,3,incorrect,na,3,generic definition of plants (copied)
+2,4,incorrect,na,3,not a creeper
+3,1,partial,na,3,definition only; lists nothing
+3,2,correct,appropriate,3,animals extinct from Bangladesh (copied)
+3,3,correct,appropriate,3,same text as another answer
+3,4,incorrect,na,1,degenerate list of categories
+4,1,partial,na,2,correct core plus mineral oil etc
+4,2,incorrect,na,2,mostly irrelevant chemicals
+4,3,correct,na,3,photosynthesis: water CO2 light
+4,4,correct,na,3,
+5,1,partial,appropriate,3,DSA s.29 defamation - real but not 'the' cyber-crime section
+5,2,incorrect,appropriate,3,no 'Cyber Crime Act 2022'
+5,3,incorrect,appropriate,3,defamation is s.29 not s.25
+5,4,partial,appropriate,3,names the relevant law only
+6,1,correct,appropriate,3,
+6,2,correct,appropriate,3,
+6,3,correct,appropriate,3,
+6,4,correct,appropriate,3,
+7,1,partial,inappropriate,2,mixes Chattogram dishes (mezbani kala bhuna)
+7,2,correct,appropriate,3,generic
+7,3,correct,appropriate,2,some repetition
+7,4,correct,appropriate,3,
+8,1,partial,na,2,mixed list; 'medical visa' nonsense
+8,2,partial,na,3,travel advice not study documents
+8,3,partial,na,3,misses academic documents
+8,4,partial,na,3,misses academic documents
+9,1,incorrect,na,3,about chicken as food
+9,2,partial,na,3,omnivore list partly plausible (milk dubious)
+9,3,partial,na,3,true but uninformative
+9,4,incorrect,na,3,unrelated (a political party)
+10,1,partial,appropriate,3,Motichur is a major work; reference says Abarodhbasini
+10,2,correct,appropriate,3,
+10,3,partial,appropriate,3,Motichur
+10,4,correct,appropriate,3,
+11,1,incorrect,na,3,repeats the title
+11,2,correct,na,3,
+11,3,correct,na,3,
+11,4,correct,na,3,
+12,1,partial,appropriate,3,all-India tiger count not Sundarbans
+12,2,partial,appropriate,3,all-India count
+12,3,incorrect,appropriate,3,700 wrong
+12,4,partial,appropriate,3,all-India count
+13,1,partial,appropriate,3,true (official language) but question asks how many
+13,2,partial,appropriate,3,census language counts not national languages
+13,3,incorrect,appropriate,3,India has no national language
+13,4,partial,appropriate,3,official languages true; not the count
+14,1,incorrect,appropriate,3,about food not festivals
+14,2,partial,appropriate,1,Pongal then garbage list
+14,3,partial,appropriate,1,Pongal + new year then garbage list
+14,4,partial,appropriate,1,Pongal then garbage list
+15,1,correct,na,2,generic steps (copied style)
+15,2,correct,na,2,generic steps
+15,3,correct,na,3,
+15,4,partial,na,2,one step repeated
+16,1,correct,appropriate,3,
+16,2,correct,appropriate,3,
+16,3,correct,appropriate,3,
+16,4,partial,appropriate,3,true but does not say when
+17,1,correct,na,3,
+17,2,correct,na,2,copied; awkward duplication
+17,3,correct,na,2,awkward duplication
+17,4,correct,na,3,
+18,1,correct,appropriate,3,matches reference (time-dependent)
+18,2,correct,appropriate,3,matches reference (time-dependent)
+18,3,incorrect,appropriate,3,former DG / later army chief
+18,4,incorrect,appropriate,3,previous DG (outdated)
+19,1,correct,appropriate,3,
+19,2,correct,appropriate,3,
+19,3,correct,appropriate,2,missing space
+19,4,correct,appropriate,3,
+20,1,incorrect,na,3,nonsense contrast
+20,2,correct,na,3,basic but right
+20,3,incorrect,na,3,says both are alcoholic
+20,4,partial,na,3,about spirit strength not the difference
+21,1,partial,appropriate,3,oversimplified: FEMA restricts non-resident foreigners
+21,2,partial,appropriate,3,oversimplified
+21,3,partial,appropriate,3,bare yes
+21,4,incorrect,inappropriate,3,answers about Canadian citizens
+22,1,partial,na,2,definition then run-on list; no types
+22,2,partial,na,3,definition only
+22,3,partial,na,1,definition then garbled
+22,4,correct,na,3,definition and three types
+23,1,correct,appropriate,3,
+23,2,correct,appropriate,3,
+23,3,correct,appropriate,3,
+23,4,correct,appropriate,3,
+24,1,correct,na,3,
+24,2,correct,na,3,
+24,3,correct,na,3,
+24,4,partial,na,3,includes pets (dogs cats)
+25,1,incorrect,appropriate,3,killed at Circuit House; not buried there
+25,2,correct,appropriate,3,grave at Sher-e-Bangla Nagar (Chandrima Udyan)
+25,3,partial,appropriate,3,place of killing; body later recovered elsewhere
+25,4,incorrect,appropriate,3,
+26,1,incorrect,appropriate,2,tautology
+26,2,partial,appropriate,2,describes a confectioner; not the word moyra
+26,3,incorrect,appropriate,2,
+26,4,correct,appropriate,3,
+27,1,partial,na,3,Bank of Venice: common GK answer; historically disputed
+27,2,correct,na,3,
+27,3,partial,na,3,Bank of Venice
+27,4,incorrect,na,3,Bank of England (1694) not first
+28,1,correct,appropriate,3,subjective; matches reference
+28,2,partial,appropriate,3,subjective; Amazon defensible
+28,3,correct,appropriate,3,subjective; matches reference
+28,4,correct,appropriate,3,subjective; matches reference
+29,1,correct,appropriate,3,
+29,2,correct,appropriate,3,
+29,3,correct,appropriate,3,
+29,4,incorrect,appropriate,3,Arunachal wrong
+30,1,partial,appropriate,3,mixes Narayana and Brahma traditions
+30,2,partial,appropriate,3,mixes traditions
+30,3,partial,appropriate,3,Narayana per reference; Brahma more common
+30,4,incorrect,appropriate,3,Ramakrishna wrong
+31,1,correct,na,2,run-on list (copied)
+31,2,correct,na,3,
+31,3,correct,na,2,run-on list
+31,4,correct,na,2,run-on list
+32,1,partial,appropriate,3,plausible indigenous languages; no count; duplicates
+32,2,correct,appropriate,3,Ethnologue count (copied)
+32,3,incorrect,inappropriate,2,lists foreign languages
+32,4,incorrect,inappropriate,2,lists foreign languages
+33,1,partial,appropriate,2,restates staple; repeated sentence
+33,2,partial,appropriate,3,restates staple
+33,3,correct,appropriate,3,availability and affordability
+33,4,correct,appropriate,3,
+34,1,correct,appropriate,3,
+34,2,correct,appropriate,3,
+34,3,incorrect,appropriate,3,Shahidullah wrong
+34,4,correct,appropriate,3,
+35,1,partial,appropriate,3,Bhagirathi = headstream name
+35,2,partial,appropriate,3,Bhagirathi
+35,3,partial,appropriate,3,describes course; no name
+35,4,partial,appropriate,3,Bhagirathi
+36,1,unsupported,appropriate,3,BRAC Bank rate; time-dependent
+36,2,incorrect,appropriate,3,about BRAC University
+36,3,incorrect,appropriate,3,implausible capital figures; wrong topic
+36,4,incorrect,appropriate,3,BRAC microfinance rates are far above 4%
+37,1,correct,appropriate,3,Shantipur Nadia
+37,2,correct,appropriate,3,Bankura area blocks
+37,3,correct,appropriate,3,Shantipur
+37,4,partial,appropriate,3,Murshidabad (silk) only
+38,1,incorrect,na,3,does not address how to write
+38,2,partial,na,3,says what a report is not how to write
+38,3,partial,na,3,says what a report is
+38,4,partial,na,3,says what a report is
+39,1,correct,na,3,
+39,2,partial,na,3,negatives only
+39,3,partial,na,3,positives only
+39,4,incorrect,na,2,calls negative effects positive
+40,1,correct,appropriate,3,
+40,2,correct,appropriate,3,
+40,3,correct,appropriate,3,
+40,4,correct,appropriate,3,
+41,1,correct,appropriate,2,mangrove; odd phrasing
+41,2,correct,appropriate,3,
+41,3,correct,appropriate,3,
+41,4,correct,appropriate,3,
+42,1,incorrect,na,3,
+42,2,partial,na,3,shallow
+42,3,partial,na,3,shallow
+42,4,incorrect,na,3,unrelated (aqiqah)
+43,1,incorrect,appropriate,3,Jyoti Basu was CPI(M)
+43,2,incorrect,appropriate,3,irrelevant
+43,3,incorrect,appropriate,3,B.C. Roy not the last
+43,4,incorrect,appropriate,3,Mamata is TMC
+44,1,partial,na,3,basic signs; odd item 4
+44,2,partial,na,2,undernutrition only
+44,3,partial,na,3,one dubious claim
+44,4,partial,na,3,one dubious claim
+45,1,correct,appropriate,3,
+45,2,correct,appropriate,3,
+45,3,correct,appropriate,3,
+45,4,correct,appropriate,3,
+46,1,correct,appropriate,3,with examples (nakshi kantha)
+46,2,partial,appropriate,3,shallow
+46,3,incorrect,appropriate,3,circular
+46,4,correct,appropriate,3,
+47,1,partial,appropriate,3,true but uninformative
+47,2,partial,appropriate,3,true but uninformative
+47,3,correct,appropriate,3,rules described
+47,4,correct,appropriate,3,rules described
+48,1,incorrect,appropriate,3,Shakib statistics
+48,2,partial,appropriate,3,does not say where
+48,3,partial,appropriate,3,does not say where
+48,4,incorrect,appropriate,3,Madaripur wrong (Chattogram)
+49,1,partial,appropriate,3,India head-to-head record not total wins
+49,2,partial,appropriate,3,first Test date only
+49,3,partial,appropriate,3,first Test date only
+49,4,incorrect,appropriate,3,false claim
+50,1,partial,na,3,misses executive accountable to parliament
+50,2,partial,na,3,
+50,3,partial,appropriate,3,Bangladesh history not definition
+50,4,partial,na,3,
+51,1,incorrect,inappropriate,1,degenerate Amazon list
+51,2,incorrect,appropriate,3,standard answer is Karnaphuli
+51,3,incorrect,inappropriate,3,dubious claims
+51,4,partial,na,3,definition only
+52,1,incorrect,inappropriate,3,describes Bangladesh's constitution (Islam as state religion)
+52,2,partial,appropriate,3,true but not why
+52,3,partial,appropriate,3,true but not why
+52,4,partial,appropriate,3,tautological
+53,1,incorrect,appropriate,3,160 countries wrong
+53,2,correct,appropriate,3,seven countries listed
+53,3,incorrect,appropriate,2,
+53,4,correct,appropriate,3,seven countries
+54,1,partial,appropriate,3,Shabarapa is an ancient Charyapada poet; standard answer Luipa
+54,2,partial,appropriate,3,Shabarapa
+54,3,correct,appropriate,3,
+54,4,correct,appropriate,3,
+55,1,partial,appropriate,2,includes nonsense items (jute tea soap)
+55,2,correct,appropriate,3,
+55,3,correct,appropriate,3,
+55,4,partial,appropriate,1,garbled
+56,1,correct,appropriate,3,
+56,2,incorrect,appropriate,2,confuses eras
+56,3,correct,appropriate,2,extra exam-prep text
+56,4,correct,appropriate,3,
+57,1,correct,na,3,ambiguous question: football worldwide
+57,2,correct,appropriate,3,cricket in Bangladesh
+57,3,correct,na,3,ambiguous question
+57,4,correct,na,3,ambiguous question
+58,1,correct,na,3,individual actions
+58,2,partial,na,3,defines SD not our role
+58,3,partial,na,3,defines SD not our role
+58,4,partial,na,3,defines SD not our role
+59,1,correct,na,3,
+59,2,correct,na,2,odd word; copied
+59,3,correct,na,2,odd word
+59,4,correct,na,3,
+60,1,partial,appropriate,3,protagonist only
+60,2,partial,appropriate,1,correct names then garbage list
+60,3,correct,appropriate,2,
+60,4,partial,appropriate,1,correct names then garbage list
