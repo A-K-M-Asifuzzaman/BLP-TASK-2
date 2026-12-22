@@ -72,3 +72,16 @@ python scripts/p2d_report.py results/phase2d/kaggle/p2d_full
 Use `notebooks/kaggle/final_test_collaborator.ipynb` after the organisers release the test set (15 January 2027) and the
 owner has given the go-ahead. The preparation and steps are the same, plus one extra input: a dataset holding the official
 Bangla test file. Set `INPUT` to its path. Estimate: 10-20 minutes wall time, 0.4-0.7 GPU-h. See `docs/FINAL_SYSTEM.md`.
+
+## Pilot package and check (owner)
+
+- `python scripts/make_handoff.py` builds `handoff/phase2d_pilot/` (gitignored, about 90 MB): adapter zip with licence and
+  notice, the pinned notebook, `START_HERE.md`, `RUN_REPORT.txt` and checksums. Send the folder privately.
+- When the pilot comes back:
+  ```
+  mkdir -p results/phase2d/kaggle && unzip p2d_pilot.zip -d results/phase2d/kaggle/
+  python scripts/p2d_pilot_check.py results/phase2d/kaggle/p2d_pilot --log <log> --quota-before <h> --quota-after <h>
+  ```
+  This applies `PILOT_GO_NO_GO.md`, projects the cost of the full run and shows no scores.
+- **After an accepted GO**, the full run uses the same notebook, the same dataset and the same settings, with
+  `MODE = "full"` in the first code cell. Nothing else changes. At least 6 GPU-hours must be left.

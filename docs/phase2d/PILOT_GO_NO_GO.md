@@ -1,0 +1,23 @@
+# Pilot go/no-go criteria
+
+Written on 2026-12-23, **before any pilot output existed**. They cover feasibility and integrity only.
+`scripts/p2d_pilot_check.py` applies them and prints **no score and no score difference**: pilot scores must not
+influence conditions or selection. (The Kaggle log does contain them, because the script tests the scoring step.)
+
+| # | Check | GO requires | Why |
+|---|---|---|---|
+| 1 | Revisions | code commit `beeb4d6`, adapter SHA-256, model revision, decoding settings and the 160 question ids all as registered | same experiment as pre-registered |
+| 2 | Completeness | all 5 conditions and the E0 control complete on 160 questions, scoring files present, no budget stop | the whole path works on Kaggle |
+| 3 | Baseline integrity | at least 90% of C0 answers identical to frozen System C (Mac) | shows the adapter, prompt and evidence are right; an earlier Mac/T4 check gave 97% (233 of 240) |
+| 4 | Memory | peak allocated + 1.4 GB is at most 13.5 GB on each T4 (14.6 GB usable) | the full run has a 395-token prompt, the pilot at most 209; at 64 beams that adds about 1.4 GB of cache |
+| 5 | Runtime | projected end of generation at most 7,650 s after the script starts (85% of the 9,000 s guard) | leaves a margin, so that no condition is cut |
+| 6 | Quota | projected charge at most 6 GPU-h, and at least that much quota left on the account | the approved ceiling |
+
+**Reported, but not a reason to stop:** cut-off, repetition and degenerate answers, and answers that end below the
+minimum length after clean-up. They are registered outcomes of the full run (selection criterion 4), so judging them now
+would be a selection.
+
+**If only check 5 or 6 fails,** the pre-registration allows dropping a condition *as a whole*, with the drop reported. No
+condition or value may be changed. The owner decides.
+
+The full run starts only after the owner accepts the recommendation.

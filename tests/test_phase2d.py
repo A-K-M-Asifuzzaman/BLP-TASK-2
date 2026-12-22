@@ -95,3 +95,43 @@ def test_submission_validator(tmp_path):
                               capture_output=True).returncode
     assert code(rows) == 0
     assert code(rows[:-1]) != 0 and code([{**rows[0], "answer": " "}] + rows[1:]) != 0 and code(rows + rows[:1]) != 0
+
+
+def fake_pilot(d, secs=60, peak=9.0, c0_edits=0, commit=None):
+    """a complete SYNTHETIC pilot folder and log"""
+    import random
+
+    from p2d import ADAPTER_SHA, CONDITIONS
+    from p2d_pilot_check import COMMIT, REVISION
+    mac = {r["id"]: r["answer"] for r in map(json.loads, open(ROOT / "results/phase2b/dev/C.jsonl", encoding="utf-8"))}
+    rows = random.Random(0).sample(DEV, 160)
+    for c in [*CONDITIONS, "E0"]:
+        with open(d / f"{c}.jsonl", "w", encoding="utf-8") as f:
+            f.writelines(json.dumps({"id": r["id"], "answer": "ভিন্ন" if c == "C0" and i < c0_edits else mac[r["id"]]}) + "\n" for i, r in enumerate(rows))
+        (d / f"{c}.items.jsonl").write_text("".join(json.dumps({"id": r["id"], "f1": 0.123456}) + "\n" for r in rows))
+        if c != "E0":
+            (d / f"{c}.tokens.jsonl").write_text("".join(json.dumps({"id": r["id"], "answer_tokens": 30}) + "\n" for r in rows))
+    w = {c: {"seconds": secs, "rows": 80, "done_before": 0, "stopped_by_budget": False, "peak_gb": peak} for c in CONDITIONS}
+    (d / "meta.json").write_text(json.dumps({"mode": "pilot", "test": False, "conditions": CONDITIONS, "style": "rag2", "max_new": 160, "answer_no_repeat": 4,
+                                             "bs": 16, "adapter_sha256": ADAPTER_SHA, "revision": REVISION, "commit": commit or COMMIT,
+                                             "workers": {"0": w, "1": w}, "total_seconds": 500 + 5 * secs}))
+    ev = [(200, "+ pip freeze > x\n"), (350, "gen 16/80 10s\n"), (340 + 5 * secs, "[gpu0] B4L2 {}\n"), (500 + 5 * secs, "last line\nDONE x\n")]
+    (d / "k.log").write_text("[" + "\n,".join(json.dumps({"stream_name": "stdout", "time": t, "data": s}) for t, s in ev) + "]")
+    return d
+
+
+def test_pilot_check_go_and_each_no_go(tmp_path):
+    from p2d_pilot_check import check
+
+    def run(name, after=44, **kw):
+        d = tmp_path / name
+        d.mkdir()
+        return check(fake_pilot(d, **kw), d / "k.log", 45, after)
+    ok = run("ok")
+    assert ok["recommendation"] == "GO", ok
+    assert ok["measured"]["download_and_load_model_s"] == 140 and ok["measured"]["scoring_s"] == 160
+    assert "0.123456" not in json.dumps(ok) and "f1" not in json.dumps(ok).lower()  # never shows a score
+    bad = {"slow": ("5_runtime", {"secs": 200}), "mem": ("4_memory", {"peak": 12.5}), "base": ("3_baseline", {"c0_edits": 20}),
+           "rev": ("1_revisions", {"commit": "0" * 40}), "quota": ("6_quota", {"after": 3})}
+    for n, (k, kw) in bad.items():
+        assert run(n, **kw)["recommendation"].startswith("NO-GO") and k in run(n + "2", **kw)["recommendation"], n
