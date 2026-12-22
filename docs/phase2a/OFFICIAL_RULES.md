@@ -68,4 +68,4 @@ T4 (with transformers 4.57 and 5.17 respectively). `tests/test_pipeline.py` free
 ## Development leaderboard, 2A-bn, read 2026-12-22
 
 Public scores on dev-test, for context only. They are other teams' claims and nothing here was tuned on them.
-16 entries. Top: 0.5837, 0.5836, 0.5831, 0.5811. Median 0.562. Organisers' mT5: 0.5081. **We have not submitted.**
+16 entries. Top: 0.5837, 0.5836, 0.5831, 0.5811. Median 0.562. Organisers' mT5: 0.5081 (the official README reports it as a dev-test result). **We have not submitted.**

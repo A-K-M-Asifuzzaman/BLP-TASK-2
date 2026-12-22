@@ -1,0 +1,42 @@
+verified: {'train': 13909, 'dev': 1883, 'dev_test': 3667}
+train contexts sha256 b76ea7cf4b4c916b7dea2fc2d24a6c70e88980e03f3f001ae925b6cda24afef9
+W1222 04:07:58.464000 169 torch/distributed/run.py:851] 
+W1222 04:07:58.464000 169 torch/distributed/run.py:851] *****************************************
+W1222 04:07:58.464000 169 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1222 04:07:58.464000 169 torch/distributed/run.py:851] *****************************************
+{'config': {'cmd': 'train', 'model': 'hishab/titulm-llama-3.2-3b-v2.0', 'revision': 'ce14af760eff9f6eeed2c44d35266e2e038b688a', 'style': 'rag2', 'out': '/kaggle/working/p2b_full_rag2_bs2', 'train_file': '/tmp/proj/data/rag/train.jsonl', 'dev_file': '', 'epochs': 1.0, 'lr': 0.0002, 'bs': 2, 'accum': 8, 'r': 16, 'max_len': 384, 'max_steps': 0, 'seed': 42, 'stop_at': 1797914878.8568017, 'adapter': None, 'input': None, 'name': 'titulm-3b-lora-2A-bn', 'beams': 1}, 'world': 2, 'n_train': 13909, 'trainable': 24313856, 'steps': 435, 'truncated': 56}
+{'step': 25, 'epoch': 0.058, 'loss': 2.4953, 'lr': 0.00019837448439320027, 's': 114, 'scale': 65536.0, 'peak_gb': 12.66}
+{'step': 50, 'epoch': 0.115, 'loss': 2.1812, 'lr': 0.0001935507835925601, 's': 228, 'scale': 65536.0, 'peak_gb': 12.66}
+{'step': 75, 'epoch': 0.173, 'loss': 2.1937, 'lr': 0.00018568571761675893, 's': 345, 'scale': 65536.0, 'peak_gb': 12.66}
+{'step': 100, 'epoch': 0.23, 'loss': 2.2114, 'lr': 0.00017503498221564025, 's': 460, 'scale': 65536.0, 'peak_gb': 12.66}
+{'step': 125, 'epoch': 0.288, 'loss': 2.1186, 'lr': 0.0001619448361215723, 's': 575, 'scale': 65536.0, 'peak_gb': 12.66}
+{'step': 150, 'epoch': 0.345, 'loss': 2.1711, 'lr': 0.00014684084406997903, 's': 690, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 175, 'epoch': 0.403, 'loss': 2.1553, 'lr': 0.00013021404155695725, 's': 805, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 200, 'epoch': 0.46, 'loss': 2.1094, 'lr': 0.00011260497112202895, 's': 921, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 225, 'epoch': 0.518, 'loss': 2.1589, 'lr': 9.458610914145826e-05, 's': 1036, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 250, 'epoch': 0.575, 'loss': 2.1659, 'lr': 7.674325444256899e-05, 's': 1154, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 275, 'epoch': 0.633, 'loss': 2.1132, 'lr': 5.965648380101916e-05, 's': 1265, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 300, 'epoch': 0.69, 'loss': 2.1165, 'lr': 4.388129346376178e-05, 's': 1380, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 325, 'epoch': 0.748, 'loss': 2.1507, 'lr': 2.993053979266577e-05, 's': 1495, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 350, 'epoch': 0.805, 'loss': 2.1344, 'lr': 1.825776614411082e-05, 's': 1609, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 375, 'epoch': 0.863, 'loss': 2.1395, 'lr': 9.242458032904311e-06, 's': 1721, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 400, 'epoch': 0.92, 'loss': 2.1578, 'lr': 3.1777059397436692e-06, 's': 1831, 'scale': 65536.0, 'peak_gb': 12.75}
+{'step': 425, 'epoch': 0.978, 'loss': 2.104, 'lr': 2.606768482050215e-07, 's': 1947, 'scale': 65536.0, 'peak_gb': 12.75}
+{'epoch_done': 1, 'dev_loss': None, 's': 1991, 'peak_gb': 12.75}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/tmp/proj/notebooks/kaggle/p2b.py:58: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  chk = torch.tensor([sum(float(p.double().sum()) for n, p in m.named_parameters() if "lora_" in n)], device=lm.DEV)
+/tmp/proj/notebooks/kaggle/p2b.py:58: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  chk = torch.tensor([sum(float(p.double().sum()) for n, p in m.named_parameters() if "lora_" in n)], device=lm.DEV)
+[2083s] LoRA weights identical on all ranks: 26.5341
+sha256 /kaggle/working/p2b_full_rag2_bs2/epoch1/adapter_model.safetensors 84a8ea08cbc9b4e8c87878745a64e7fb48e966233331cb990f918809e8b20c6b
+torchrun bs=2 accum=8 exit 0, total s 2120
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 625410 bytes to __results__.html

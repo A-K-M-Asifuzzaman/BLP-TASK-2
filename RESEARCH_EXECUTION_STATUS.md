@@ -1,4 +1,25 @@
-# Research execution status: BLP-2027 Task 2, Phase 2A (2A-bn)
+# Research execution status: BLP-2027 Task 2 (2A-bn)
+
+## Phase 2B (branch `research/blp-task2-phase2b`): complete, stopped at the gate
+
+**Best system: C.** The Phase 2A model (I1b) with the 2 most similar train QA pairs in its prompt. No new training.
+- dev 0.5441; dev-test 0.5271.
+- dev-test vs I1b: +0.0323 [0.0280, 0.0365]; on no-overlap items +0.0207.
+- Ties the copy-nearest control overall on dev-test (+0.0039, not significant).
+
+**Retrieval-augmented LoRA (D)** trained leakage-safe: dev 0.5398. It gave no gain over prompting (pre-registered P3
+failed).
+
+**Factuality review (provisional, Claude labels; needs a human check):** retrieval raises the score from 0.42 to 0.67.
+The copy baseline is as factual as C, despite its low BERTScore on no-overlap items.
+
+**Compute:** 1.54 of the 2.0 approved Kaggle GPU-hours. **No EvalAI upload.**
+
+Details: `docs/phase2b/RESULTS.md`, `OVERLAP_AND_LEAKAGE.md`, `PAPER_AND_NEXT.md`, `COMPUTE.md`, `PREREGISTRATION.md`.
+
+---
+
+# Phase 2A record (historical)
 
 Updated 2026-12-22. Branch `research/blp-task2-phase2a`. **Phase 2A is at its decision gate. Phase 2B has not started.**
 
@@ -13,7 +34,7 @@ tokens (I1b).
 | dev-test | 0.4948 | 0.1565 | 0.9918 |
 
 Against our 1-epoch run of the official mT5 recipe on dev-test (0.4903): +0.0044, 95% CI [0.0008, 0.0085]. Against
-copying the nearest train answer on dev-test (0.5232): -0.0284. Public leaderboard: top 0.5837, organisers 0.5081. **No
+copying the nearest train answer on dev-test (0.5232): -0.0284. Organisers' reported mT5 on dev-test: 0.5081 (official README). Public leaderboard top: 0.5837. **No
 submission has been made.**
 
 ## Task checklist

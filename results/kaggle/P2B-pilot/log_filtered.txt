@@ -1,0 +1,183 @@
+verified: {'train': 13909, 'dev': 1883, 'dev_test': 3667}
+contexts built {"train": "d0adce92c436ecf02887e760f0df0424282f26e4d488b53ab3ee58a417ba22f2", "dev": "9f36d902fa38ac7f4c5c8191915c21611fd89af8a641ad6f017a2a1dc0fb9475", "dev_test": "401e6e5d77e6e9a6073aaf006e75dc800563f5ac81b0770e2534e2cb389b94bf", "dev_shuf": "27580fcf85ae5ed2a53219ded3fb9e4f130d2f87323409dcca8500a663d7163a"}
+W1222 03:59:16.816000 169 torch/distributed/run.py:851] 
+W1222 03:59:16.816000 169 torch/distributed/run.py:851] *****************************************
+W1222 03:59:16.816000 169 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1222 03:59:16.816000 169 torch/distributed/run.py:851] *****************************************
+{'config': {'cmd': 'train', 'model': 'hishab/titulm-llama-3.2-3b-v2.0', 'revision': 'ce14af760eff9f6eeed2c44d35266e2e038b688a', 'style': 'rag3', 'out': '/kaggle/working/p2b_pilot_rag3_bs4', 'train_file': '/tmp/proj/data/rag/train.jsonl', 'dev_file': '', 'epochs': 1.0, 'lr': 0.0002, 'bs': 4, 'accum': 4, 'r': 16, 'max_len': 384, 'max_steps': 25, 'seed': 42, 'stop_at': 1797914657.2478213, 'adapter': None, 'input': None, 'name': 'titulm-3b-lora-2A-bn', 'beams': 1}, 'world': 2, 'n_train': 13909, 'trainable': 24313856, 'steps': 435, 'truncated': 124}
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/tmp/proj/notebooks/kaggle/p2b.py", line 55, in <module>
+[rank0]:     m, tok = lm.main()
+[rank0]:              ~~~~~~~^^
+[rank0]:   File "/tmp/proj/src/lm.py", line 274, in main
+[rank0]:     return train(a)
+[rank0]:   File "/tmp/proj/src/lm.py", line 154, in train
+[rank0]:     loss = net(input_ids=x, attention_mask=mask, labels=y).loss
+[rank0]:            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/distributed.py", line 1699, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/distributed.py", line 1524, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 2120, in forward
+[rank0]:     return self.base_model(
+[rank0]:            ~~~~~~~~~~~~~~~^
+[rank0]:         input_ids=input_ids,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^
+[rank0]:     ...<6 lines>...
+[rank0]:         **kwargs,
+[rank0]:         ^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 359, in forward
+[rank0]:     return self.model(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 456, in forward
+[rank0]:     outputs: BaseModelOutputWithPast = self.model(
+[rank0]:                                        ~~~~~~~~~~^
+[rank0]:         input_ids=input_ids,
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^
+[rank0]:     ...<5 lines>...
+[rank0]:         **kwargs,
+[rank0]:         ^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+[rank0]:     outputs = func(self, *args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 392, in forward
+[rank0]:     hidden_states = decoder_layer(
+[rank0]:         hidden_states,
+[rank0]:     ...<5 lines>...
+[rank0]:         **kwargs,
+[rank0]:     )
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py", line 111, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 311, in forward
+[rank0]:     hidden_states = self.mlp(hidden_states)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 164, in forward
+[rank0]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank0]:                                            ~~~~~~~~~~~~~~^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/layer.py", line 1102, in forward
+[rank0]:     result = result + lora_B(lora_A(dropout(x))) * scaling
+[rank0]:                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 16.81 MiB is free. Including non-PyTorch memory, this process has 14.54 GiB memory in use. Of the allocated memory 14.13 GiB is allocated by PyTorch, and 204.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+W1222 04:01:12.728000 169 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 178 closing signal SIGTERM
+E1222 04:01:13.043000 169 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 177) of binary: /usr/bin/python3
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+    ~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/tmp/proj/notebooks/kaggle/p2b.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-22_04:01:13
+  host      : 4c21af2fadfb
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 178)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 178
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-22_04:01:12
+  host      : 4c21af2fadfb
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 177)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+torchrun bs=4 accum=4 exit 1, total s 196
+W1222 04:01:15.567000 266 torch/distributed/run.py:851] 
+W1222 04:01:15.567000 266 torch/distributed/run.py:851] *****************************************
+W1222 04:01:15.567000 266 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1222 04:01:15.567000 266 torch/distributed/run.py:851] *****************************************
+{'config': {'cmd': 'train', 'model': 'hishab/titulm-llama-3.2-3b-v2.0', 'revision': 'ce14af760eff9f6eeed2c44d35266e2e038b688a', 'style': 'rag3', 'out': '/kaggle/working/p2b_pilot_rag3_bs2', 'train_file': '/tmp/proj/data/rag/train.jsonl', 'dev_file': '', 'epochs': 1.0, 'lr': 0.0002, 'bs': 2, 'accum': 8, 'r': 16, 'max_len': 384, 'max_steps': 25, 'seed': 42, 'stop_at': 1797914775.848009, 'adapter': None, 'input': None, 'name': 'titulm-3b-lora-2A-bn', 'beams': 1}, 'world': 2, 'n_train': 13909, 'trainable': 24313856, 'steps': 435, 'truncated': 124}
+{'step': 25, 'epoch': 0.058, 'loss': 2.4471, 'lr': 0.00019837448439320027, 's': 154, 'scale': 65536.0, 'peak_gb': 12.8}
+{'epoch_done': 1, 'dev_loss': None, 's': 155, 'peak_gb': 12.8}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{'stopped_early': False, 'step': 25}
+/tmp/proj/notebooks/kaggle/p2b.py:56: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  chk = torch.tensor([sum(float(p.double().sum()) for n, p in m.named_parameters() if "lora_" in n)], device=lm.DEV)
+/tmp/proj/notebooks/kaggle/p2b.py:56: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  chk = torch.tensor([sum(float(p.double().sum()) for n, p in m.named_parameters() if "lora_" in n)], device=lm.DEV)
+[192s] LoRA weights identical on all ranks: 22.9899
+sha256 /kaggle/working/p2b_pilot_rag3_bs2/epoch1/adapter_model.safetensors c8c7507e4d36bf12e62e7b47f37d42521d172b48bdeb68d63cf82e924e36709e
+torchrun bs=2 accum=8 exit 0, total s 393
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 353515 bytes to __results__.html

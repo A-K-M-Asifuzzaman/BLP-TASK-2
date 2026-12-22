@@ -1,0 +1,14 @@
+{
+ "adapter": "checkpoints/p2b_rag2_epoch1",
+ "split": "dev",
+ "device": "mps",
+ "style": "plain",
+ "decoding": {
+  "do_sample": false,
+  "answer_no_repeat": 4
+ },
+ "max_new_tokens": 160,
+ "bs": 48,
+ "seconds": 1276,
+ "torch": "2.16.0"
+}

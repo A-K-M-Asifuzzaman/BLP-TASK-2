@@ -89,3 +89,23 @@ def test_no_repeat_in_answer_ignores_prompt():
     s = proc(ids, torch.zeros(1, 12))
     assert s[0, 9] == -float("inf") and s[0, 7] == 0  # "5 6 9" seen in the answer; "5 6 7" only in the prompt
     assert (proc(torch.tensor([[5, 6, 7, 5, 6]]), torch.zeros(1, 12)) == 0).all()  # "5 6" never continued in the answer
+
+
+def test_rag_train_contexts_are_leakage_safe():
+    """built by scripts/build_rag.py: no self, no same normalised question, no target answer in any train context"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from audit_data import norm
+    rows = [json.loads(l) for l in open(ROOT / "data/rag/train.jsonl", encoding="utf-8")]
+    by_id = {r["id"]: r for r in rows}
+    for r in rows:
+        assert r["id"] not in r["ctx_ids"] and len(r["ctx"]) == 3
+        for cid in r["ctx_ids"]:
+            c = by_id[cid]
+            assert norm(c["question"]) != norm(r["question"])
+            assert norm(c["answer"]) != norm(r["answer"])
+        blind = {k: v for k, v in r.items() if k != "answer"}
+        assert lm.prompt_for(blind, "rag3") == lm.prompt_for(r, "rag3")
+    dev_ids = {json.loads(l)["id"] for l in open(ROOT / "data/dev.jsonl")} | {json.loads(l)["id"] for l in open(ROOT / "data/dev_test.jsonl")}
+    for s in ("dev", "dev_test"):  # dev / dev-test contexts come from train only
+        for l in open(ROOT / f"data/rag/{s}.jsonl", encoding="utf-8"):
+            assert all(c in by_id and c not in dev_ids for c in json.loads(l)["ctx_ids"])
