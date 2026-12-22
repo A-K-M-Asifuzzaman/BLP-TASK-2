@@ -1,0 +1,57 @@
+"""Phase 2D checks on SYNTHETIC inputs (test fixtures, not results). Run: .venv/bin/python -m pytest -q tests/test_phase2d.py"""
+import json
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+DEV = [json.loads(l) for l in open(ROOT / "data/dev.jsonl", encoding="utf-8")]
+
+
+def fake_run(d, gains):
+    rng = np.random.default_rng(0)
+    base = rng.uniform(0.4, 0.6, len(DEV))
+    secs = {}
+    for c, g in gains.items():
+        f1 = base + g + (rng.normal(0, 0.002, len(DEV)) if c != "C0" else 0)
+        with open(d / f"{c}.items.jsonl", "w") as f:
+            f.writelines(json.dumps({"id": r["id"], "f1": float(x), "region": r["region"], "category": r["category"]}) + "\n" for r, x in zip(DEV, f1))
+        with open(d / f"{c}.jsonl", "w", encoding="utf-8") as f:
+            f.writelines(json.dumps({"id": r["id"], "answer": "ঢাকা বাংলাদেশের রাজধানী শহর"}, ensure_ascii=False) + "\n" for r in DEV)
+        with open(d / f"{c}.tokens.jsonl", "w") as f:
+            f.writelines(json.dumps({"id": r["id"], "answer_tokens": 20}) + "\n" for r in DEV)
+        (d / f"{c}.json").write_text(json.dumps({"overall": {"bertscore_f1": float(f1.mean()), "bertscore_precision": 0.6, "bertscore_recall": 0.5,
+                                                             "script_fidelity": 0.99, "answer_words_mean": 13}}))
+        secs[c] = {"seconds": 100 if c != "B4" else 900}
+    (d / "meta.json").write_text(json.dumps({"mode": "full", "complete": {c: True for c in gains}, "workers": {"0": secs, "1": secs}}))
+
+
+def test_decision_rule_selects_only_a_clean_cheap_gain(tmp_path):
+    from p2d_report import analyse
+    fake_run(tmp_path, {"C0": 0, "M24": 0.02, "M46": 0.0, "B4": 0.03, "B4L2": -0.01, "E0": -0.01})
+    rep = analyse(tmp_path, mac_c=None)
+    assert rep["criteria"]["M24"]["pass"]
+    assert not rep["criteria"]["M46"]["1_clean_gain"] and not rep["criteria"]["B4L2"]["pass"]
+    assert not rep["criteria"]["B4"]["5_cost_le_4x_C0"]  # 9x the C0 time
+    assert rep["selected"] == "M24"
+
+
+def test_retains_c_when_nothing_passes(tmp_path):
+    from p2d_report import analyse
+    fake_run(tmp_path, {"C0": 0, "M24": 0.0, "M46": -0.02, "B4": 0.0, "B4L2": 0.0, "E0": 0.05})
+    assert analyse(tmp_path, mac_c=None)["selected"] == "C0 (retain C)"
+
+
+def test_hidden_test_contexts_use_questions_only_and_match_c(tmp_path, monkeypatch):
+    q = tmp_path / "q.jsonl"
+    q.write_text("".join(json.dumps({"id": r["id"], "lang": "bn", "question": r["question"]}, ensure_ascii=False) + "\n" for r in DEV[:40]))
+    monkeypatch.setenv("INPUT", str(q))
+    sys.path.insert(0, str(ROOT / "notebooks/kaggle"))
+    import p2d
+    got = p2d.predict_rows()
+    old = [json.loads(l) for l in open(ROOT / "data/rag/dev.jsonl", encoding="utf-8")][:40]
+    assert all("answer" not in g for g in got)
+    assert [[c[:2] for c in g["ctx"]] for g in got] == [[c[:2] for c in o["ctx"]] for o in old]
