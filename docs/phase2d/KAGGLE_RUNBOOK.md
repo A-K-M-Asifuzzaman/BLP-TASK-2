@@ -66,3 +66,9 @@ python scripts/p2d_report.py results/phase2d/kaggle/p2d_full
   - quota before and after;
   - the approval it was charged to.
 - **The pilot** is only checked for speed, memory and truncation. Its scores are not used for any decision.
+
+## Later: blind-test predictions
+
+Use `notebooks/kaggle/final_test_collaborator.ipynb` after the organisers release the test set (15 January 2027) and the
+owner has given the go-ahead. The preparation and steps are the same, plus one extra input: a dataset holding the official
+Bangla test file. Set `INPUT` to its path. Estimate: 10-20 minutes wall time, 0.4-0.7 GPU-h. See `docs/FINAL_SYSTEM.md`.

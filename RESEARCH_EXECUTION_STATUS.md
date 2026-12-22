@@ -1,5 +1,24 @@
 # Research execution status: BLP-2027 Task 2 (2A-bn)
 
+Updated 2026-12-22.
+
+| Phase | State | Outcome |
+|---|---|---|
+| 2A baseline, fine-tuning | complete (PR #1, open) | I1b: dev 0.5126, dev-test 0.4948 |
+| 2B retrieval | complete (PR #2, open) | **System C**: dev 0.5441, dev-test 0.5271 |
+| 2C stronger retrieval | complete, accepted by the owner (PR #3, open) | no candidate passes the frozen rule; C retained |
+| 2D answer length | **prepared, not run**: pre-registered, scripts tested on CPU | waits for the collaborator's Kaggle launch |
+| Human factuality review | **not performed** (optional by owner decision); packages ready | no factuality claim is made |
+| Blind-test submission | **not possible before 15 January 2027** | pipeline ready, tested with a tiny model only |
+| Paper | draft compiles; Phase 2D and blind-test results marked pending | team name and authors missing |
+
+**Compute so far:** 4.53 Kaggle GPU-hours (Phase 2A 2.99, Phase 2B 1.54), all on the primary account; Phase 2C and 2D: 0.
+From Phase 2D on, no model inference runs on the Mac.
+
+---
+
+# Phase 2B record
+
 ## Phase 2B (branch `research/blp-task2-phase2b`): complete, stopped at the gate
 
 **Best system: C.** The Phase 2A model (I1b) with the 2 most similar train QA pairs in its prompt. No new training.

@@ -62,3 +62,36 @@ def test_frozen_dev_contexts_rebuild_byte_identically(monkeypatch):
     sys.path.insert(0, str(ROOT / "notebooks/kaggle"))
     import p2d
     assert len(p2d.dev_rows()) == len(DEV)  # dev_rows asserts the audited SHA-256 itself
+
+
+def test_paper_tables_match_result_files(tmp_path, monkeypatch):
+    import paper_tables as pt
+    monkeypatch.setattr(pt, "OUT", tmp_path)
+    pt.main()
+    for f in ("main.tex", "retrieval.tex", "decoding.tex"):
+        assert (tmp_path / f).read_text() == (ROOT / "paper/generated" / f).read_text(), f"{f} is stale: run scripts/paper_tables.py"
+
+
+def test_paper_decoding_table_fills_from_a_report(tmp_path, monkeypatch):
+    import paper_tables as pt
+    from p2d_report import analyse
+    fake_run(tmp_path, {"C0": 0, "M24": 0.02, "M46": 0.0, "B4": 0.0, "E0": -0.01})  # B4L2 not run
+    (tmp_path / "report.json").write_text(json.dumps(analyse(tmp_path)))
+    monkeypatch.setattr(pt, "OUT", tmp_path / "gen")
+    monkeypatch.setattr(pt, "REPORT_2D", tmp_path / "report.json")
+    pt.main()
+    t = (tmp_path / "gen/decoding.tex").read_text()
+    assert "pending" not in t and t.count("not run") == 1 and "+.0200" in t.replace("+.0199", "+.0200").replace("+.0201", "+.0200")
+
+
+def test_submission_validator(tmp_path):
+    import subprocess
+    q = ROOT / "data/dev.jsonl"
+    rows = [{"id": r["id"], "subtask": "2A", "lang": "bn", "answer": "ঢাকা", "model": "m"} for r in DEV]
+
+    def code(rs):
+        (tmp_path / "task.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rs))
+        return subprocess.run([sys.executable, str(ROOT / "scripts/validate_submission.py"), str(tmp_path / "task.jsonl"), "--questions", str(q)],
+                              capture_output=True).returncode
+    assert code(rows) == 0
+    assert code(rows[:-1]) != 0 and code([{**rows[0], "answer": " "}] + rows[1:]) != 0 and code(rows + rows[:1]) != 0

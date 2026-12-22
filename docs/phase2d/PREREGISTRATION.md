@@ -91,7 +91,7 @@ that.
   the pilot. If the pilot shows a condition cannot fit the runtime cap, that condition is dropped *as a whole* and the
   drop is reported.
 
-## Compute (Kaggle 2×T4; collaborator account `asifxzaman`, launched by the collaborator)
+## Compute (Kaggle 2×T4; collaborator account, alias `secondary`; launched by the collaborator)
 
 The estimates come from Phase 2A M01: plain-prompt dev generation took about 220 s per T4 for 942 questions. The rest
 was extrapolated conservatively: rag2 prompts, batch 16, and beam 4 at about 3× greedy.
