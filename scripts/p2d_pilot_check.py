@@ -26,9 +26,13 @@ def log_times(path):
     """setup, model loading and scoring seconds from a Kaggle log (JSON events with a 'time' in seconds)"""
     ev = []
     for line in open(path, encoding="utf-8"):
-        line = line.strip().strip("[],")
-        if line.startswith("{"):
+        line = line.strip()
+        plain = re.match(r"([\d.]+)s\s+(?:\d+\s+)?(.*)", line)  # copied from the page: "12.3s 4 text"
+        line = line.strip("[],")
+        if line.startswith('{"'):
             ev.append(json.loads(line))
+        elif plain:
+            ev.append({"time": float(plain[1]), "data": plain[2]})
     first = lambda rx: next(((e["time"], re.search(rx, e["data"])) for e in ev if re.search(rx, e["data"])), None)  # noqa: E731
     pip, gen, done = first(r"\+ pip freeze"), first(r"gen \d+/\d+ (\d+)s"), first(r"(?m)^DONE ")
     last = max((e["time"] for e in ev if re.search(r"\[gpu\d\] ", e["data"])), default=None)

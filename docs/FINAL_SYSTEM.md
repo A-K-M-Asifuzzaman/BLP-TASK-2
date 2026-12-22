@@ -51,3 +51,22 @@ What has been checked:
    ```
    Uploading needs the owner's separate decision; no script here uploads anything.
 5. **By 15 February 2027:** submit the paper. Only teams on the evaluation leaderboard can.
+
+## Text for the submission form
+
+The organisers ask for the team name and a short description of the method with each upload, and whether data beyond the
+MultiNativQA train and dev splits was used. Draft for the current final system, to be checked against the live form:
+
+- **Team name:** *owner to fill in; must match the registration*
+- **Track:** 2A, Bangla (`bn`) only
+- **Model name in the file:** the value the pipeline writes to `task.jsonl` (one name for all rows)
+- **Method:** "TituLM-Llama-3.2-3B v2.0 fine-tuned with LoRA (r=16, one epoch) on the Bangla training split. For each
+  question, the two most similar training question-answer pairs (character TF-IDF on the question text) are placed in the
+  prompt. Greedy decoding with a ban on repeated 4-grams inside the answer."
+- **Additional data:** "None. Only the Bangla MultiNativQA training split was used for fine-tuning and retrieval; the dev
+  split was used for model selection only. The base model's own pre-training data is described by its authors."
+
+If Phase 2D selects another decoding, only the last sentence of the method changes.
+
+**Rules that are easy to miss** (official README, read 2026-12-22): the most recent upload counts as the final submission;
+one account per team; the zip must hold exactly one file, named `task.jsonl`.

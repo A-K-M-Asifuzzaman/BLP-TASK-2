@@ -25,6 +25,7 @@ training split of MultiNativQA (CC BY-NC-SA 4.0). For private, non-commercial re
 """
 REPORT = """BLP Phase 2D - PILOT run report (please fill in)
 
+Exposed Kaggle API key cancelled (write "done" and the date, or "not applicable"; never write the key):
 GPU quota left BEFORE the run (hours):
 GPU quota left AFTER the run (hours):
 Start time (with time zone):
@@ -32,7 +33,7 @@ End time:
 Accelerator shown in the settings (should be GPU T4 x2):
 Status shown by Kaggle (Successful / Failed / Cancelled):
 Did you change anything in the notebook? (should be no):
-Anything unusual:
+Anything unusual (please do not mention scores):
 """
 
 
@@ -61,6 +62,11 @@ def main():
     (out / "RUN_REPORT.txt").write_text(REPORT)
     files = sorted(f for f in out.iterdir())
     (out / "SHA256SUMS").write_text("".join(f"{sha(f)}  {f.name}\n" for f in files))
+    bundle = out.with_suffix(".zip")  # one file to send
+    with zipfile.ZipFile(bundle, "w", zipfile.ZIP_STORED) as z:
+        for f in sorted(out.iterdir()):
+            z.write(f, f"{out.name}/{f.name}")
+    print("send this file:", bundle, "\nsha256", sha(bundle))
     print("code commit", commit, "\nadapter sha256", ADAPTER_SHA)
     print((out / "SHA256SUMS").read_text(), out)
 

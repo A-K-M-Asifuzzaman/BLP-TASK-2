@@ -76,8 +76,12 @@ Bangla test file. Set `INPUT` to its path. Estimate: 10-20 minutes wall time, 0.
 ## Pilot package and check (owner)
 
 - `python scripts/make_handoff.py` builds `handoff/phase2d_pilot/` (gitignored, about 90 MB): adapter zip with licence and
-  notice, the pinned notebook, `START_HERE.md`, `RUN_REPORT.txt` and checksums. Send the folder privately.
-- When the pilot comes back:
+  notice, the pinned notebook, `START_HERE.md`, `RUN_REPORT.txt` and checksums. It also packs the folder into one file,
+  `handoff/phase2d_pilot.zip`.
+- **Send that one file privately**, for example through a cloud-drive file shared only with the collaborator's own address
+  (never "anyone with the link"), and remove the access after the pilot. In person, AirDrop or a USB stick works too. Do not
+  attach it to a GitHub issue, PR or release: this repository is public.
+- When the pilot comes back (do not open the log or the `.json` score files; the check reads them without showing scores):
   ```
   mkdir -p results/phase2d/kaggle && unzip p2d_pilot.zip -d results/phase2d/kaggle/
   python scripts/p2d_pilot_check.py results/phase2d/kaggle/p2d_pilot --log <log> --quota-before <h> --quota-after <h>

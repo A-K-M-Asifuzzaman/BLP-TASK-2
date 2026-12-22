@@ -135,3 +135,26 @@ def test_pilot_check_go_and_each_no_go(tmp_path):
            "rev": ("1_revisions", {"commit": "0" * 40}), "quota": ("6_quota", {"after": 3})}
     for n, (k, kw) in bad.items():
         assert run(n, **kw)["recommendation"].startswith("NO-GO") and k in run(n + "2", **kw)["recommendation"], n
+
+
+def test_pilot_log_plain_text_gives_the_same_times(tmp_path):
+    from p2d_pilot_check import log_times
+    fake_pilot(tmp_path)
+    ev = json.loads((tmp_path / "k.log").read_text())
+    (tmp_path / "plain.log").write_text("\n".join(f"{e['time']}.0s\t{n}\t{x}" for n, e in enumerate(ev) for x in e["data"].splitlines()))
+    assert log_times(tmp_path / "plain.log") == log_times(tmp_path / "k.log") != {}
+    assert None not in log_times(tmp_path / "k.log").values()
+
+
+def test_numbers_in_the_paper_text_match_the_results():
+    """tables are generated; this covers the effect sizes typed in the prose"""
+    from paper_tables import J, ci, sg
+    tex = " ".join((ROOT / "paper/main.tex").read_text(encoding="utf-8").split())
+    dev, dt, c = J("results/phase2b/report_dev.json"), J("results/phase2b/report_dev_test.json"), J("results/phase2c/report_dev.json")
+    post = J("results/phase2c/posthoc_ctxref.json")["F"]["neither"]
+    want = {"C-A dev": ci(dev["pairs"]["C-A"]["all"]), "C-A dev-test": ci(dt["pairs"]["C-A"]["all"]), "C-A dev-test none": ci(dt["pairs"]["C-A"]["overlap=none"]),
+            "C-B dev-test": ci(dt["pairs"]["C-B"]["all"]), "D-C dev": ci(dev["pairs"]["D-C"]["all"]), "F-F-mix4": ci(c["pairs"]["F-F-mix4"]["overlap=none"]),
+            "F-C clean": ci(c["pairs"]["F-C"]["none&semantic=clean"]), "F-C primary": sg(c["primary"]["F-C"]["diff"]),
+            "F-C twin": sg(c["pairs"]["F-C"]["none&semantic=twin"]["diff"]), "post hoc": ci(post)}
+    missing = {k: v for k, v in want.items() if v not in tex}
+    assert not missing, missing
