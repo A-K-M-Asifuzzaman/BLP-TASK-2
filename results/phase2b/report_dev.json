@@ -1312,6 +1312,244 @@
     ],
     "significant": false
    }
+  },
+  "F-E": {
+   "all": {
+    "n": 1883,
+    "diff": 0.0056,
+    "ci95": [
+     0.002,
+     0.0091
+    ],
+    "significant": true
+   },
+   "overlap=exact": {
+    "n": 67,
+    "diff": -0.0139,
+    "ci95": [
+     -0.0292,
+     0.0009
+    ],
+    "significant": false
+   },
+   "overlap=near": {
+    "n": 577,
+    "diff": 0.006,
+    "ci95": [
+     -0.0007,
+     0.0131
+    ],
+    "significant": false
+   },
+   "overlap=none": {
+    "n": 1239,
+    "diff": 0.0064,
+    "ci95": [
+     0.0023,
+     0.0106
+    ],
+    "significant": true
+   },
+   "comp=exact|different_answer": {
+    "n": 32,
+    "diff": -0.0148,
+    "ci95": [
+     -0.0369,
+     0.0058
+    ],
+    "significant": false
+   },
+   "comp=exact|related_answer": {
+    "n": 20,
+    "diff": -0.0168,
+    "ci95": [
+     -0.05,
+     0.0146
+    ],
+    "significant": false
+   },
+   "comp=exact|same_answer": {
+    "n": 15,
+    "diff": -0.008,
+    "ci95": [
+     -0.0356,
+     0.0173
+    ],
+    "significant": false
+   },
+   "comp=near|different_answer": {
+    "n": 409,
+    "diff": 0.0076,
+    "ci95": [
+     0.0003,
+     0.0159
+    ],
+    "significant": true
+   },
+   "comp=near|related_answer": {
+    "n": 76,
+    "diff": -0.0039,
+    "ci95": [
+     -0.0276,
+     0.0165
+    ],
+    "significant": false
+   },
+   "comp=near|same_answer": {
+    "n": 92,
+    "diff": 0.0072,
+    "ci95": [
+     -0.008,
+     0.023
+    ],
+    "significant": false
+   },
+   "comp=none": {
+    "n": 1239,
+    "diff": 0.0064,
+    "ci95": [
+     0.002,
+     0.0106
+    ],
+    "significant": true
+   },
+   "ctx=has_ref": {
+    "n": 222,
+    "diff": 0.0051,
+    "ci95": [
+     -0.0055,
+     0.0161
+    ],
+    "significant": false
+   },
+   "ctx=lacks_ref": {
+    "n": 1661,
+    "diff": 0.0056,
+    "ci95": [
+     0.0018,
+     0.0095
+    ],
+    "significant": true
+   }
+  },
+  "C-shuf-A": {
+   "all": {
+    "n": 1883,
+    "diff": -0.0025,
+    "ci95": [
+     -0.0068,
+     0.002
+    ],
+    "significant": false
+   },
+   "overlap=exact": {
+    "n": 67,
+    "diff": 0.002,
+    "ci95": [
+     -0.0239,
+     0.03
+    ],
+    "significant": false
+   },
+   "overlap=near": {
+    "n": 577,
+    "diff": -0.0031,
+    "ci95": [
+     -0.0113,
+     0.0049
+    ],
+    "significant": false
+   },
+   "overlap=none": {
+    "n": 1239,
+    "diff": -0.0024,
+    "ci95": [
+     -0.0076,
+     0.0027
+    ],
+    "significant": false
+   },
+   "comp=exact|different_answer": {
+    "n": 32,
+    "diff": -0.0073,
+    "ci95": [
+     -0.047,
+     0.0343
+    ],
+    "significant": false
+   },
+   "comp=exact|related_answer": {
+    "n": 20,
+    "diff": -0.008,
+    "ci95": [
+     -0.0362,
+     0.0197
+    ],
+    "significant": false
+   },
+   "comp=exact|same_answer": {
+    "n": 15,
+    "diff": 0.0351,
+    "ci95": [
+     -0.029,
+     0.1009
+    ],
+    "significant": false
+   },
+   "comp=near|different_answer": {
+    "n": 409,
+    "diff": -0.0012,
+    "ci95": [
+     -0.0109,
+     0.0079
+    ],
+    "significant": false
+   },
+   "comp=near|related_answer": {
+    "n": 76,
+    "diff": 0.0016,
+    "ci95": [
+     -0.021,
+     0.0241
+    ],
+    "significant": false
+   },
+   "comp=near|same_answer": {
+    "n": 92,
+    "diff": -0.0153,
+    "ci95": [
+     -0.0348,
+     0.0031
+    ],
+    "significant": false
+   },
+   "comp=none": {
+    "n": 1239,
+    "diff": -0.0024,
+    "ci95": [
+     -0.0077,
+     0.0025
+    ],
+    "significant": false
+   },
+   "ctx=has_ref": {
+    "n": 222,
+    "diff": -0.002,
+    "ci95": [
+     -0.0147,
+     0.0108
+    ],
+    "significant": false
+   },
+   "ctx=lacks_ref": {
+    "n": 1661,
+    "diff": -0.0025,
+    "ci95": [
+     -0.0071,
+     0.0018
+    ],
+    "significant": false
+   }
   }
  }
 }

@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-PAIRS = [("D", "A"), ("D", "C"), ("D", "F"), ("D", "E"), ("D", "B"), ("C", "A"), ("C", "B"), ("C", "C-shuf"), ("E", "A")]
+PAIRS = [("D", "A"), ("D", "C"), ("D", "F"), ("D", "E"), ("D", "B"), ("C", "A"), ("C", "B"), ("C", "C-shuf"), ("E", "A"), ("F", "E"), ("C-shuf", "A")]
 split, systems = sys.argv[1], dict(s.split("=", 1) for s in sys.argv[2:])
 f1 = {n: {json.loads(l)["id"]: json.loads(l)["f1"] for l in open(ROOT / f"{p}.items.jsonl")} for n, p in systems.items()}
 ids = sorted(next(iter(f1.values())))
