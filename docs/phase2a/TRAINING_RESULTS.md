@@ -25,6 +25,9 @@ loss. Whether a second epoch helps on dev is untested.
 **Why one epoch.** The planned two-epoch run (R01) trained one full epoch and then lost the adapter to our own bug. The
 retry had to fit the remaining budget, and one DDP epoch was what fitted.
 
+**Final Phase 2A system** = this M01 adapter + answer-only 4-gram ban at decoding (no retraining). See
+ERROR_ANALYSIS.md section 4 and EVALUATION.md.
+
 ## Sanity checks done before and during training
 
 - `tests/test_pipeline.py`: the prompt is identical with or without the answer field; masked labels cover exactly

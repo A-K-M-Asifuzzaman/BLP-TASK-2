@@ -7,6 +7,8 @@
 - On dev questions that have an exact or lexically near train question (34% of dev, 37% of dev-test), copying the nearest
   train answer beats M01 by **0.074 BERTScore F1** (95% CI [0.056, 0.093]).
 - On the other 66% the order flips: M01 is better by 0.017.
+- The same pattern holds on dev-test: copying scores 0.5232 against 0.4948 for the final system (I1b), and wins by 0.074
+  on near-overlap items.
 - M01 itself barely benefits from overlap: one LoRA epoch does not recall train answers.
 - The top public leaderboard entries have ROUGE-2 and BLEU 3-4x ours at similar BERTScore precision, a pattern consistent
   with recalling or copying references. This is a hypothesis, not established.
@@ -22,7 +24,7 @@ in the prompt, and fine-tune it on that format.
 **Controls, all on dev.**
 
 1. Copy-nearest-train (exists: 0.5209).
-2. M01 (exists: 0.5040).
+2. I1b, the final Phase 2A system (exists: 0.5126), with the same answer-only n-gram ban applied to the new model.
 3. The retrieval-augmented model.
 4. The retrieval-augmented model with retrieval switched off at test time, to measure dependence on retrieval.
 

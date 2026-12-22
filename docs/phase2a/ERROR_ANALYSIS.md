@@ -100,7 +100,23 @@ words, not by the fact asked.
 **Target: repetition loops.** They are a clear quality defect (9.2% of answers, -0.116 F1 against the rest). They can be fixed
 without changing what the model knows, and without exploiting the metric. **Method:** at decoding time, forbid any token
 that would repeat a 4-gram already in the answer (`no_repeat_ngram_size=4`). This needs no retraining and costs no GPU
-budget. It was chosen before seeing its result; the result is in EVALUATION.md.
+budget. It was chosen before seeing its result, with a pre-registered rule: adopt if dev F1 >= M01 and loops drop.
+
+**Attempt 1 (I1a, not adopted).** Hugging Face's `no_repeat_ngram_size` also counts n-grams *in the prompt*. In this
+model the prompt and the answer share a lot of vocabulary (the question is usually restated), so the constraint fired on
+normal words and broke them: 862 of 1,883 answers changed, some with corrupted spellings. Dev F1 0.5063 (+0.0023,
+95% CI [-0.0001, 0.0047], not significant). Loops went to 0%, but the side effects were unacceptable.
+
+**Attempt 2 (I1b, adopted).** The same 4-gram ban applied **only to the generated answer** (`NoRepeatInAnswer` in
+`src/lm.py`, unit-tested). Dev F1 **0.5126**, +0.0086 over M01 (paired bootstrap 95% CI [0.0072, 0.0101]); on the
+no-overlap slice +0.0079 [0.0063, 0.0097]. Loops 9.2% -> 0%; 392 answers changed and their mean F1 rose from 0.4473 to
+0.4886. The rule is met, so I1b is the final Phase 2A system. Some answers still repeat *paraphrases* (for example
+মতভেদ... মতপার্থক্য... মতভিন্নতা), which an n-gram ban cannot catch.
+
+**Is this metric gaming?** We think not, but say why: the change removes text that is plainly degenerate to a reader, it
+does not target reference wording, and the gain holds on items with no train overlap. It does shorten answers (16.3 ->
+12.3 words), and part of the gain comes from BERTScore precision no longer being diluted by loops. We report it as a
+decoding fix, not as better knowledge: factual accuracy is unchanged by construction.
 
 We did not choose **length calibration**, although it is the largest score cost, because the analysis shows that the short
 answers are often correct. Forcing length would mostly fit the metric's recall rather than make answers better.

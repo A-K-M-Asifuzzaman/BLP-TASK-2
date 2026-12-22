@@ -20,7 +20,10 @@ Brief: at most **3.0 GPU-hours** for Phase 2A. Quota at start: 5.48 h used of 30
 | P01 probe v1 | hardware, scorer parity, failed comparisons | about 6 min | 0.15 h | 0.15 h |
 | P02 probe v2 | candidate NLL, mT5 memory and speed | about 8 min | 0.34 h | 0.49 h |
 | R01 main v1 | LoRA lost (bug), mT5 1 epoch done | 47 min | 1.46 h | 1.95 h |
-| M01 | TituLM LoRA, DDP, 1 epoch, plus generation | see TRAINING_RESULTS.md | see below | |
+| M01 | TituLM LoRA, DDP, 1 epoch, plus dev generation (dev-test cut by the cap) | about 27 min | 1.04 h | **2.99 h** |
+
+**Total: 2.99 of 3.0 approved GPU-hours.** The account read 8.47 h used of 30 h after M01. No GPU budget remains for Phase 2A.
+Everything after M01 (dev-test decoding, improvement attempts, all scoring) ran on the Mac GPU as inference only.
 
 **Finding:** a 2xT4 session is charged at about twice its wall time: R01 ran 47 minutes and was charged 1.46 h. After R01 we
 used both GPUs for one job (DDP training, then split generation) instead of leaving one idle, and capped M01 at a 30-minute

@@ -1,0 +1,53 @@
+# Research execution status: BLP-2027 Task 2, Phase 2A (2A-bn)
+
+Updated 2026-12-22. Branch `research/blp-task2-phase2a`. **Phase 2A is at its decision gate. Phase 2B has not started.**
+
+## Final Phase 2A system
+
+TituLM-Llama-3.2-3B v2.0 + LoRA (r16, 1 epoch, 2x T4), with greedy decoding and an n-gram ban applied only to the answer
+tokens (I1b).
+
+| Split | BERTScore F1 | ROUGE-L | Script fidelity |
+|---|---|---|---|
+| dev | 0.5126 | 0.1701 | 0.9910 |
+| dev-test | 0.4948 | 0.1565 | 0.9918 |
+
+Against our 1-epoch run of the official mT5 recipe on dev-test (0.4903): +0.0044, 95% CI [0.0008, 0.0085]. Against
+copying the nearest train answer on dev-test (0.5232): -0.0284. Public leaderboard: top 0.5837, organisers 0.5081. **No
+submission has been made.**
+
+## Task checklist
+
+| # | Task | State | Where |
+|---|---|---|---|
+| 1 | Repository | done; branch pushed, PR open, not merged | this file |
+| 2 | Official rules | done | docs/phase2a/OFFICIAL_RULES.md |
+| 3 | Data audit | done | docs/phase2a/DATA_AUDIT.md |
+| 4 | Scorer validation | done; regression test | tests/, configs/scorer_regression.json |
+| 5 | mT5 baseline | **partial**: 1 of 5 epochs (budget) | docs/phase2a/BASELINE_REPRODUCTION.md |
+| 6 | Candidate choice | done (TituLM-3B, by measured NLL and tokenisation) | docs/phase2a/MODEL_SELECTION.md |
+| 7 | Training | done, 1 epoch (planned 2; R01 adapter lost to a bug) | docs/phase2a/TRAINING_RESULTS.md |
+| 8 | Evaluation and error analysis | done; factuality labels by Claude, **need a human check** | docs/phase2a/EVALUATION.md, ERROR_ANALYSIS.md |
+| 9 | One improvement | done: attempt 1 rejected, attempt 2 adopted | docs/phase2a/ERROR_ANALYSIS.md section 4 |
+| 10 | Kaggle budget | 2.99 of 3.0 GPU-h used | docs/phase2a/KAGGLE_EXECUTION.md |
+| 11 | Submission pipeline | done; dev-test file built and checked, **not uploaded** | scripts/make_submission.py |
+| 12 | Paper outline | done | paper/OUTLINE.md, docs/phase2a/SCIENTIFIC_FINDINGS.md |
+
+## Blockers and open decisions for you
+
+1. **No GPU budget is left.** Phase 2B's recommended experiment needs about 1.5-2 Kaggle GPU-h, which needs your approval.
+2. **Human check of factuality labels.** The 60-item sample in `results/dev/m01.review_claude_labels.csv` was labelled by
+   Claude.
+3. **EvalAI upload.** The dev-test file is ready. Uploading is your decision (100 submissions a day are allowed; the
+   development phase ends 2027-01-15).
+4. **Baseline.** The full 5-epoch mT5 reproduction (about 2.3-4 GPU-h) was not run.
+
+## Recommended next step (not started)
+
+Retrieval-augmented LoRA over train QA pairs, retrieved leave-one-out and evaluated per overlap slice. See
+docs/phase2a/PHASE2B_RECOMMENDATION.md.
+
+## Reproduce
+
+`README.md` covers setup. Every run, including the failed ones, is listed in `experiments/registry.jsonl`. The exact
+Kaggle scripts are in `notebooks/kaggle/`. Raw logs and `pip_freeze` files are in `results/kaggle/`.

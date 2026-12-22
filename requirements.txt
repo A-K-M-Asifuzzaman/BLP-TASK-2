@@ -9,7 +9,9 @@ nltk==3.10.4
 regex==2026.12.19
 numpy==2.5.5
 scikit-learn==1.10.0
-sentencepiece
+peft==0.18.1
+accelerate==1.16.0
+sentencepiece==0.2.3
 protobuf
 pytest
 normalizer @ git+https://github.com/csebuetnlp/normalizer@d405944dde5ceeacb7c2fd3245ae2a9dea5f35c9
