@@ -19,10 +19,15 @@ DEV = "cuda" if torch.cuda.is_available() else "cpu"
 MODEL = "hishab/titulm-llama-3.2-3b-v2.0"
 REVISION = "ce14af760eff9f6eeed2c44d35266e2e038b688a"
 REGION = {"bd": "বাংলাদেশ", "in": "ভারত"}
+CTX_WORDS = 40  # each retrieved answer is cut to this many words (bounds prompt length)
 
 
 def prompt_for(row, style="plain"):
     """Inference prompt. Uses only fields present in the blind test file; never the answer."""
+    if style.startswith("rag"):  # "rag3": the 3 most similar TRAIN QA pairs, most similar placed last
+        shots = "".join(f"প্রশ্ন: {q.strip()}\nউত্তর: {' '.join(a.split()[:CTX_WORDS])}\n\n"
+                        for q, a, _ in reversed(row["ctx"][:int(style[3:])]))
+        return shots + f"প্রশ্ন: {row['question'].strip()}\nউত্তর:"
     if style == "region":
         return f"অঞ্চল: {REGION[row['region']]}\nপ্রশ্ন: {row['question'].strip()}\nউত্তর:"
     return f"প্রশ্ন: {row['question'].strip()}\nউত্তর:"
@@ -210,7 +215,7 @@ def generate(m, tok, rows, style="plain", bs=64, max_new=256, answer_no_repeat=0
     """{id: [answers]}; num_return_sequences > 1 returns several. Longest prompts first (OOM shows at once)."""
     m.eval()
     tok.padding_side = "left"
-    order = sorted(rows, key=lambda r: -len(r["question"]))
+    order = sorted(rows, key=lambda r: -len(prompt_for(r, style)))
     out, t0 = {}, time.time()
     for i in range(0, len(order), bs):
         b = order[i:i + bs]
@@ -247,7 +252,7 @@ def main():
     p.add_argument("cmd", choices=["train", "generate"])
     p.add_argument("--model", default=MODEL)
     p.add_argument("--revision", default=REVISION)
-    p.add_argument("--style", default="plain", choices=["plain", "region"])
+    p.add_argument("--style", default="plain", help="plain | region | ragK")
     p.add_argument("--out", required=True)
     p.add_argument("--train-file", default="data/train.jsonl")
     p.add_argument("--dev-file", default="data/dev.jsonl")

@@ -29,3 +29,4 @@ __pycache__/
 /results/*/knn1_train.jsonl
 
 /submissions/
+/data/rag/

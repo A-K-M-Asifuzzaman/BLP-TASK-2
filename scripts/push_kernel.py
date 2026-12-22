@@ -30,15 +30,19 @@ def setup():
 a = argparse.ArgumentParser()
 a.add_argument("script"), a.add_argument("--timeout", default="1100"), a.add_argument("--dry", action="store_true")
 a.add_argument("--accelerator", default="NvidiaTeslaT4"), a.add_argument("--kernel-source", action="append", default=[])
+a.add_argument("--slug", help="kernel slug suffix (default: script name)"), a.add_argument("--env", action="append", default=[],
+               help="K=V set in os.environ before the script runs")
 a = a.parse_args()
 files = {str(f.relative_to(ROOT)): base64.b64encode(f.read_bytes()).decode()
          for f in [*ROOT.glob("src/*.py"), ROOT / "scripts/prepare_data.py", ROOT / "configs/data_manifest.json",
+                   ROOT / "scripts/build_rag.py", ROOT / "scripts/audit_data.py",
                    (ROOT / a.script).resolve()]
          if not f.name.startswith("._")}
-slug = "blp27-2a-bn-" + Path(a.script).stem.replace("_", "-")
+slug = "blp27-2a-bn-" + (a.slug or Path(a.script).stem.replace("_", "-"))
 user = kaggle_user.user()
 d = Path(tempfile.mkdtemp())
-code = SETUP.replace("{files!r}", repr(json.dumps(files))) + Path(a.script).read_text()
+env = "".join(f"os.environ[{k!r}] = {v!r}\n" for k, v in (e.split("=", 1) for e in a.env))
+code = SETUP.replace("{files!r}", repr(json.dumps(files))) + env + Path(a.script).read_text()
 (d / "main.py").write_text(code)
 (d / "kernel-metadata.json").write_text(json.dumps({
     "id": f"{user}/{slug}", "title": slug, "code_file": "main.py", "language": "python", "kernel_type": "script",
