@@ -40,7 +40,7 @@ jobs:
       - name: Install Kaggle-image versions (CPU)
         run: |
           pip install -q torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q transformers==5.17.0 peft==0.21.2 scikit-learn sentencepiece protobuf nltk
+          pip install -q transformers==5.20.2 peft==0.21.2 accelerate==1.15.0 numpy==2.1.3 scikit-learn==1.6.1 sentencepiece==0.2.2 nltk==3.9.1 protobuf
           pip install -q bert-score==0.3.13 rouge-score==0.1.2 sacrebleu==2.6.0 'git+https://github.com/csebuetnlp/normalizer@d405944dde5ceeacb7c2fd3245ae2a9dea5f35c9'
       - run: |
           git clone -q https://github.com/AridHasan/blp27_task2 external/blp27_task2

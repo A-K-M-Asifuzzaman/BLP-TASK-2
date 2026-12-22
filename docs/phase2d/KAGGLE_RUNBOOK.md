@@ -13,8 +13,8 @@ settings, and scores them with the official metric. Details are in `docs/phase2d
 
 | Run | When | GPU | Estimated wall time | Estimated GPU-h charged | Built-in stop |
 |---|---|---|---|---|---|
-| **Pilot** | first | T4 × 2 | 20-30 min | 0.7-1.0 h | generation stops at 30 min |
-| **Full** | only after the owner approves it, using the pilot's timing | T4 × 2 | 1.5-2.0 h | 3.0-4.0 h | generation stops at 150 min; at most about 6 GPU-h |
+| **Pilot** | first | T4 × 2 | 20-30 min | 0.7-1.0 h | generation stops 30 min after the script starts |
+| **Full** | only after the owner approves it, using the pilot's timing | T4 × 2 | 1.5-2.0 h | 3.0-4.0 h | generation stops 150 min after the script starts; at most about 6 GPU-h |
 
 Kaggle charges a T4 × 2 session at about twice its wall time.
 
