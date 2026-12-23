@@ -159,6 +159,23 @@ def test_numbers_in_the_paper_text_match_the_results():
             **{f"C-B dev-test {s}": ci(dt["pairs"]["C-B"][f"overlap={s}"]) for s in ("exact", "near", "none")},
             "F-C clean": ci(c["pairs"]["F-C"]["none&semantic=clean"]), "F-C primary": sg(c["primary"]["F-C"]["diff"]),
             "F-C twin": sg(c["pairs"]["F-C"]["none&semantic=twin"]["diff"]), "post hoc": ci(post)}
+    # descriptive numbers
+    sem, copy, diag = J("results/phase2c/semantic_audit.json"), J("results/phase2b/copy_analysis_dev.json")["C"], J("results/dev/m01.diag.json")
+    flags = list(J("data/flags_dev.json").values())
+    n = {k: flags.count(k) for k in ("exact", "near", "none")}
+    pc = lambda x, d=1: f"{100 * x:.{d}f}\\%"  # noqa: E731
+    d2 = lambda x: f"{x:.2f}".lstrip("0")  # noqa: E731
+    base, led = J("results/phase2b/dev/C.json")["overall"], [json.loads(x) for x in open(ROOT / "experiments/gpu_ledger.jsonl")]
+    twin = sem["none_rows_with_semantic_answer_twin_ge_0.95"]
+    want |= {"exact": f"{pc(n['exact'] / len(flags))} of development", "near": pc(n["near"] / len(flags)), "none": pc(n["none"] / len(flags)),
+             "overlap": f"{pc(1 - n['none'] / len(flags), 0)} of development questions are identical", "twin": f"({twin} questions, {pc(twin / n['none'], 0)})",
+             "clean": f"otherwise ({n['none'] - twin})", "random": f"median cosine of {d2(sem['random_train_pair_cos']['answer']['median'])} and a "
+             f"99th percentile of {d2(sem['random_train_pair_cos']['answer']['p99'])}", "loops": f"loops in {pc(diag['repetition_loop'])} of answers",
+             "context": f"against {pc(copy['ctx_has_ref_share'])} for", "copies": f"against {pc(copy['copied_share'])})",
+             "length": f"average {c['overall']['C']['answer_words_mean']:.0f} words against {J('results/data_audit.json')['dev']['answer_words']['mean']:.0f}",
+             "recall": f"({d2(base['bertscore_recall'])} against {d2(base['bertscore_precision'])})",
+             "holm": f"Holm $p{{=}}{c['primary']['F-C']['p_holm']:.3f}".replace("=}0.", "=}."),
+             "gpu": f"{sum(x['gpu_h_charged'] or 0 for x in led if x['account'] == 'primary'):.2f} GPU-hours"}
     missing = {k: v for k, v in want.items() if v not in tex}
     assert not missing, missing
 
