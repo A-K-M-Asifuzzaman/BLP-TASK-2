@@ -9,11 +9,13 @@
 - **Correction (2026-12-23).** Phase 2D documents described the execution account as a collaborator's (alias `secondary`).
   That description is withdrawn. No GPU run took place under it.
 - **Before any GPU run,** all of these must hold (`check_start`): Kaggle's account-policy requirements are recorded as resolved
-  (`POLICY_CLEARED`; still open on 2026-12-23), and the date is 26 December 2026 00:00 UTC or later. Kaggle's terms
-  (https://www.kaggle.com/terms) allow one active account per person and forbid transferring an account, so the owner has to
-  settle the status of the earlier account first.
+  (`POLICY_CLEARED`; still open on 2026-12-23), and the date is 26 December 2026 00:00 UTC or later. Passing the date alone is
+  not enough. Kaggle's terms (https://www.kaggle.com/terms) allow one active account per person. The owner is asking Kaggle how
+  to close or consolidate the earlier account without losing research outputs.
 - **Approval required.** No GPU job runs without an explicit approval for that experiment. `push_kernel.py` needs
   `--project BLP` and `--authorized-by "<approval>"`; the Phase 2D pilot needs `p2d_remote.py launch --go "<approval>"`.
 - **Ledger.** `experiments/gpu_ledger.jsonl` records every BLP GPU run: project, account, approval, charged hours. Only one GPU
   session runs at a time, so that its charge can be measured.
+- **Earlier outputs.** The downloaded outputs of the five Phase 2A and 2B kernels (adapters, predictions, logs) are kept outside git;
+  `experiments/kaggle_artifacts.sha256` lists their checksums.
 - **No credentials** are stored in the repository or printed by the scripts.

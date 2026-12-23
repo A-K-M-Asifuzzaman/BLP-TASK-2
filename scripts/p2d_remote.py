@@ -76,6 +76,8 @@ def push(nb, gpu):
         "id": f"{me}/{KERNEL}", "title": KERNEL.replace("-", " "), "code_file": NB.name, "language": "python", "kernel_type": "notebook",
         "is_private": True, "enable_gpu": gpu, "enable_internet": True, "dataset_sources": [f"{me}/{DATASET}"]}))
     print(k("kernels", "push", "-p", str(d), "-t", "7200" if gpu else "1800", *(["--accelerator", "NvidiaTeslaT4"] if gpu else [])))
+    if gpu:
+        time.sleep(60)  # until Kaggle reports the new run, the status is still that of the finished set-up test
 
 
 def launch(go):
