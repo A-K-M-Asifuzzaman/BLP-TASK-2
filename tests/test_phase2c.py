@@ -37,10 +37,32 @@ def test_rag2c_contexts_are_train_only_question_ranked_and_reproduce_c():
         assert all(lm.prompt_for({**r, "answer": ""}, "rag4") == lm.prompt_for(r, "rag4") for r in rows[:50])
 
 
-def test_kaggle_tools_refuse_any_account_but_the_owners(monkeypatch):
+def test_kaggle_tools_stop_on_any_account_but_the_allowed_one(monkeypatch):
+    import datetime as dt
+    from types import SimpleNamespace as R
+
     import kaggle_account as ka
     monkeypatch.setenv("KAGGLE_KEY", "x")
-    assert "KAGGLE_KEY" not in ka.env("primary")
-    for alias in ("secondary", "collaborator", ""):
+    assert "KAGGLE_KEY" not in ka.env()
+    monkeypatch.setattr(ka, "ACCOUNT", "allowed")
+    calls, seen = [], {}
+    monkeypatch.setattr(ka, "cli", lambda a: calls.append(a) or R(stdout=seen["view"] if a[0] == "config" else "done", stderr="", returncode=0))
+    for view in ("- username: someone-else", "- username: None", "Authentication required"):
+        seen["view"] = view
         with pytest.raises(SystemExit):
-            ka.env(alias)
+            ka.run(["kernels", "push"])
+    assert ["kernels", "push"] not in calls  # stopped before the call itself
+    seen["view"] = "- username: allowed"
+    assert ka.run(["kernels", "push"]) == "done"
+    monkeypatch.setattr(ka, "ACCOUNT", None)  # no local account file: stop, never fall back
+    for seen["view"] in ("- username: allowed", "- username: None", "Authentication required"):
+        with pytest.raises(SystemExit):
+            ka.verify()
+    late = dt.datetime(2026, 12, 26, 1, tzinfo=dt.timezone.utc)
+    monkeypatch.setattr(ka, "POLICY_CLEARED", False)
+    with pytest.raises(SystemExit, match="policy"):
+        ka.check_start(late)
+    monkeypatch.setattr(ka, "POLICY_CLEARED", True)
+    with pytest.raises(SystemExit, match="before"):
+        ka.check_start(dt.datetime(2026, 12, 25, 23, tzinfo=dt.timezone.utc))
+    ka.check_start(late)

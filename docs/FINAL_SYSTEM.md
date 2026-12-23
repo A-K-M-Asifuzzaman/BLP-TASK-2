@@ -37,15 +37,17 @@ What has been checked:
 | End-to-end run on a blind question file, with a tiny random model | passes the official format checker, on the Mac and in CI with the Kaggle image's library versions |
 | Frozen dev contexts rebuild byte-identically on Linux | yes (CI) |
 | Existing dev-test file for C (`submissions/devtest_p2b_C`, not uploaded) | valid: 3,667 rows, none missing or empty |
-| Full pipeline with the real 3B model on a Kaggle T4 | **not yet run** (needs the collaborator's launch) |
+| Full pipeline with the real 3B model on a Kaggle T4 | **not yet run** (waits for the blind test) |
 
 ## Blind-test submission: steps and dates
 
 1. **By 24 January 2027 (owner):** register the team. Registration closes that day, and one account per team is allowed.
 2. **From 15 January 2027:** the organisers release the blind test (500 Bangla questions, according to their website).
-3. **Collaborator:** run `notebooks/kaggle/final_test_collaborator.ipynb` after the owner's go-ahead. Estimate: 10-20
+3. **Authorized Kaggle account:** run `notebooks/kaggle/final_test_collaborator.ipynb` after the owner's go-ahead. Estimate: 10-20
    minutes wall time on T4 x2, 0.4-0.7 GPU-h; the script stops generating 45 minutes after it starts.
-4. **Owner:** check the downloaded file, then upload `task.zip` before **31 January 2027**:
+4. **Owner:** check the downloaded file, then upload `task.zip` before **31 January 2027** to
+   https://eval.qcri.org/web/challenges/challenge-page/6/overview (the README's submission site; its one mention of Codabench
+   and the task website's `eval.ai` link differ, see `docs/phase2a/OFFICIAL_RULES.md`):
    ```
    python scripts/validate_submission.py <downloaded>/submission/task.zip --questions <official test file>
    ```
@@ -68,5 +70,5 @@ MultiNativQA train and dev splits was used. Draft for the current final system, 
 
 If Phase 2D selects another decoding, only the last sentence of the method changes.
 
-**Rules that are easy to miss** (official README, read 2026-12-22): the most recent upload counts as the final submission;
+**Rules that are easy to miss** (official README, read again 2026-12-23: unchanged since the pinned commit `de491fe`): the most recent upload counts as the final submission;
 one account per team; the zip must hold exactly one file, named `task.jsonl`.

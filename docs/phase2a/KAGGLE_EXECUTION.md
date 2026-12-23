@@ -1,7 +1,6 @@
 # Kaggle execution and GPU budget
 
-Account: the one the Kaggle CLI is logged in to (`scripts/kaggle_user.py`). This machine's `kaggle.json` names a second account,
-which was **not** used. All kernels are private script kernels built by `scripts/push_kernel.py`. Each one bundles `src/`, clones
+Account: the project's account at that time (`docs/KAGGLE_ACCOUNTS.md`), read by `scripts/kaggle_user.py`; no other account was used. All kernels are private script kernels built by `scripts/push_kernel.py`. Each one bundles `src/`, clones
 the official repo at the pinned commit, verifies data hashes, then runs one script from `notebooks/kaggle/`.
 
 ## Environment (from `pip_freeze.txt` and the logs)

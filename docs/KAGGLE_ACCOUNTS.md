@@ -1,17 +1,19 @@
-# Kaggle accounts: who runs what, and GPU accounting
+# Kaggle execution and GPU accounting
 
-Kaggle accounts are personal. **Each person signs in to and launches runs from their own account only.**
-
-- **Owner's account (alias `primary`).** The only account that scripts in this repository can use. Its login stays outside
-  the repository, in `~/.kaggle/access_token`; nothing is committed or printed.
-- **Collaborator's account (alias `secondary` in the ledger).** Operated only by the collaborator, in their own browser. No
-  script, key or tool on the owner's machine acts for it: `scripts/kaggle_account.py` refuses every alias except `primary`.
-  The notebook and model file are shared with them privately on Kaggle; they decide themselves whether to run them, and share
-  the finished copy back. The owner reads it with the owner's own login (`scripts/p2d_remote.py`, `docs/phase2d/KAGGLE_RUNBOOK.md`).
-- **Earlier versions** of these scripts could switch to a second account's key. That was removed on 2026-12-23. No BLP GPU
-  run was ever launched that way: every entry in the ledger so far is on `primary`.
-- **Launching on `primary`:** `push_kernel.py` requires `--account primary`, `--project BLP` and `--authorized-by
-  "<approval>"`, checks the authenticated username, prints the remaining quota and appends the run to the ledger.
-- **Ledger.** `experiments/gpu_ledger.jsonl` records every BLP GPU run with its project, account alias, approval and charged
-  hours, including runs the collaborator launched. Other projects keep their own records.
-- **Approval required.** No GPU job runs without an explicit approval for that experiment.
+- **Execution account.** New runs use one authorized Kaggle account. Its username is kept outside this public repository,
+  in a local settings file. `scripts/kaggle_account.py` checks the signed-in account before every call and stops on any
+  other, or if that file is missing. There is no switching and no fallback.
+- **Provenance.** Every GPU run up to 2026-12-22 used a different account from the current one. Rows in
+  `experiments/gpu_ledger.jsonl` with account `primary` mean that earlier account. No script uses it any more. New rows say
+  `execution-2026-12-23`.
+- **Correction (2026-12-23).** Phase 2D documents described the execution account as a collaborator's (alias `secondary`).
+  That description is withdrawn. No GPU run took place under it.
+- **Before any GPU run,** all of these must hold (`check_start`): Kaggle's account-policy requirements are recorded as resolved
+  (`POLICY_CLEARED`; still open on 2026-12-23), and the date is 26 December 2026 00:00 UTC or later. Kaggle's terms
+  (https://www.kaggle.com/terms) allow one active account per person and forbid transferring an account, so the owner has to
+  settle the status of the earlier account first.
+- **Approval required.** No GPU job runs without an explicit approval for that experiment. `push_kernel.py` needs
+  `--project BLP` and `--authorized-by "<approval>"`; the Phase 2D pilot needs `p2d_remote.py launch --go "<approval>"`.
+- **Ledger.** `experiments/gpu_ledger.jsonl` records every BLP GPU run: project, account, approval, charged hours. Only one GPU
+  session runs at a time, so that its charge can be measured.
+- **No credentials** are stored in the repository or printed by the scripts.

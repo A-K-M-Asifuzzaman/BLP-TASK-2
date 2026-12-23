@@ -163,8 +163,8 @@ def test_numbers_in_the_paper_text_match_the_results():
     assert not missing, missing
 
 
-def test_fetch_a_shared_copy_and_run_the_pilot_check(tmp_path, monkeypatch, capsys):
-    """p2d_remote.fetch with a faked CLI: finds the copy, unpacks it, reads quota from the run report, applies the six checks"""
+def test_fetch_the_run_and_apply_the_pilot_check(tmp_path, monkeypatch, capsys):
+    """p2d_remote.fetch with a faked CLI: waits for the run, unpacks it, reads the quota, applies the six checks"""
     import shutil
 
     import p2d_remote as pr
@@ -177,31 +177,66 @@ def test_fetch_a_shared_copy_and_run_the_pilot_check(tmp_path, monkeypatch, caps
     rep = {"mode": "pilot", "setup_test_only": False, "quota_before_h": 28.5, "wall_s": 1500}
 
     def cli(*a, **kw):
-        if a[1] == "list":
-            return "Warning: x\nref,title,author\nme/blp-phase-2d-decoding-run,t,me\nfriend/copy,t,f"
         if a[1] == "status":
-            return 'friend/copy has status "KernelWorkerStatus.COMPLETE"'
+            return 'me/run has status "KernelWorkerStatus.COMPLETE"'
         d = Path(a[a.index("-p") + 1])
         shutil.copy(z, d)
         (d / "run_report.json").write_text(json.dumps(rep))
         (d / "copy.log").write_text(log)
         return ""
     monkeypatch.setattr(pr, "k", cli)
-    monkeypatch.setattr(pr.ka, "verify", lambda a: "me")
-    monkeypatch.setattr(pr.ka, "accounts", lambda: {"secondary": {"username": "friend"}})
+    monkeypatch.setattr(pr.ka, "gpu_quota", lambda: (1.0, 29.9, 30.0, ""))  # more left than before: the week has reset
     scripts = [pr.ROOT / "data", pr.ROOT / "results/phase2b"]
     root = tmp_path / "root"
     (root / "results").mkdir(parents=True)
     (root / "data").symlink_to(scripts[0]), (root / "results/phase2b").symlink_to(scripts[1])
     monkeypatch.setattr(pr, "ROOT", root)
-    pr.watch()  # finds the copy, sees it is complete, fetches it
+    pr.watch()
     r = json.loads((root / "results/phase2d/kaggle/p2d_pilot/pilot_check.json").read_text())
     assert r["recommendation"] == "GO", r["checks"]
     assert r["measured"]["quota_after_h"] == round(28.5 - 3000 / 3600, 2) and "estimate" in r["measured"]["quota_after_is"]
     assert "0.123456" not in capsys.readouterr().out
+    monkeypatch.setattr(pr.ka, "gpu_quota", lambda: (2.3, 27.7, 30.0, ""))
+    pr.fetch()
+    r = json.loads((root / "results/phase2d/kaggle/p2d_pilot/pilot_check.json").read_text())
+    assert r["measured"]["quota_after_h"] == 27.7 and r["measured"]["quota_after_is"] == "actual reading"
     rep["setup_test_only"] = True
     with pytest.raises(SystemExit):
-        pr.fetch("friend/copy")
+        pr.fetch()
+
+
+def test_pilot_launch_guards(tmp_path, monkeypatch):
+    """nothing is pushed without approval, before the set-up test, with too little quota, too early, or twice"""
+    import p2d_remote as pr
+    (tmp_path / "experiments").mkdir()
+    led = tmp_path / "experiments/gpu_ledger.jsonl"
+    led.write_text('{"kernel": "M01"}\n')
+    pushed, st = [], {"rem": 30.0, "state": "COMPLETE", "early": False}
+
+    def start(now):
+        if st["early"]:
+            raise SystemExit("too early")
+    monkeypatch.setattr(pr, "ROOT", tmp_path)
+    monkeypatch.setattr(pr.ka, "verify", lambda: pr.ka.ACCOUNT)
+    monkeypatch.setattr(pr.ka, "check_start", start)
+    monkeypatch.setattr(pr.ka, "gpu_quota", lambda: (0.0, st["rem"], 30.0, ""))
+    monkeypatch.setattr(pr, "k", lambda *a, **kw: st["state"])
+    monkeypatch.setattr(pr, "push", lambda nb, gpu: pushed.append((nb, gpu)))
+    pr.launch("")
+    for bad in ({"rem": 1.9}, {"state": "RUNNING"}, {"early": True}):
+        old = dict(st)
+        st.update(bad)
+        with pytest.raises(SystemExit):
+            pr.launch("ok")
+        st.update(old)
+    assert not pushed and len(led.read_text().splitlines()) == 1
+    pr.launch("owner, test")
+    with pytest.raises(SystemExit):
+        pr.launch("owner, test")
+    (nb, gpu), = pushed
+    orig, now = json.loads(pr.NB.read_text())["cells"], nb["cells"]
+    diff = [(x, y) for a, b in zip(orig, now) for x, y in zip("".join(a["source"]).splitlines(), "".join(b["source"]).splitlines()) if x != y]
+    assert gpu and len(diff) == 1 and diff[0][1].startswith("QUOTA_BEFORE = 30.0")
 
 
 def test_notebook_stops_early_on_wrong_gpu_or_quota():

@@ -105,5 +105,8 @@ The guard stops generation at the cap, saves complete conditions and marks incom
 conditions are excluded from the analysis, not extrapolated.
 
 - **The primary account is not used.**
+  *Changed 2026-12-23, before any GPU run of this phase:* the runs use the authorized Kaggle account
+  (`docs/KAGGLE_ACCOUNTS.md`), which this section called `secondary` and described as a collaborator's. Conditions, code,
+  caps and criteria are unchanged.
 - **Dev-test is not used** in Phase 2D. Hidden-test predictions are produced only after the organisers release the test
   set (15 January 2027), with the selected decoding.

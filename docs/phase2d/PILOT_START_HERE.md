@@ -1,5 +1,7 @@
 # Pilot run: start here
 
+> **Not in use since 2026-12-23.** See `KAGGLE_RUNBOOK.md` for the current procedure.
+
 Thank you for lending GPU time. You will upload one file to Kaggle, run one ready-made notebook from **your own** account,
 and send three files back. You need no knowledge of the project and you do not write any code.
 
@@ -23,10 +25,7 @@ Kaggle sometimes renames or moves its buttons. If a name differs slightly, look 
    | `RUN_REPORT.txt` | a short form to fill in; open it in any text editor |
    | `SHA256SUMS` | checksums. Optional: in a terminal in this folder, `shasum -a 256 -c SHA256SUMS` should say OK four times |
 
-2. **If one of your Kaggle API keys was ever sent to someone or uploaded anywhere, cancel it now.** On kaggle.com, click
-   your profile picture -> **Settings** -> the **API** section, and expire or delete the key. This run needs no key, so
-   cancelling all of them is fine. Write "done" and the date in `RUN_REPORT.txt`, never the key itself.
-3. **Check that your account is phone-verified** (same Settings page). Kaggle requires it for GPU and internet access.
+2. **Check that your account is phone-verified** (same Settings page). Kaggle requires it for GPU and internet access.
 
 ## Run it
 

@@ -33,3 +33,6 @@ The full run starts only after the owner accepts the recommendation.
   collaborator. The pinned code, conditions and six checks are unchanged. **Check 6** uses the collaborator's own reading of
   the quota afterwards if there is one; otherwise it uses a cautious estimate (quota before, minus twice the wall time),
   which is labelled as an estimate in the report.
+- **2026-12-23, before any pilot run:** the pilot runs on the authorized Kaggle account (`docs/KAGGLE_ACCOUNTS.md`), started
+  by `scripts/p2d_remote.py`, not by a collaborator. For check 6 the script reads the quota itself after the run; the cautious estimate applies only
+  if the week has reset in between. The pinned code, conditions and six checks are unchanged.

@@ -20,7 +20,7 @@ uv venv --python 3.12 .venv && uv pip install -r requirements.txt
 | `src/lm.py` | LoRA fine-tuning and generation |
 | `src/evaluate.py` | official scorer plus per-region, per-topic and train-overlap slices |
 | `scripts/` | data verification, audit, retrieval diagnostic, Kaggle push |
-| `notebooks/kaggle/` | the exact scripts run on Kaggle GPUs, and the notebooks the collaborator runs |
+| `notebooks/kaggle/` | the exact scripts run on Kaggle GPUs, and the Phase 2D notebooks |
 | `experiments/registry.jsonl` | one line per run, including failures |
 | `results/` | metrics and predictions |
 | `docs/phase2a/` ... `docs/phase2d/` | audit, pre-registrations, results and conclusions per phase |

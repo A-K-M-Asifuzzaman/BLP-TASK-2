@@ -5,6 +5,7 @@ Data is cloned in the kernel from the pinned official repo; nothing private is u
 """
 import argparse
 import base64
+import datetime as dt
 import json
 import subprocess
 import tempfile
@@ -30,7 +31,6 @@ def setup():
 a = argparse.ArgumentParser()
 a.add_argument("script"), a.add_argument("--timeout", default="1100"), a.add_argument("--dry", action="store_true")
 a.add_argument("--accelerator", default="NvidiaTeslaT4"), a.add_argument("--kernel-source", action="append", default=[])
-a.add_argument("--account", required=True, choices=["primary"], help="the owner's own account; collaborators launch their own runs")
 a.add_argument("--project", required=True, choices=["BLP"], help="ledger project; other projects use their own repos")
 a.add_argument("--authorized-by", required=True, help="the approval this GPU run is charged against, e.g. 'Phase 2B 2.0 GPU-h'")
 a.add_argument("--slug", help="kernel slug suffix (default: script name)"), a.add_argument("--env", action="append", default=[],
@@ -42,9 +42,9 @@ files = {str(f.relative_to(ROOT)): base64.b64encode(f.read_bytes()).decode()
                    (ROOT / a.script).resolve()]
          if not f.name.startswith("._")}
 slug = "blp27-2a-bn-" + (a.slug or Path(a.script).stem.replace("_", "-"))
-user = kaggle_account.verify(a.account)
-used, rem, tot, ref = kaggle_account.gpu_quota(a.account)
-print(f"account {a.account} = {user}: GPU {used} h used, {rem} h remaining of {tot} h (refresh {ref})")
+user = kaggle_account.verify()
+used, rem, tot, ref = kaggle_account.gpu_quota()
+print(f"account {user}: GPU {used} h used, {rem} h remaining of {tot} h (refresh {ref})")
 d = Path(tempfile.mkdtemp())
 env = "".join(f"os.environ[{k!r}] = {v!r}\n" for k, v in (e.split("=", 1) for e in a.env))
 code = SETUP.replace("{files!r}", repr(json.dumps(files))) + env + Path(a.script).read_text()
@@ -56,7 +56,8 @@ code = SETUP.replace("{files!r}", repr(json.dumps(files))) + env + Path(a.script
 compile(code, "main.py", "exec")
 print(d)
 if not a.dry:
-    print(kaggle_account.run(a.account, ["kernels", "push", "-p", str(d), "-t", a.timeout, "--accelerator", a.accelerator]))
+    kaggle_account.check_start(dt.datetime.now(dt.timezone.utc))
+    print(kaggle_account.run(["kernels", "push", "-p", str(d), "-t", a.timeout, "--accelerator", a.accelerator]))
     with open(ROOT / "experiments/gpu_ledger.jsonl", "a") as f:  # before-quota only; fill gpu_h_charged after the run
-        f.write(json.dumps({"project": a.project, "account": a.account, "kernel": slug, "authorized_by": a.authorized_by,
+        f.write(json.dumps({"project": a.project, "account": kaggle_account.LEDGER_NAME, "kernel": slug, "authorized_by": a.authorized_by,
                             "quota_used_before_h": used, "gpu_h_charged": None}) + "\n")

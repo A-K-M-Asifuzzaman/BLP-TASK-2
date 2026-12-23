@@ -1,68 +1,74 @@
-"""The owner's own Kaggle login, for the owner's own runs. No credential is ever stored in the repo or printed.
+"""The authorized Kaggle account for this project. No credential is ever stored in the repo or printed.
 
-Only the alias "primary" works: the CLI's normal login (~/.kaggle/access_token). A collaborator's account is never
-operated from here. They sign in and launch notebooks themselves, in their own browser (docs/KAGGLE_ACCOUNTS.md).
-Registry, outside the repo: ~/.config/kaggle-accounts/accounts.json   {"primary": {"username": "..."}}
+Every call first asks the CLI who is signed in and stops unless it is ACCOUNT; signed out also stops. There is no
+switching and no fallback (docs/KAGGLE_ACCOUNTS.md).
 
-    python scripts/kaggle_account.py check primary     # read-only: authenticated username + GPU quota
+    python scripts/kaggle_account.py check     # read-only: authenticated username + GPU quota
 """
+import datetime as dt
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-REG = Path.home() / ".config/kaggle-accounts"
-CLI = os.environ.get("KAGGLE_CLI", "/Users/asifzaman/.pyenv/versions/3.12.6/bin/kaggle")  # real binary: pyenv shims need HOME
+CONFIG = Path.home() / ".config/kaggle-accounts/accounts.json"  # {"primary": {"username": ...}}; no credential, not in this public repo
+ACCOUNT = json.loads(CONFIG.read_text())["primary"]["username"] if CONFIG.exists() else None  # None: every call stops
+LEDGER_NAME = "execution-2026-12-23"  # what the public ledger calls ACCOUNT
+NOT_BEFORE = dt.datetime(2026, 12, 26, tzinfo=dt.timezone.utc)  # earliest approved GPU start
+POLICY_CLEARED = False  # set to True, in a commit, once Kaggle's account-policy requirements are resolved
+CLI = os.environ.get("KAGGLE_CLI", str(Path.home() / ".pyenv/versions/3.12.6/bin/kaggle"))  # real binary: pyenv shims need HOME
 SECRET = re.compile(r"key|token|secret|password", re.I)
 
 
-def accounts():
-    return json.loads((REG / "accounts.json").read_text())
+def env():
+    """inherited Kaggle settings are ignored"""
+    return {k: v for k, v in os.environ.items() if not k.startswith("KAGGLE_")} | {"KAGGLE_CONFIG_DIR": tempfile.mkdtemp()}
 
 
-def env(alias):
-    if alias != "primary":
-        raise SystemExit(f"refusing account {alias!r}: only the owner's own account is used here; collaborators launch their own runs")
-    return {k: v for k, v in os.environ.items() if not k.startswith("KAGGLE_")}  # no inherited token or config dir
+def cli(args):
+    return subprocess.run([CLI, *args], env=env(), capture_output=True, text=True)
 
 
-def run(alias, args, check=True):
-    """kaggle CLI as `alias`; output lines that mention keys or tokens are dropped."""
-    r = subprocess.run([CLI, *args], env=env(alias), capture_output=True, text=True)
-    out = "\n".join(l for l in (r.stdout + r.stderr).splitlines() if not SECRET.search(l) and "outdated `kaggle`" not in l)
-    if check and r.returncode:
-        raise SystemExit(f"kaggle {args[0]} failed for account {alias!r}:\n{out}")
-    return out
-
-
-def whoami(alias):
-    m = re.search(r"username: (\S+)", run(alias, ["config", "view"]))
-    return m.group(1) if m else None
-
-
-def verify(alias):
-    """the authenticated user must be the registered one; returns the username"""
-    want, got = accounts()[alias]["username"], whoami(alias)
-    if got != want:
-        raise SystemExit(f"account {alias!r}: authenticated as {got!r}, expected {want!r}. Refusing to continue.")
+def verify():
+    """stops unless the signed-in user is ACCOUNT; returns the username"""
+    m = re.search(r"username: (\S+)", cli(["config", "view"]).stdout)
+    if not ACCOUNT or (got := m and m.group(1)) != ACCOUNT:
+        raise SystemExit(f"stopped: Kaggle is signed in as {m and m.group(1)}, only {ACCOUNT} is authorized")
     return got
 
 
-def gpu_quota(alias):
+def run(args, check=True):
+    """the kaggle CLI, after the account check; output lines that mention keys or tokens are dropped"""
+    verify()
+    r = cli(args)
+    out = "\n".join(l for l in (r.stdout + r.stderr).splitlines() if not SECRET.search(l) and "outdated `kaggle`" not in l)
+    if check and r.returncode:
+        raise SystemExit(f"kaggle {args[0]} failed:\n{out}")
+    return out
+
+
+def check_start(now):
+    if not POLICY_CLEARED:
+        raise SystemExit("no GPU run: Kaggle's account-policy requirements are not recorded as resolved (docs/KAGGLE_ACCOUNTS.md)")
+    if now < NOT_BEFORE:
+        raise SystemExit(f"no GPU run before {NOT_BEFORE:%d %b %Y %H:%M} UTC (docs/KAGGLE_ACCOUNTS.md)")
+
+
+def gpu_quota():
     """(used h, remaining h, total h, refresh) from `kaggle quota`; authentication is exercised by this call"""
-    for l in run(alias, ["quota"]).splitlines():
+    for l in run(["quota"]).splitlines():
         if l.startswith("GPU"):
             _, used, rem, tot, ref = l.split()
             return float(used.rstrip("h")), float(rem.rstrip("h")), float(tot.rstrip("h")), ref
-    raise SystemExit(f"no GPU quota line for account {alias!r}")
+    raise SystemExit("no GPU quota line")
 
 
 if __name__ == "__main__":
-    cmd, alias = sys.argv[1], sys.argv[2]
-    assert cmd == "check"
-    user = verify(alias)
-    used, rem, tot, ref = gpu_quota(alias)
-    print(json.dumps({"alias": alias, "username": user, "authenticated": True,
+    assert sys.argv[1:] == ["check"]
+    user = verify()
+    used, rem, tot, ref = gpu_quota()
+    print(json.dumps({"username": user, "authenticated": True,
                       "gpu_used_h": used, "gpu_remaining_h": rem, "gpu_total_h": tot, "refresh": ref}))

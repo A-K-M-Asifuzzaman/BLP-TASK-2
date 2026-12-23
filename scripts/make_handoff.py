@@ -26,7 +26,6 @@ training split of MultiNativQA (CC BY-NC-SA 4.0). For private, non-commercial re
 """
 REPORT = """BLP Phase 2D - PILOT run report (please fill in)
 
-Exposed Kaggle API key cancelled (write "done" and the date, or "not applicable"; never write the key):
 GPU quota left BEFORE the run (hours):
 GPU quota left AFTER the run (hours):
 Start time (with time zone):

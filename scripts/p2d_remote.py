@@ -1,15 +1,12 @@
-"""Phase 2D without file transfers: private Kaggle dataset + notebook on the owner's account, results read back from the
-collaborator's shared copy. Uses the owner's own login only (scripts/kaggle_account.py). Never starts a GPU run.
+"""Phase 2D on the authorized Kaggle account (scripts/kaggle_account.py), without file transfers.
 
-    python scripts/p2d_remote.py publish            # private model dataset (shared read-only) + private notebook, CPU set-up test
-    python scripts/p2d_remote.py status             # state of the owner's set-up test and of any shared copy
-    python scripts/p2d_remote.py fetch [--kernel user/slug]   # download a finished copy, run the six pilot checks
-    python scripts/p2d_remote.py watch              # the same, but waits for the copy to finish first
-The collaborator's username comes from the account registry outside the repo; it is not a credential.
+    python scripts/p2d_remote.py publish            # private model dataset + private notebook, set-up test on CPU (no quota)
+    python scripts/p2d_remote.py launch --go "who approved, when"   # the pilot on GPU T4 x2; without --go it only checks
+    python scripts/p2d_remote.py status
+    python scripts/p2d_remote.py watch              # wait for the run, download it, apply the six pilot checks
 """
 import argparse
-import csv
-import io
+import datetime as dt
 import json
 import shutil
 import sys
@@ -25,7 +22,7 @@ from make_handoff import NOTICE, sha  # noqa: E402
 
 DATASET, KERNEL = "blp-m01-epoch1", "blp-phase-2d-decoding-run"
 NB = ROOT / "notebooks/kaggle/p2d_collaborator.ipynb"
-k = lambda *a, **kw: ka.run("primary", list(a), **kw)  # noqa: E731
+k = lambda *a, **kw: ka.run(list(a), **kw)  # noqa: E731
 
 
 def dataset_info(ref):
@@ -38,7 +35,7 @@ def dataset_info(ref):
 
 def publish():
     from p2d import ADAPTER_SHA
-    me, friend = ka.verify("primary"), ka.accounts()["secondary"]["username"]
+    me = ka.verify()
     src, ref = ROOT / "checkpoints/m01_epoch1", f"{me}/{DATASET}"
     assert sha(src / "adapter_model.safetensors") == ADAPTER_SHA, "adapter does not match the pinned SHA-256"
     meta = {"id": ref, "title": "BLP m01 epoch1", "licenses": [{"name": "other"}]}
@@ -57,54 +54,66 @@ def publish():
             time.sleep(6)
     info = dataset_info(ref)
     assert info.get("isPrivate") is True, f"dataset is not private: {info.get('isPrivate')}"
-    want = [{"username": friend, "role": "reader"}]
-    if [c.get("username") for c in info.get("collaborators") or []] != [friend]:
-        d = Path(tempfile.mkdtemp())
-        # isPrivate must be sent: the CLI treats a missing value as "make public"
-        (d / "dataset-metadata.json").write_text(json.dumps(meta | {"isPrivate": True, "collaborators": want, "description": NOTICE}))
-        k("datasets", "metadata", ref, "--update", "-p", str(d))
-        info = dataset_info(ref)
-    assert info.get("isPrivate") is True, "dataset must stay private"
-    print("dataset", ref, "private; shared with:", info.get("collaborators"))
-    d = Path(tempfile.mkdtemp())
-    shutil.copy(NB, d)
+    print("dataset", ref, "private")
+    push(notebook(), gpu=False)  # CPU: a set-up test, no quota
+
+
+def notebook(quota=None):
+    """the committed notebook; for a GPU run only QUOTA_BEFORE is filled in, the one value meant to be edited"""
+    nb = json.loads(NB.read_text())
+    if quota is not None:
+        c = next(c for c in nb["cells"] if c["cell_type"] == "code")
+        src = "".join(c["source"])
+        assert src.count("QUOTA_BEFORE = None") == 1 and 'MODE = "pilot"' in src
+        c["source"] = src.replace("QUOTA_BEFORE = None", f"QUOTA_BEFORE = {quota}")
+    return nb
+
+
+def push(nb, gpu):
+    d, me = Path(tempfile.mkdtemp()), ka.ACCOUNT
+    (d / NB.name).write_text(json.dumps(nb))
     (d / "kernel-metadata.json").write_text(json.dumps({
         "id": f"{me}/{KERNEL}", "title": KERNEL.replace("-", " "), "code_file": NB.name, "language": "python", "kernel_type": "notebook",
-        "is_private": True, "enable_gpu": False, "enable_internet": True, "dataset_sources": [ref]}))  # CPU: a set-up test, no quota
-    print(k("kernels", "push", "-p", str(d), "-t", "1800"))
+        "is_private": True, "enable_gpu": gpu, "enable_internet": True, "dataset_sources": [f"{me}/{DATASET}"]}))
+    print(k("kernels", "push", "-p", str(d), "-t", "7200" if gpu else "1800", *(["--accelerator", "NvidiaTeslaT4"] if gpu else [])))
 
 
-def copies():
-    """the collaborator's copies of the notebook that are shared with the owner, newest first"""
-    me, friend = ka.verify("primary"), ka.accounts()["secondary"]["username"]
-    refs = []
-    for how in (["--parent", f"{me}/{KERNEL}"], ["--user", friend, "-s", "blp phase 2d"]):
-        lines = [l for l in k("kernels", "list", *how, "--sort-by", "dateRun", "-v", check=False).splitlines() if "," in l]
-        start = next((n for n, l in enumerate(lines) if l.startswith("ref,")), len(lines))
-        refs += [r["ref"] for r in csv.DictReader(io.StringIO("\n".join(lines[start:]))) if (r["ref"] or "").startswith(friend + "/")]
-    if not refs and "has status" in k("kernels", "status", f"{friend}/{KERNEL}", check=False):  # listings may omit shared private copies
-        refs = [f"{friend}/{KERNEL}"]
-    return list(dict.fromkeys(refs))
+def launch(go):
+    """one pilot run; refuses while the set-up test is not complete, if the pilot already ran, or with under 2 GPU-hours left"""
+    ref = f"{ka.verify()}/{KERNEL}"
+    used, rem, tot, refresh = ka.gpu_quota()
+    print(f"{ref}: GPU {used} h used, {rem} h left of {tot} h (refresh {refresh})")
+    ka.check_start(dt.datetime.now(dt.timezone.utc))
+    led = ROOT / "experiments/gpu_ledger.jsonl"
+    if any(json.loads(l)["kernel"] == f"{KERNEL}-pilot" for l in led.read_text().splitlines()):
+        sys.exit("the pilot has already been launched; a rerun needs its own approval")
+    if rem < 2:
+        sys.exit("at least 2 GPU-hours must be left")
+    if "COMPLETE" not in k("kernels", "status", ref):
+        sys.exit("publish first and wait for the CPU set-up test to complete")
+    if not go:
+        return print("checks pass; nothing started (no --go)")
+    with led.open("a") as f:  # written first: a failed push must not lead to a second, unnoticed run
+        f.write(json.dumps({"project": "BLP", "account": ka.LEDGER_NAME, "kernel": f"{KERNEL}-pilot", "authorized_by": go,
+                            "quota_used_before_h": used, "gpu_h_charged": None}) + "\n")
+    push(notebook(rem), gpu=True)
 
 
 def status():
-    me = ka.verify("primary")
-    for ref in [f"{me}/{KERNEL}", *copies()]:
-        print(ref, "|", k("kernels", "status", ref, check=False).strip())
+    print(k("kernels", "status", f"{ka.ACCOUNT}/{KERNEL}", check=False).strip())
 
 
-def watch(ref=None, hours=12):
-    """wait (one light status call every 5 minutes) until a shared copy has finished, then fetch it"""
-    end = time.time() + hours * 3600
+def watch(hours=12):
+    """wait (one light status call every 5 minutes) until the run has finished, then fetch it"""
+    ref, end = f"{ka.ACCOUNT}/{KERNEL}", time.time() + hours * 3600
     while time.time() < end:
-        found = [ref] if ref else copies()
-        st = k("kernels", "status", found[0], check=False) if found else ""
+        st = k("kernels", "status", ref, check=False)
         if "COMPLETE" in st:
-            return fetch(found[0])
+            return fetch()
         if "ERROR" in st or "CANCEL" in st:
-            sys.exit(f"{found[0]} did not finish: {st.strip()}")
+            sys.exit(f"{ref} did not finish: {st.strip()}")
         time.sleep(300)
-    sys.exit("no finished copy yet")
+    sys.exit("not finished yet")
 
 
 def quota_after(rep):
@@ -112,11 +121,8 @@ def quota_after(rep):
     return rep["quota_after_h"] if rep.get("quota_after_h") is not None else round(rep["quota_before_h"] - 2 * rep["wall_s"] / 3600, 2)
 
 
-def fetch(ref=None):
-    found = [ref] if ref else copies()
-    if not found:
-        sys.exit("no shared copy is visible yet")
-    ref = found[0]
+def fetch():
+    ref = f"{ka.ACCOUNT}/{KERNEL}"
     st = k("kernels", "status", ref)
     if "complete" not in st.lower():
         sys.exit(f"{ref}: {st.strip()}")
@@ -127,6 +133,9 @@ def fetch(ref=None):
     rep = json.loads((d / "run_report.json").read_text())
     if rep["setup_test_only"]:
         sys.exit(f"{ref}: set-up test only (no GPU was selected)")
+    rem = ka.gpu_quota()[1]
+    if rep.get("quota_after_h") is None and rem <= rep["quota_before_h"]:  # more left than before means the week has reset
+        rep["quota_after_h"] = rem
     dest = ROOT / "results/phase2d/kaggle"
     dest.mkdir(parents=True, exist_ok=True)
     zipfile.ZipFile(d / f"p2d_{rep['mode']}.zip").extractall(dest)
@@ -137,13 +146,13 @@ def fetch(ref=None):
     if rep["mode"] == "pilot":
         from p2d_pilot_check import check
         r = check(run, log, rep["quota_before_h"], quota_after(rep))
-        r["measured"]["quota_after_is"] = "read by the collaborator" if rep.get("quota_after_h") is not None else "upper-bound estimate (2 x wall time)"
+        r["measured"]["quota_after_is"] = "actual reading" if rep.get("quota_after_h") is not None else "upper-bound estimate (2 x wall time)"
         (run / "pilot_check.json").write_text(json.dumps(r, indent=1) + "\n")
         print(json.dumps(r, indent=1))
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
-    a.add_argument("cmd", choices=["publish", "status", "fetch", "watch"]), a.add_argument("--kernel")
+    a.add_argument("cmd", choices=["publish", "launch", "status", "fetch", "watch"]), a.add_argument("--go", default="")
     a = a.parse_args()
-    {"publish": publish, "status": status, "fetch": lambda: fetch(a.kernel), "watch": lambda: watch(a.kernel)}[a.cmd]()
+    {"publish": publish, "status": status, "fetch": fetch, "watch": watch, "launch": lambda: launch(a.go)}[a.cmd]()
