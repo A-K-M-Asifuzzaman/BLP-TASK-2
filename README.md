@@ -29,5 +29,5 @@ Status: see `RESEARCH_EXECUTION_STATUS.md` on the working branch.
 
 ## Data and licence
 
-MultiNativQA is CC BY-NC-SA 4.0 and is **not** redistributed here; `prepare_data.py` reads it from the official
-repository. The dev-test split is never used for training. Model weights are not committed.
+MultiNativQA is CC BY-NC-SA 4.0. The splits are not included; `prepare_data.py` reads them from the official repository.
+Some stored predictions repeat training answers, under the same licence (`results/dev/REVIEW_FILES.md`). The dev-test split is never used for training. Model weights are not committed.
