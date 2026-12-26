@@ -9,10 +9,11 @@
 \usepackage{microtype}
 \usepackage{booktabs}
 \usepackage{graphicx}
-% TODO(owner): the three placeholders below; the team name must match the registration (closes 24 January 2027)
-\newcommand{\teamname}{TEAM NAME}
-\newcommand{\authornames}{AUTHOR ONE \and AUTHOR TWO}
-\newcommand{\authoraffil}{AFFILIATION \\ \texttt{EMAIL}}
+% TODO(owner): PROPOSED values, final confirmation pending. The team name must match the registration (closes 24 January 2027);
+% author order, any additional authors and the contact address are open.
+\newcommand{\teamname}{EDU-NLP}
+\newcommand{\authornames}{A K M Asifuzzaman}
+\newcommand{\authoraffil}{Department of Computer Science and Engineering \\ East Delta University, Bangladesh \\ \texttt{[contact address pending]}}
 \makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother  % plain \input breaks \bottomrule inside tabular
 \newcommand{\pending}[1]{\textbf{[PENDING: #1]}}
 
@@ -132,7 +133,7 @@ Decoding & F1 & P & R & Words & $\Delta$F1, clean \\
 Prompting a small Bangla LLM with two similar training examples is a cheap and robust improvement on this task. Going further with dense retrieval raises the score mainly by locating training answers equivalent to the reference. We recommend that work on this dataset report results on semantically, not just lexically, de-duplicated questions, and include copying, shuffled and length-matched controls.
 
 \section*{Ethics Statement}
-The data are licensed CC BY-NC-SA 4.0 and are not redistributed. The system can state false information fluently and should not be used as a source of facts. Code, configurations, pre-registrations, per-question scores and failed runs are public at \url{https://github.com/A-K-M-Asifuzzaman/BLP-TASK-2}. An AI assistant (Claude, Anthropic) was used for code, experiment execution, analysis and drafting; the authors are responsible for the content.
+The data are licensed CC BY-NC-SA 4.0. We do not redistribute the splits; our repository contains 60 development items in an annotated sample, and model outputs that sometimes repeat training answers. The system can state false information fluently and should not be used as a source of facts. Code, configurations, pre-registrations, per-question scores and failed runs are public at \url{https://github.com/A-K-M-Asifuzzaman/BLP-TASK-2}. An AI assistant (Claude, Anthropic) was used for code, experiment execution, analysis and drafting; the authors are responsible for the content.
 
 \bibliography{references}
 \end{document}

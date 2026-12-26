@@ -9,7 +9,7 @@
 *.pth
 *.ckpt
 *.zip
-# predictions carry no reference text and ARE committed, gzipped, under results/
+# predictions ARE committed under results/; some repeat training answers word for word (docs/licensing/README.md)
 task.jsonl
 # secrets
 .env*

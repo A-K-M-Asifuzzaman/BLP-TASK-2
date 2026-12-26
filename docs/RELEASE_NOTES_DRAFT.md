@@ -10,7 +10,8 @@ scores and negative results.
 - **Findings:** retrieval helps when the examples are relevant; stronger dense retrieval gains mostly on questions with a
   near-equivalent training answer; retrieval-aware training added nothing (`docs/NEGATIVE_RESULTS.md`).
 - **Not verified:** factual correctness. No human evaluation was performed.
-- **Not included:** dataset text (CC BY-NC-SA 4.0, from the official repository) and model weights.
+- **Not included:** the dataset splits (CC BY-NC-SA 4.0, from the official repository) and model weights. Two review files do
+  contain 60 dev questions with references (`docs/licensing/README.md`).
 
 ## Open before release
 
@@ -18,7 +19,9 @@ scores and negative results.
 - [ ] Blind-test submission and official score
 - [ ] Pull requests: Phases 2A-2C and the human-review preparation reached `main` through PR #4 on 2026-12-22, so PRs #2 and #3
       are still open but add nothing to `main`. PR #5 (Phase 2D preparation) is open.
-- [ ] **Licence for the code.** The repository has no LICENSE file, so by default nobody may reuse it. Owner's choice.
+- [ ] **Licence for the code.** Apache-2.0 is prepared and no blocker was found (`docs/licensing/README.md`); it is not in
+      force until the owner approves it. Also decide whether the two review files stay.
 - [ ] Whether to publish the adapter. It derives from a Llama 3.2 model (Llama 3.2 Community Licence) and was trained on
       CC BY-NC-SA data, so both sets of terms apply.
-- [ ] Paper: team name, authors, Phase 2D and blind-test results
+- [ ] Paper: final confirmation of the team name (proposed: EDU-NLP), author order, any additional authors and the contact
+      address; Phase 2D and blind-test results

@@ -1,16 +1,16 @@
 # Research execution status: BLP-2027 Task 2 (2A-bn)
 
-Updated 2026-12-23.
+Updated 2026-12-26.
 
 | Phase | State | Outcome |
 |---|---|---|
 | 2A baseline, fine-tuning | complete (in `main`) | I1b: dev 0.5126, dev-test 0.4948 |
 | 2B retrieval | complete (in `main` via PR #4; PR #2 still open) | **System C**: dev 0.5441, dev-test 0.5271 |
 | 2C stronger retrieval | complete, accepted by the owner (in `main` via PR #4; PR #3 still open) | no candidate passes the frozen rule; C retained |
-| 2D answer length | **pilot approved, not run**: runs on the authorized Kaggle account; go/no-go criteria fixed beforehand (`docs/phase2d/PILOT_GO_NO_GO.md`) | model file and notebook are private on that account, and the CPU set-up test passed there on 2026-12-23 (32 s, no GPU quota); waits for the launch conditions in `docs/KAGGLE_ACCOUNTS.md`; the full run needs a separate approval |
+| 2D answer length | **pilot approved, not run**: runs on the authorized Kaggle account; go/no-go criteria fixed beforehand (`docs/phase2d/PILOT_GO_NO_GO.md`) | model file and notebook are private on that account, and the CPU set-up test passed there on 2026-12-23 (32 s, no GPU quota); the start date has passed, but Kaggle's account-policy question is still open (`docs/KAGGLE_ACCOUNTS.md`), so nothing was launched; the full run needs a separate approval |
 | Human factuality review | **not performed** (optional by owner decision); packages ready | no factuality claim is made |
 | Blind-test submission | **not possible before 15 January 2027** | pipeline ready, tested with a tiny model only |
-| Paper | draft complete except pending results: content ends on page 4 of 4, `aclpubcheck` passes, numbers checked against result files | Phase 2D and blind-test results, team name, authors |
+| Paper | draft complete except pending results: content ends on page 4 of 4, `aclpubcheck` passes, numbers checked against result files | Phase 2D and blind-test results; final confirmation of team name (EDU-NLP), author order and contact address |
 
 **Compute so far:** 4.53 Kaggle GPU-hours (Phase 2A 2.99, Phase 2B 1.54), all on the earlier account (`docs/KAGGLE_ACCOUNTS.md`); Phase 2C and 2D: 0.
 From Phase 2D on, no model inference runs on the Mac.

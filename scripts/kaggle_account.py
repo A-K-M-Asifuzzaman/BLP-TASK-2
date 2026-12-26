@@ -17,6 +17,7 @@ from pathlib import Path
 CONFIG = Path.home() / ".config/kaggle-accounts/accounts.json"  # {"primary": {"username": ...}}; no credential, not in this public repo
 ACCOUNT = json.loads(CONFIG.read_text())["primary"]["username"] if CONFIG.exists() else None  # None: every call stops
 LEDGER_NAME = "execution-2026-12-23"  # what the public ledger calls ACCOUNT
+SHARED = CONFIG.with_name("gpu_allocation.json")
 NOT_BEFORE = dt.datetime(2026, 12, 26, tzinfo=dt.timezone.utc)  # earliest approved GPU start
 POLICY_CLEARED = False  # set to True, in a commit, once Kaggle's account-policy requirements are resolved
 CLI = os.environ.get("KAGGLE_CLI", str(Path.home() / ".pyenv/versions/3.12.6/bin/kaggle"))  # real binary: pyenv shims need HOME
@@ -64,6 +65,32 @@ def gpu_quota():
             _, used, rem, tot, ref = l.split()
             return float(used.rstrip("h")), float(rem.rstrip("h")), float(tot.rstrip("h")), ref
     raise SystemExit("no GPU quota line")
+
+
+def active_sessions():
+    """kernels of the account that are queued or running, or whose state cannot be read; a session lasts at most 12 h, so the latest runs suffice"""
+    refs = re.findall(rf"^({re.escape(ACCOUNT)}/[\w-]+)\s", run(["kernels", "list", "--mine", "--sort-by", "dateRun", "--page-size", "10"]), re.M)
+    if not refs:
+        raise SystemExit("could not list the account's kernels")
+    return [r for r in refs if not re.search("COMPLETE|ERROR|CANCEL", run(["kernels", "status", r], check=False))]
+
+
+def shared(name, need=None, **change):
+    """the plan shared with the other project on this quota (docs/KAGGLE_ACCOUNTS.md). With `need`, stops unless the
+    remaining hours cover it on top of everything the other project has reserved; `change` updates our own row."""
+    if not SHARED.exists():
+        raise SystemExit("no GPU run: the shared GPU plan is missing (docs/KAGGLE_ACCOUNTS.md)")
+    d = json.loads(SHARED.read_text())
+    row = next(r for r in d["runs"] if (r["project"], r["run"]) == ("BLP", name))
+    if need is not None:
+        other = [r for r in d["runs"] if r["project"] != "BLP" and r["state"] in ("waiting", "running")]
+        if any(r["state"] == "running" for r in other):
+            raise SystemExit("no GPU run: the other project's session is marked as running")
+        if (left := gpu_quota()[1]) - sum(r["cap_h"] for r in other) < need:
+            raise SystemExit(f"no GPU run: {left} h left do not cover {need} h plus the other project's reservation")
+    if change:
+        row.update(change)
+        SHARED.write_text(json.dumps(d, indent=1) + "\n")
 
 
 if __name__ == "__main__":

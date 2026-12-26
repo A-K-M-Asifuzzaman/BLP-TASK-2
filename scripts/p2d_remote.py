@@ -20,7 +20,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "notebooks/kaggle")]
 import kaggle_account as ka  # noqa: E402
 from make_handoff import NOTICE, sha  # noqa: E402
 
-DATASET, KERNEL = "blp-m01-epoch1", "blp-phase-2d-decoding-run"
+DATASET, KERNEL, RUN = "blp-m01-epoch1", "blp-phase-2d-decoding-run", "phase2d-pilot"  # RUN: our row in the shared GPU plan
 NB = ROOT / "notebooks/kaggle/p2d_collaborator.ipynb"
 k = lambda *a, **kw: ka.run(list(a), **kw)  # noqa: E731
 
@@ -93,11 +93,15 @@ def launch(go):
         sys.exit("at least 2 GPU-hours must be left")
     if "COMPLETE" not in k("kernels", "status", ref):
         sys.exit("publish first and wait for the CPU set-up test to complete")
+    if busy := ka.active_sessions():
+        sys.exit(f"another session is active or unreadable, so the charge could not be measured: {busy}")
+    ka.shared(RUN, need=2)
     if not go:
         return print("checks pass; nothing started (no --go)")
     with led.open("a") as f:  # written first: a failed push must not lead to a second, unnoticed run
         f.write(json.dumps({"project": "BLP", "account": ka.LEDGER_NAME, "kernel": f"{KERNEL}-pilot", "authorized_by": go,
                             "quota_used_before_h": used, "gpu_h_charged": None}) + "\n")
+    ka.shared(RUN, state="running")
     push(notebook(rem), gpu=True)
 
 
@@ -113,7 +117,10 @@ def watch(hours=12):
         if "COMPLETE" in st:
             return fetch()
         if "ERROR" in st or "CANCEL" in st:
-            sys.exit(f"{ref} did not finish: {st.strip()}")
+            d = out_dir(ref)
+            print(k("kernels", "output", ref, "-p", str(d), "-o", check=False))  # keep whatever a failed run left behind
+            ka.shared(RUN, state="done", note="failed; read the quota for the charge")
+            sys.exit(f"{ref} did not finish: {st.strip()}; partial output and log: {d}. No automatic retry")
         time.sleep(300)
     sys.exit("not finished yet")
 
@@ -123,14 +130,19 @@ def quota_after(rep):
     return rep["quota_after_h"] if rep.get("quota_after_h") is not None else round(rep["quota_before_h"] - 2 * rep["wall_s"] / 3600, 2)
 
 
+def out_dir(ref):
+    """a new folder per download, so that no earlier output is overwritten"""
+    d = ROOT / "kaggle_out" / ref.replace("/", "__") / dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+    d.mkdir(parents=True)
+    return d
+
+
 def fetch():
     ref = f"{ka.ACCOUNT}/{KERNEL}"
     st = k("kernels", "status", ref)
     if "complete" not in st.lower():
         sys.exit(f"{ref}: {st.strip()}")
-    d = ROOT / "kaggle_out" / ref.replace("/", "__")
-    shutil.rmtree(d, ignore_errors=True)
-    d.mkdir(parents=True)
+    d = out_dir(ref)
     k("kernels", "output", ref, "-p", str(d), "-o", "--file-pattern", r"^(p2d_(pilot|full)\.zip|run_report\.json)$")
     rep = json.loads((d / "run_report.json").read_text())
     if rep["setup_test_only"]:
@@ -144,9 +156,11 @@ def fetch():
     log = next(d.glob("*.log"))
     run = dest / f"p2d_{rep['mode']}"
     (run / "run_report.json").write_text(json.dumps(rep, indent=1) + "\n")
+    (run / "SHA256SUMS").write_text("".join(f"{sha(f)}  {f.name}\n" for f in sorted(d.iterdir()) if f.is_file()))  # raw downloads
     print("downloaded", ref, "->", run, "| log:", log)
     if rep["mode"] == "pilot":
         from p2d_pilot_check import check
+        ka.shared(RUN, state="done", charged_h=round(rep["quota_before_h"] - quota_after(rep), 2))
         r = check(run, log, rep["quota_before_h"], quota_after(rep))
         r["measured"]["quota_after_is"] = "actual reading" if rep.get("quota_after_h") is not None else "upper-bound estimate (2 x wall time)"
         (run / "pilot_check.json").write_text(json.dumps(r, indent=1) + "\n")

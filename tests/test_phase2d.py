@@ -12,6 +12,21 @@ sys.path.insert(0, str(ROOT / "scripts"))
 DEV = [json.loads(l) for l in open(ROOT / "data/dev.jsonl", encoding="utf-8")]
 
 
+@pytest.fixture(autouse=True)
+def plan(tmp_path, monkeypatch):
+    """no test may reach Kaggle or the real shared GPU plan"""
+    import kaggle_account as ka
+
+    def no_cli(args):
+        raise AssertionError(f"a test called the real Kaggle CLI: {args}")
+    f = tmp_path / "gpu_allocation.json"
+    f.write_text(json.dumps({"runs": [{"project": "BLP", "run": "phase2d-pilot", "cap_h": 1.7, "state": "waiting"}]}))
+    monkeypatch.setattr(ka, "SHARED", f)
+    monkeypatch.setattr(ka, "cli", no_cli)
+    monkeypatch.setattr(ka, "active_sessions", lambda: [])
+    return f
+
+
 def fake_run(d, gains):
     rng = np.random.default_rng(0)
     base = rng.uniform(0.4, 0.6, len(DEV))
@@ -180,7 +195,7 @@ def test_numbers_in_the_paper_text_match_the_results():
     assert not missing, missing
 
 
-def test_fetch_the_run_and_apply_the_pilot_check(tmp_path, monkeypatch, capsys):
+def test_fetch_the_run_and_apply_the_pilot_check(tmp_path, monkeypatch, capsys, plan):
     """p2d_remote.fetch with a faked CLI: waits for the run, unpacks it, reads the quota, applies the six checks"""
     import shutil
 
@@ -217,12 +232,16 @@ def test_fetch_the_run_and_apply_the_pilot_check(tmp_path, monkeypatch, capsys):
     pr.fetch()
     r = json.loads((root / "results/phase2d/kaggle/p2d_pilot/pilot_check.json").read_text())
     assert r["measured"]["quota_after_h"] == 27.7 and r["measured"]["quota_after_is"] == "actual reading"
+    row = json.loads(plan.read_text())["runs"][0]
+    assert row["state"] == "done" and row["charged_h"] == 0.8
+    assert len((root / "results/phase2d/kaggle/p2d_pilot/SHA256SUMS").read_text().splitlines()) == 3
+    assert len(list((root / "kaggle_out").glob("*/*"))) == 2  # the second download did not replace the first
     rep["setup_test_only"] = True
     with pytest.raises(SystemExit):
         pr.fetch()
 
 
-def test_pilot_launch_guards(tmp_path, monkeypatch):
+def test_pilot_launch_guards(tmp_path, monkeypatch, plan):
     """nothing is pushed without approval, before the set-up test, with too little quota, too early, or twice"""
     import p2d_remote as pr
     (tmp_path / "experiments").mkdir()
@@ -240,14 +259,16 @@ def test_pilot_launch_guards(tmp_path, monkeypatch):
     monkeypatch.setattr(pr, "k", lambda *a, **kw: st["state"])
     monkeypatch.setattr(pr, "push", lambda nb, gpu: pushed.append((nb, gpu)))
     pr.launch("")
-    for bad in ({"rem": 1.9}, {"state": "RUNNING"}, {"early": True}):
+    monkeypatch.setattr(pr.ka, "active_sessions", lambda: st.get("busy", []))
+    for bad in ({"rem": 1.9}, {"state": "RUNNING"}, {"early": True}, {"busy": ["other/run"]}):
         old = dict(st)
         st.update(bad)
         with pytest.raises(SystemExit):
             pr.launch("ok")
-        st.update(old)
+        st.clear(), st.update(old)
     assert not pushed and len(led.read_text().splitlines()) == 1
     pr.launch("owner, test")
+    assert json.loads(plan.read_text())["runs"][0]["state"] == "running"
     with pytest.raises(SystemExit):
         pr.launch("owner, test")
     (nb, gpu), = pushed
@@ -267,3 +288,25 @@ def test_notebook_stops_early_on_wrong_gpu_or_quota():
             exec(guard, {"GPUS": gpus, "QUOTA_BEFORE": q, "MIN_QUOTA": 2})
     exec(guard, {"GPUS": t4, "QUOTA_BEFORE": 2, "MIN_QUOTA": 2})
     exec(guard, {"GPUS": [], "QUOTA_BEFORE": None, "MIN_QUOTA": 2})
+
+
+def test_shared_gpu_plan_protects_the_other_project(tmp_path, monkeypatch):
+    import kaggle_account as ka
+    f = tmp_path / "plan.json"
+    monkeypatch.setattr(ka, "SHARED", f)
+    monkeypatch.setattr(ka, "gpu_quota", lambda: (0.0, 5.5))
+    with pytest.raises(SystemExit):  # no plan, no run
+        ka.shared("phase2d-pilot", need=2)
+
+    def plan(state, cap=3.5):
+        f.write_text(json.dumps({"runs": [{"project": "BLP", "run": "phase2d-pilot", "cap_h": 1.7, "state": "waiting"},
+                                          {"project": "RETECO", "run": "x", "cap_h": cap, "state": state}]}))
+    plan("waiting")
+    ka.shared("phase2d-pilot", need=2)  # 5.5 - 3.5 = 2: just enough
+    for state, cap in (("running", 0), ("waiting", 3.6)):
+        plan(state, cap)
+        with pytest.raises(SystemExit):
+            ka.shared("phase2d-pilot", need=2)
+    ka.shared("phase2d-pilot", state="running")
+    rows = json.loads(f.read_text())["runs"]
+    assert rows[0]["state"] == "running" and rows[1]["state"] == "waiting" and rows[1]["cap_h"] == 3.6  # only our row changes

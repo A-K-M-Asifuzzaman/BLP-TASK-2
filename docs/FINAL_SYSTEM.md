@@ -59,7 +59,7 @@ What has been checked:
 The organisers ask for the team name and a short description of the method with each upload, and whether data beyond the
 MultiNativQA train and dev splits was used. Draft for the current final system, to be checked against the live form:
 
-- **Team name:** *owner to fill in; must match the registration*
+- **Team name:** EDU-NLP (proposed, waiting for the owner's final confirmation; must match the registration)
 - **Track:** 2A, Bangla (`bn`) only
 - **Model name in the file:** the value the pipeline writes to `task.jsonl` (one name for all rows)
 - **Method:** "TituLM-Llama-3.2-3B v2.0 fine-tuned with LoRA (r=16, one epoch) on the Bangla training split. For each

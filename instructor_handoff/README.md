@@ -1,3 +1,6 @@
+**Current summary: [`PROGRESS_2026-12-30.md`](PROGRESS_2026-12-30.md).** The text below is the Phase 2A record of 22 December and is
+out of date.
+
 # Instructor handoff: Phase 2A (BLP-2027 Task 2, 2A-bn)
 
 Read these in order:
