@@ -4,3 +4,4 @@
 {"project": "BLP", "account": "primary", "kernel": "M01", "authorized_by": "Phase 2A 3.0 GPU-h", "gpu_h_charged": 1.04, "source": "quota delta, see experiments/registry.jsonl"}
 {"project": "BLP", "account": "primary", "kernel": "P2B-pilot", "authorized_by": "Phase 2B 2.0 GPU-h", "gpu_h_charged": 0.34, "source": "quota delta, see experiments/registry.jsonl"}
 {"project": "BLP", "account": "primary", "kernel": "D-train", "authorized_by": "Phase 2B 2.0 GPU-h", "gpu_h_charged": 1.2, "source": "quota delta, see experiments/registry.jsonl"}
+{"project": "BLP", "account": "execution-2026-12-23", "kernel": "blp-phase-2d-decoding-run-pilot", "authorized_by": "owner, Phase 2D pilot approval of 2026-12-23, repeated 2026-12-26 ('start immediately'); earlier account closed 2026-12-26", "quota_used_before_h": 0.0, "gpu_h_charged": null}
