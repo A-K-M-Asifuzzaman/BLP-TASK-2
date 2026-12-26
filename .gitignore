@@ -39,3 +39,8 @@ __pycache__/
 /results/*/review/key.json
 /review_packages/
 /handoff/
+# E0 answers contain the dev questions; pilot scores stay unopened (docs/phase2d/PILOT_RESULT.md)
+/results/phase2d/kaggle/*/E0.jsonl
+/results/phase2d/kaggle/*/gen/
+/results/phase2d/kaggle/p2d_pilot/*.items.jsonl
+/results/phase2d/kaggle/p2d_pilot/[BCEM]*.json

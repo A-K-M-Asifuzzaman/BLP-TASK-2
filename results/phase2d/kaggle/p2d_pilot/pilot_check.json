@@ -1,0 +1,97 @@
+{
+ "recommendation": "GO",
+ "checks": {
+  "1_revisions": true,
+  "2_complete": true,
+  "3_baseline_identical": true,
+  "4_memory": true,
+  "5_runtime": true,
+  "6_quota": true
+ },
+ "measured": {
+  "C0_identical_to_mac_C": 0.9875,
+  "peak_gb": 9.1,
+  "pilot_wall_s": 584,
+  "setup_s": 29,
+  "download_and_load_model_s": 88,
+  "scoring_s": 61,
+  "quota_before_h": 45.0,
+  "quota_after_h": 44.83,
+  "pilot_charge_h": 0.17,
+  "quota_after_is": "actual reading"
+ },
+ "full_run_projection": {
+  "seconds_by_condition": {
+   "C0": 412,
+   "M24": 577,
+   "M46": 636,
+   "B4": 1271,
+   "B4L2": 1989
+  },
+  "generation_ends_s": 4992,
+  "wall_s": 5710,
+  "gpu_h_charged": 3.17
+ },
+ "diagnostics_not_used_for_the_decision": {
+  "C0": {
+   "seconds_per_gpu": [
+    35,
+    28
+   ],
+   "peak_gb": 6.9,
+   "answer_tokens_median": 15.0,
+   "cut_off_share": 0.0125,
+   "below_minimum_share": null,
+   "repetition_share": 0.0125,
+   "degenerate_share": 0.0063
+  },
+  "M24": {
+   "seconds_per_gpu": [
+    49,
+    35
+   ],
+   "peak_gb": 6.91,
+   "answer_tokens_median": 30.0,
+   "cut_off_share": 0.0187,
+   "below_minimum_share": 0.2687,
+   "repetition_share": 0.0187,
+   "degenerate_share": 0.0063
+  },
+  "M46": {
+   "seconds_per_gpu": [
+    54,
+    40
+   ],
+   "peak_gb": 6.91,
+   "answer_tokens_median": 43.0,
+   "cut_off_share": 0.025,
+   "below_minimum_share": 0.5437,
+   "repetition_share": 0.0125,
+   "degenerate_share": 0.0063
+  },
+  "B4": {
+   "seconds_per_gpu": [
+    108,
+    93
+   ],
+   "peak_gb": 8.7,
+   "answer_tokens_median": 22.5,
+   "cut_off_share": 0.0063,
+   "below_minimum_share": null,
+   "repetition_share": 0.0187,
+   "degenerate_share": 0.0063
+  },
+  "B4L2": {
+   "seconds_per_gpu": [
+    169,
+    159
+   ],
+   "peak_gb": 9.1,
+   "answer_tokens_median": 37.0,
+   "cut_off_share": 0.0187,
+   "below_minimum_share": null,
+   "repetition_share": 0.0375,
+   "degenerate_share": 0.0063
+  }
+ }
+}

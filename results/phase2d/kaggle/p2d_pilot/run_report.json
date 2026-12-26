@@ -1,0 +1,13 @@
+{
+ "mode": "pilot",
+ "commit": "4ec136260945e56e78fbbe837b13287100a26b6a",
+ "gpus": [
+  "Tesla T4, 15360 MiB",
+  "Tesla T4, 15360 MiB"
+ ],
+ "setup_test_only": false,
+ "quota_before_h": 45.0,
+ "start_utc": "2026-12-26T13:15:16Z",
+ "wall_s": 586,
+ "quota_after_h": 44.83
+}
