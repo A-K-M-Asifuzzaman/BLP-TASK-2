@@ -20,7 +20,8 @@ def plan(tmp_path, monkeypatch):
     def no_cli(args):
         raise AssertionError(f"a test called the real Kaggle CLI: {args}")
     f = tmp_path / "gpu_allocation.json"
-    f.write_text(json.dumps({"runs": [{"project": "BLP", "run": "phase2d-pilot", "cap_h": 1.7, "state": "waiting"}]}))
+    f.write_text(json.dumps({"runs": [{"project": "BLP", "run": "phase2d-pilot", "cap_h": 1.7, "state": "waiting"},
+                                      {"project": "BLP", "run": "phase2d-full", "cap_h": 6, "state": "waiting"}]}))
     monkeypatch.setattr(ka, "SHARED", f)
     monkeypatch.setattr(ka, "cli", no_cli)
     monkeypatch.setattr(ka, "active_sessions", lambda: [])
@@ -34,7 +35,7 @@ def fake_run(d, gains):
     for c, g in gains.items():
         f1 = base + g + (rng.normal(0, 0.002, len(DEV)) if c != "C0" else 0)
         with open(d / f"{c}.items.jsonl", "w") as f:
-            f.writelines(json.dumps({"id": r["id"], "f1": float(x), "region": r["region"], "category": r["category"]}) + "\n" for r, x in zip(DEV, f1))
+            f.writelines(json.dumps({"id": r["id"], "f1": float(x), "p": float(x) + 0.05, "r": float(x) - 0.05, "region": r["region"], "category": r["category"]}) + "\n" for r, x in zip(DEV, f1))
         with open(d / f"{c}.jsonl", "w", encoding="utf-8") as f:
             f.writelines(json.dumps({"id": r["id"], "answer": "ঢাকা বাংলাদেশের রাজধানী শহর"}, ensure_ascii=False) + "\n" for r in DEV)
         with open(d / f"{c}.tokens.jsonl", "w") as f:
@@ -257,7 +258,7 @@ def test_pilot_launch_guards(tmp_path, monkeypatch, plan):
     monkeypatch.setattr(pr.ka, "check_start", start)
     monkeypatch.setattr(pr.ka, "gpu_quota", lambda: (0.0, st["rem"], 30.0, ""))
     monkeypatch.setattr(pr, "k", lambda *a, **kw: st["state"])
-    monkeypatch.setattr(pr, "push", lambda nb, gpu: pushed.append((nb, gpu)))
+    monkeypatch.setattr(pr, "push", lambda nb, gpu, timeout: pushed.append((nb, gpu, timeout)))
     pr.launch("")
     monkeypatch.setattr(pr.ka, "active_sessions", lambda: st.get("busy", []))
     for bad in ({"rem": 1.9}, {"state": "RUNNING"}, {"early": True}, {"busy": ["other/run"]}):
@@ -271,10 +272,56 @@ def test_pilot_launch_guards(tmp_path, monkeypatch, plan):
     assert json.loads(plan.read_text())["runs"][0]["state"] == "running"
     with pytest.raises(SystemExit):
         pr.launch("owner, test")
-    (nb, gpu), = pushed
-    orig, now = json.loads(pr.NB.read_text())["cells"], nb["cells"]
-    diff = [(x, y) for a, b in zip(orig, now) for x, y in zip("".join(a["source"]).splitlines(), "".join(b["source"]).splitlines()) if x != y]
-    assert gpu and len(diff) == 1 and diff[0][1].startswith("QUOTA_BEFORE = 30.0")
+    monkeypatch.setattr(pr, "check_dataset", lambda ref: None)
+    st["rem"] = 5.9
+    with pytest.raises(SystemExit):  # the full run needs 6 h
+        pr.launch("ok", "full")
+    st["rem"] = 30.0
+    pr.launch("owner, test", "full")
+    with pytest.raises(SystemExit):
+        pr.launch("owner, test", "full")
+    assert [r["state"] for r in json.loads(plan.read_text())["runs"]] == ["running", "running"] and len(pushed) == 2
+    for (nb, gpu, timeout), changed in zip(pushed, (["QUOTA_BEFORE = 30.0"], ["QUOTA_BEFORE = 30.0", 'MODE = "full"'])):
+        orig, now = json.loads(pr.NB.read_text())["cells"], nb["cells"]
+        diff = [y for a, b in zip(orig, now) for x, y in zip("".join(a["source"]).splitlines(), "".join(b["source"]).splitlines()) if x != y]
+        assert gpu and len(diff) == len(changed) and all(d.startswith(c) for d, c in zip(diff, changed))
+        assert 2 * timeout / 3600 <= 6  # the approved ceiling, even at 2x wall time
+
+
+def test_full_launch_waits_for_the_other_project(monkeypatch, plan):
+    import p2d_remote as pr
+    d = json.loads(plan.read_text())
+    d["runs"].append({"project": "RETECO", "run": "x", "cap_h": 3.5, "state": "running"})
+    plan.write_text(json.dumps(d))
+    busy, naps = [["me/other"]], []
+
+    def sleep(s):
+        naps.append(s)
+        if len(naps) == 2:  # released in the plan, but its session is still listed
+            d["runs"][-1]["state"] = "done"
+            plan.write_text(json.dumps(d))
+        if len(naps) == 4:
+            busy[0] = []
+    monkeypatch.setattr(pr.time, "sleep", sleep)
+    monkeypatch.setattr(pr.ka, "active_sessions", lambda: busy[0])
+    monkeypatch.setattr(pr.ka, "gpu_quota", lambda: (1.0, 44.0, 45.0, ""))
+    pr.wait_for_slot()
+    assert naps == [300] * 4 + [90]  # then two equal quota readings
+
+
+def test_length_compliance(tmp_path):
+    from p2d_compliance import analyse
+    fake_run(tmp_path, {"C0": 0, "M24": 0.02, "M46": 0.0, "B4": 0.0, "B4L2": 0.0, "E0": 0.0})
+    with open(tmp_path / "M24.tokens.jsonl", "w") as f:  # C0 always has 20 tokens; every second M24 answer reaches 24
+        f.writelines(json.dumps({"id": r["id"], "answer_tokens": 30 if i % 2 else 20}) + "\n" for i, r in enumerate(DEV))
+    with open(tmp_path / "M24.jsonl", "w", encoding="utf-8") as f:
+        f.writelines(json.dumps({"id": r["id"], "answer": "ঢাকা বাংলাদেশের রাজধানী শহর" + " এবং বড় শহর" * (i % 2)}) + "\n" for i, r in enumerate(DEV))
+    r = analyse(tmp_path)
+    m = r["compliance"]["all"]["M24"]
+    assert m["share_ge_24"]["share"] == 0.4997 and m["share_ge_46"]["share"] == 0 and m["tokens_minus_C0"]["diff"] == round(10 * 941 / 1883, 4)
+    assert m["eligible"] == {"n": 1883, "reached": 941, "longer_but_short": 0, "same_text_as_C0": 942, "changed_not_longer": 0}
+    e = r["exploratory"]["M24"]
+    assert e["C0_already_long_enough"] is None and abs(e["C0_shorter_than_minimum"]["diff"] - 0.02) < 0.001
 
 
 def test_notebook_stops_early_on_wrong_gpu_or_quota():

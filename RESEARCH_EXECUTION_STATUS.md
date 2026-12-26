@@ -7,7 +7,7 @@ Updated 2026-12-26.
 | 2A baseline, fine-tuning | complete (in `main`) | I1b: dev 0.5126, dev-test 0.4948 |
 | 2B retrieval | complete (in `main` via PR #4; PR #2 still open) | **System C**: dev 0.5441, dev-test 0.5271 |
 | 2C stronger retrieval | complete, accepted by the owner (in `main` via PR #4; PR #3 still open) | no candidate passes the frozen rule; C retained |
-| 2D answer length | **pilot done, GO** (all six feasibility checks; `docs/phase2d/PILOT_RESULT.md`); full run **not started**, needs a separate owner approval | no result about answer quality yet; System C stays final |
+| 2D answer length | **pilot done, GO** (all six feasibility checks; `docs/phase2d/PILOT_RESULT.md`); full run **approved on 2026-12-26 (ceiling 6 GPU-h), not started**: waits for the shared GPU; analysis fixed beforehand (`docs/phase2d/FULL_RUN_ADDENDUM.md`) | no result about answer quality yet; System C stays final |
 | Human factuality review | **not performed** (optional by owner decision); packages ready | no factuality claim is made |
 | Blind-test submission | **not possible before 15 January 2027** | pipeline ready, tested with a tiny model only |
 | Paper | draft complete except pending results: content ends on page 3 of 4, an anonymous review version builds, `aclpubcheck` passes, numbers checked against result files | Phase 2D and blind-test results; final confirmation of team name (EDU-NLP), author order and contact address |
