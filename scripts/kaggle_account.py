@@ -19,7 +19,7 @@ ACCOUNT = json.loads(CONFIG.read_text())["primary"]["username"] if CONFIG.exists
 LEDGER_NAME = "execution-2026-12-23"  # what the public ledger calls ACCOUNT
 SHARED = CONFIG.with_name("gpu_allocation.json")
 NOT_BEFORE = dt.datetime(2026, 12, 26, tzinfo=dt.timezone.utc)  # earliest approved GPU start
-POLICY_CLEARED = False  # set to True, in a commit, once Kaggle's account-policy requirements are resolved
+POLICY_CLEARED = True  # 2026-12-26: the owner closed the earlier account; one active account remains (docs/KAGGLE_ACCOUNTS.md)
 CLI = os.environ.get("KAGGLE_CLI", str(Path.home() / ".pyenv/versions/3.12.6/bin/kaggle"))  # real binary: pyenv shims need HOME
 SECRET = re.compile(r"key|token|secret|password", re.I)
 
