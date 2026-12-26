@@ -20,7 +20,9 @@
   small file outside the repositories, next to the account settings (`gpu_allocation.json`: project, run, cap, state,
   charge; no credentials). Each project edits only its own rows. The BLP launch stops if the file is missing, if RETECO's run is
   marked as running, if any session of the account is active, or if fewer than 2 h would be left on top of RETECO's reserved
-  hours. Proposed order: BLP pilot (cap 1.7 GPU-h), then RETECO pilot (cap 3.5 GPU-h).
+  hours. Order agreed with the RETECO session on 2026-12-26:
+  BLP pilot (cap 1.7 GPU-h), then RETECO pilot (cap 3.5 GPU-h); if only one project is cleared, it may go first. Larger runs of
+  either project need the owner's approval and a new entry.
 - **Earlier outputs.** The downloaded outputs of the five Phase 2A and 2B kernels (adapters, predictions, logs) are kept outside git;
   `experiments/kaggle_artifacts.sha256` lists their checksums.
 - **No credentials** are stored in the repository or printed by the scripts.

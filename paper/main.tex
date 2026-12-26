@@ -1,7 +1,9 @@
 % Build: python scripts/paper_tables.py && tectonic paper/main.tex
 % Every number in the tables is generated from results/; numbers in the text are cited with their source file in a comment.
 \documentclass[11pt]{article}
-\usepackage{acl}
+\newif\ifanonymous
+\anonymousfalse % \anonymoustrue for the PDF sent to review: BLP 2027 reviews double-blind (https://blp-workshop.github.io/cfp)
+\ifanonymous\usepackage[review]{acl}\else\usepackage{acl}\fi
 \usepackage{times}
 \usepackage{latexsym}
 \usepackage[T1]{fontenc}
@@ -10,7 +12,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 % TODO(owner): PROPOSED values, final confirmation pending. The team name must match the registration (closes 24 January 2027);
-% author order, any additional authors and the contact address are open.
+% sole authorship is not final (discussions with instructor and contributors open); contact address to be confirmed.
 \newcommand{\teamname}{EDU-NLP}
 \newcommand{\authornames}{A K M Asifuzzaman}
 \newcommand{\authoraffil}{Department of Computer Science and Engineering \\ East Delta University, Bangladesh \\ \texttt{[contact address pending]}}
@@ -133,7 +135,7 @@ Decoding & F1 & P & R & Words & $\Delta$F1, clean \\
 Prompting a small Bangla LLM with two similar training examples is a cheap and robust improvement on this task. Going further with dense retrieval raises the score mainly by locating training answers equivalent to the reference. We recommend that work on this dataset report results on semantically, not just lexically, de-duplicated questions, and include copying, shuffled and length-matched controls.
 
 \section*{Ethics Statement}
-The data are licensed CC BY-NC-SA 4.0. We do not redistribute the splits; our repository contains 60 development items in an annotated sample, and model outputs that sometimes repeat training answers. The system can state false information fluently and should not be used as a source of facts. Code, configurations, pre-registrations, per-question scores and failed runs are public at \url{https://github.com/A-K-M-Asifuzzaman/BLP-TASK-2}. An AI assistant (Claude, Anthropic) was used for code, experiment execution, analysis and drafting; the authors are responsible for the content.
+The data are licensed CC BY-NC-SA 4.0. We do not redistribute the splits; our repository contains 60 development items in an annotated sample, and model outputs that sometimes repeat training answers. The system can state false information fluently and should not be used as a source of facts. Code, configurations, pre-registrations, per-question scores and failed runs are public\ifanonymous{} (link removed for review)\else{} at \url{https://github.com/A-K-M-Asifuzzaman/BLP-TASK-2}\fi. An AI assistant (Claude, Anthropic) was used for code, experiment execution, analysis and drafting; the authors are responsible for the content.
 
 \bibliography{references}
 \end{document}

@@ -1,53 +1,54 @@
-# Licence for the original code: proposal, not yet in force
+# Licensing and data governance: proposals waiting for the owner
 
-**Status on 2026-12-26: prepared, waiting for the owner's final approval.** Until the owner approves it, no licence is
-granted: the repository deliberately has no `LICENSE` file at its root, and by default nobody may reuse the code.
-This is an engineering check, not legal advice.
+**Nothing here is in force (26 December 2026).** The repository deliberately has no root `LICENSE`, so by default nobody may reuse
+the code. This is an engineering check, not legal advice.
 
-**Proposal:** Apache License 2.0 (`APACHE-2.0.txt`, the unmodified text from apache.org) for the original code and
-documentation only, with the notice below.
+## 1. Apache License 2.0 for the original code
 
-## Does anything prevent it?
+`LICENSE` (unmodified text from apache.org) and `NOTICE` in this folder are ready to be copied to the root after approval.
+**No blocker was found.** Apache-2.0 would cover the first row only and overrides none of the others.
 
-No blocker was found. What was checked:
-
-| Component | Licence | In this repository? | Consequence |
+| Group | What | Licence | Consequence |
 |---|---|---|---|
-| PyTorch, Transformers, PEFT, Accelerate, scikit-learn, NumPy, NLTK, SacreBLEU, rouge-score, bert-score, regex, SentencePiece, protobuf, pytest | Apache-2.0, BSD, MIT and similar permissive licences (installed package metadata) | no, installed by the user | compatible |
-| csebuetnlp `normalizer` | **CC BY-NC-SA 4.0, non-commercial research only** | no, installed by the user; the official scorer needs it | our code can still be Apache-2.0, but running the official Bangla scoring is limited to non-commercial research |
-| Organisers' repository (scorer, format checker, example scripts) | **no licence stated** for the code; data CC BY-NC-SA 4.0 | no, cloned separately and imported | not redistributed. A line-by-line comparison found only a few common argument-parser lines in `src/lm.py` that also occur in their LoRA example |
-| `paper/acl.sty`, `paper/acl_natbib.bst` | ACL style files; the GitHub repository states no licence, the `.bst` header carries its own terms | **yes** | excluded from our licence; own terms apply |
-| `docs/phase2d/licences/LLAMA_3.2_COMMUNITY_LICENSE.txt` | Meta's text | **yes** | excluded |
+| **Original source code** | `src/`, `scripts/`, `tests/`, `notebooks/`, CI, original documentation | Apache-2.0 proposed | a line comparison with the organisers' repository found only a few common argument-parser lines in `src/lm.py` |
+| **Third-party dependencies** | PyTorch, Transformers, PEFT, Accelerate, scikit-learn, NumPy, NLTK, SacreBLEU, rouge-score, bert-score, regex, SentencePiece, protobuf, pytest | Apache-2.0, BSD, MIT and similar (installed package metadata) | not in the repository; compatible |
+| | organisers' scorer, format checker and examples | **no licence stated for the code** | imported from a separate clone, not redistributed; do not copy them here |
+| | `paper/acl_natbib.bst`, `paper/acl.sty` | LPPL (in the `.bst` header); none stated for the `.sty` | in the repository; excluded |
+| **Non-commercial scoring packages** | csebuetnlp `normalizer`, BanglaBERT | **CC BY-NC-SA 4.0** | not in the repository. Running the official Bangla scoring is non-commercial only, whatever our code's licence |
+| **Dataset** | MultiNativQA | CC BY-NC-SA 4.0 | splits not in the repository; see section 2 for the exception |
+| **Pretrained models, adapters** | TituLM-Llama-3.2-3B; our LoRA adapter (not published) | Llama 3.2 Community License; the adapter was also trained on CC BY-NC-SA data | excluded; publishing the adapter is a separate decision |
+| | multilingual-E5-base, BGE-M3; mT5-base | MIT; Apache-2.0 | not in the repository |
+| **Generated research artifacts** | scores, statistics, flags, retrieval indices | our own measurements | no dataset text; Apache-2.0 or CC BY 4.0 possible, owner's choice |
+| | prediction files under `results/` | treat as CC BY-NC-SA 4.0 | 12% of System C's dev answers repeat a training answer word for word |
 
-## Not covered by the proposed licence
+**Before approval:** if other people wrote code, each must agree. Authorship is still open.
 
-| Asset | Terms |
-|---|---|
-| MultiNativQA data | CC BY-NC-SA 4.0 |
-| `results/dev/m01.review.csv`, `results/dev/m01.review_claude_labels.csv` | **contain 60 dev questions with their reference answers**, so CC BY-NC-SA 4.0 with attribution to MultiNativQA |
-| Prediction files under `results/` | model output, but some answers repeat training answers word for word (12% of System C's dev answers), so treat them as CC BY-NC-SA 4.0 too |
-| TituLM-Llama-3.2-3B and our LoRA adapter (not published) | Llama 3.2 Community License; the adapter was also trained on CC BY-NC-SA data |
-| BanglaBERT (metric encoder, not included) | CC BY-NC-SA 4.0 |
-| multilingual-E5-base, BGE-M3 (not included) | MIT |
-| mT5-base (not included) | Apache-2.0 |
+## 2. Public review files with 60 dev questions and references
 
-**Correction:** earlier documents said that no dataset text is redistributed. The two review files above have been public
-since Phase 2A. The data licence allows non-commercial sharing with attribution under the same licence, so the
-statement was wrong but the files need not be removed for that reason. Keeping or removing them is the owner's decision.
+**What is public.** `results/dev/m01.review.csv` and `results/dev/m01.review_claude_labels.csv`: the same 60 dev items, each with
+question, reference answer and model answer. Both were committed on 22 December 2026 and are on `main`, on all five
+research branches and in the history. Earlier documents wrongly said that no dataset text was redistributed.
 
-## Proposed `NOTICE`
+**How far it may have spread.** GitHub shows 0 forks and, for the last 14 days, 252 clones from 98 sources and 6 page views. Our own CI
+and Kaggle runs also clone, so outside copies can be neither confirmed nor ruled out.
 
-```
-BLP-TASK-2: Bangla cultural question answering for BLP-2027 Task 2
-Copyright 2026 A K M Asifuzzaman
+**Rules checked.** The dataset licence allows non-commercial sharing with attribution under the same licence; the files carried no
+attribution. The official README and task website set no further limit on republishing dev data. They do forbid training on the
+MultiNativQA test split (our dev-test) and say the blind test will have the same licence. The dev data are already public from
+the organisers. So this looks like unnecessary redistribution without attribution, not a leak of hidden data.
 
-The Apache License 2.0 covers the original source code and documentation only. It does not cover the dataset,
-text derived from it (including results/dev/*.review*.csv and prediction files), pretrained models, adapters,
-the ACL style files or third-party licence texts. See docs/licensing/README.md.
-```
+**Proposal (not carried out):**
 
-## When the owner approves
+| File | Change | Reproducibility, already verified |
+|---|---|---|
+| `m01.review.csv` | remove from the current tree | `python src/analyze.py --gold data/dev.jsonl --pred results/dev/m01.jsonl --out <dir>/m01 --review 60` rebuilds it byte for byte (SHA-256 `e70d1158579062cc61799d93d824a4b3b04753901ba81b49669bd9beee4a1550`) |
+| `m01.review_claude_labels.csv` | keep `id`, `region`, `category`, label and error type; drop question, reference and answer | joining by `id` with the file above rebuilds the original byte for byte (SHA-256 `12bf01cbf6d1724739993e318a0da074c8826632cb99f32436fa4896ce5d9398`) |
 
-1. Copy `APACHE-2.0.txt` to `/LICENSE` and the notice to `/NOTICE`.
-2. Change the status line above and tick the item in `docs/RELEASE_NOTES_DRAFT.md`.
-3. Confirm first that every copyright holder agrees, if there are other authors.
+- Apply the same change on `main` through a small separate pull request; removing the files on the research branch alone leaves them public.
+- Update the pointer in `docs/phase2a/ERROR_ANALYSIS.md` and add both names to `.gitignore`.
+- Private verified copies exist in two places, so nothing is lost.
+- **History stays as it is.** The text remains reachable in old commits. Rewriting history would break the pinned commits that Phase 2D
+  and the paper depend on, and could not recall existing copies.
+- Prediction files stay: they are needed to check the scores, and the licence allows them with the attribution given here.
+
+**Attribution:** MultiNativQA, Hasan et al. (2025), https://huggingface.co/datasets/QCRI/MultiNativQA, CC BY-NC-SA 4.0.

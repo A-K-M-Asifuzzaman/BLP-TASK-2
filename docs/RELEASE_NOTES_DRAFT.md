@@ -23,5 +23,7 @@ scores and negative results.
       force until the owner approves it. Also decide whether the two review files stay.
 - [ ] Whether to publish the adapter. It derives from a Llama 3.2 model (Llama 3.2 Community Licence) and was trained on
       CC BY-NC-SA data, so both sets of terms apply.
+- [ ] Paper for review: build with `\anonymoustrue` in `paper/main.tex`; BLP 2027 reviews double-blind under the ARR anonymity
+      rules. Ask the organisers whether the team name stays in the title during review
 - [ ] Paper: final confirmation of the team name (proposed: EDU-NLP), author order, any additional authors and the contact
       address; Phase 2D and blind-test results
