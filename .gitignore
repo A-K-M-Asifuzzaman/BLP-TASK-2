@@ -9,7 +9,9 @@
 *.pth
 *.ckpt
 *.zip
-# predictions ARE committed under results/; some repeat training answers word for word (docs/licensing/README.md)
+# predictions ARE committed under results/; some repeat training answers word for word (results/dev/REVIEW_FILES.md)
+# review sheets contain dataset text
+/results/*/*.review.csv
 task.jsonl
 # secrets
 .env*

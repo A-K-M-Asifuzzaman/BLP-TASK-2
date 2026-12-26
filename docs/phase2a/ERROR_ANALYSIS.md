@@ -65,7 +65,7 @@ BERTScore does not check facts. We drew a stratified random sample of 60 dev ite
 `src/analyze.py --review 60`) and labelled M01's answers as correct, partial, wrong or unverifiable.
 
 **Who labelled:** Claude (the AI assistant running this project), from world knowledge, with the reference shown.
-**These are not human annotations.** The sheet is `results/dev/m01.review_claude_labels.csv`, with a reason for every
+**These are not human annotations.** The labels are in `results/dev/m01.review_claude_labels.csv` (text: `results/dev/REVIEW_FILES.md`), with a reason for every
 non-correct label, so a human can check it. A human pass is still needed before any of this goes into the paper.
 
 | Label | All 60 | bd (30) | in (30) |

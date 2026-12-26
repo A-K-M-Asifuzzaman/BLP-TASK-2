@@ -54,5 +54,4 @@ verified the factual correctness of the answers.**
 ## Data and licence
 
 MultiNativQA is CC BY-NC-SA 4.0. The splits are not included; `prepare_data.py` reads them from the official repository.
-Exceptions: two review files hold 60 dev questions with references, and some predictions repeat training answers
-(`docs/licensing/README.md`). The code has no licence yet; Apache-2.0 is proposed. The dev-test split is never used for training. Model weights are not committed.
+Some stored predictions repeat training answers, under the same licence (`results/dev/REVIEW_FILES.md`). The code has no licence yet; Apache-2.0 is proposed. The dev-test split is never used for training. Model weights are not committed.
