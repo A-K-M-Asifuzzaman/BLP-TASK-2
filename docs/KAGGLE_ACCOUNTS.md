@@ -1,19 +1,35 @@
-# Kaggle accounts: isolation and GPU accounting
+# Kaggle execution and GPU accounting
 
-- **Credentials live outside the repository.** They are in `~/.config/kaggle-accounts/` (directory 0700, files 0600):
-  `accounts.json` maps each alias to its username, and `<alias>/kaggle.json` holds that account's API key. The primary
-  account keeps its CLI login in `~/.kaggle/access_token`. Nothing here is committed or printed.
-- **Isolation.** The Kaggle CLI always tries `~/.kaggle/access_token` first. Any non-primary account therefore runs with
-  `HOME` and `KAGGLE_CONFIG_DIR` set to its own directory, so the primary's token is invisible to it
-  (`scripts/kaggle_account.py`). Inherited `KAGGLE_*` variables are stripped. Output lines that mention keys or tokens
-  are dropped.
-- **No implicit account.** `push_kernel.py` requires `--account`, `--project BLP` and `--authorized-by "<approval>"`.
-  Before pushing, it checks that the authenticated username matches the registry, prints the remaining quota and appends
-  the run to `experiments/gpu_ledger.jsonl`. `kernel_log.py` also requires `--account`.
-- **Read-only check:** `python scripts/kaggle_account.py check <alias>` prints the username, authentication status and
-  GPU quota.
-- **Ledger.** `experiments/gpu_ledger.jsonl` records every BLP GPU run with its project, account alias, approval and
-  charged hours. Other projects that share an account track their own usage in their own repositories, so a quota change
-  on a shared account is not attributed to BLP without a matching ledger entry.
-- **Approval required.** No GPU job runs without an explicit approval for that experiment. Phase 2C is approved for
-  0 GPU-hours.
+- **Execution account.** New runs use one authorized Kaggle account. Its username is kept outside this public repository,
+  in a local settings file. `scripts/kaggle_account.py` checks the signed-in account before every call and stops on any
+  other, or if that file is missing. There is no switching and no fallback.
+- **Provenance.** Every GPU run up to 2026-12-22 used a different account from the current one. Rows in
+  `experiments/gpu_ledger.jsonl` with account `primary` mean that earlier account. No script uses it any more. New rows say
+  `execution-2026-12-23`.
+- **Correction (2026-12-23).** Phase 2D documents described the execution account as a collaborator's (alias `secondary`).
+  That description is withdrawn. No GPU run took place under it.
+- **Before any GPU run,** all of these must hold (`check_start`): Kaggle's account-policy requirements are recorded as resolved
+  (`POLICY_CLEARED`; resolved on 2026-12-26, see below), and the date is 26 December 2026 00:00 UTC or later. Passing the date alone is
+  not enough.
+- **What Kaggle's rule is (read 2026-12-26).** The [Terms of Use](https://www.kaggle.com/terms) (effective 22 June 2025) do not allow a
+  person to have, control or operate more than one *active* account, and Kaggle may ban accounts for it. Kaggle staff have
+  [confirmed](https://www.kaggle.com/discussions/general/192527) that this covers all use, not only competitions. So the guard enforces
+  a real Kaggle rule; only the way it is implemented is ours. It is met once the owner has closed the earlier account (profile,
+  Account tab, "Close Account"). A written answer from Kaggle support is not needed for that. **Resolved on 2026-12-26:** the
+  owner stated that the earlier account is closed. The account's public page confirms it: it changed from normal to "not found" (HTTP 404)
+  at 10:45 UTC and stayed so, while the current account's page loads. Kaggle has given no written clearance; the basis is its published
+  terms.
+- **Approval required.** No GPU job runs without an explicit approval for that experiment. `push_kernel.py` needs
+  `--project BLP` and `--authorized-by "<approval>"`; the Phase 2D pilot needs `p2d_remote.py launch --go "<approval>"`.
+- **Ledger.** `experiments/gpu_ledger.jsonl` records every BLP GPU run: project, account, approval, charged hours. Only one GPU
+  session runs at a time, so that its charge can be measured.
+- **Shared quota (2026-12-26).** The account's weekly quota is shared with the owner's RETECO project. Both plans are in one
+  small file outside the repositories, next to the account settings (`gpu_allocation.json`: project, run, cap, state,
+  charge; no credentials). Each project edits only its own rows. The BLP launch stops if the file is missing, if RETECO's run is
+  marked as running, if any session of the account is active, or if fewer than 2 h would be left on top of RETECO's reserved
+  hours. Order agreed with the RETECO session on 2026-12-26:
+  BLP pilot (cap 1.7 GPU-h), then RETECO pilot (cap 3.5 GPU-h); if only one project is cleared, it may go first. Larger runs of
+  either project need the owner's approval and a new entry.
+- **Earlier outputs.** The downloaded outputs of the five Phase 2A and 2B kernels (adapters, predictions, logs) are kept outside git;
+  `experiments/kaggle_artifacts.sha256` lists their checksums.
+- **No credentials** are stored in the repository or printed by the scripts.

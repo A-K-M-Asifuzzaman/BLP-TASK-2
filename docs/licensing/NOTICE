@@ -1,0 +1,14 @@
+BLP-TASK-2: Bangla cultural question answering for BLP-2027 Task 2
+Copyright 2026 A K M Asifuzzaman
+
+The Apache License 2.0 covers the original source code and original documentation in this repository only.
+
+It does not cover, and grants no rights in:
+- the MultiNativQA dataset and any text taken from it (CC BY-NC-SA 4.0), including prediction files where they
+  repeat training answers;
+- the paper/acl.sty and paper/acl_natbib.bst style files, and third-party licence texts;
+- pretrained models, and adapters derived from them (Llama 3.2 Community License and others);
+- packages installed separately. The official Bangla scoring uses the csebuetnlp normalizer and BanglaBERT, both
+  CC BY-NC-SA 4.0: running it is limited to non-commercial use whatever the licence of this code.
+
+Details: docs/licensing/README.md

@@ -1,0 +1,144 @@
+% Build: python scripts/paper_tables.py && tectonic paper/main.tex
+% Every number in the tables is generated from results/; numbers in the text are cited with their source file in a comment.
+\documentclass[11pt]{article}
+\newif\ifanonymous
+\anonymousfalse % \anonymoustrue for the PDF sent to review: BLP 2027 reviews double-blind (https://blp-workshop.github.io/cfp)
+\ifanonymous\usepackage[review]{acl}\else\usepackage{acl}\fi
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+% TODO(owner): PROPOSED values, final confirmation pending. The team name must match the registration (closes 24 January 2027);
+% sole authorship is not final (discussions with instructor and contributors open); contact address to be confirmed.
+\newcommand{\teamname}{\ifanonymous [Team name withheld for review]\else EDU-NLP\fi}
+\newcommand{\authornames}{A K M Asifuzzaman}
+\newcommand{\authoraffil}{Department of Computer Science and Engineering \\ East Delta University, Bangladesh \\ \texttt{[contact address pending]}}
+\makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother  % plain \input breaks \bottomrule inside tabular
+\newcommand{\pending}[1]{\textbf{[PENDING: #1]}}
+
+\title{\teamname{} at BLP-2027 Task 2: Retrieval Gains Concentrate on Answer Twins in Bangla Cultural Question Answering}
+\author{\authornames \\ \authoraffil}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe a system for the monolingual Bangla track (2A-bn) of BLP-2027 Task~2 on open-ended cultural question answering. A Bangla-pretrained 3B language model is fine-tuned with LoRA and prompted with two training question--answer pairs retrieved by character TF-IDF. On the development-test set, retrieval raises the official BERTScore F1 from .495 to .527, and on development data shuffled pairs give nothing, so the gain needs relevant pairs. We then ask what stronger retrieval buys. Under a pre-registered protocol, a dense multilingual retriever beats TF-IDF on questions without lexical overlap with the training data, but the gain is confined to the fifth of those questions whose reference answer has a near-equivalent in the training answers; elsewhere it is +.0002. Retrieval-aware fine-tuning adds nothing over prompting. We conclude that lexical overlap filters are not enough to measure generalisation on this dataset. We did not verify factual correctness with human judges and make no claim about it.
+\end{abstract}
+
+\section{Introduction}
+
+BLP-2027 Task~2 asks systems to answer everyday questions from Bangladesh and West Bengal in Bangla. The data come from MultiNativQA \citep{hasan2025nativqa,alam2025framework}, whose questions are real user queries and whose references are web-derived answers. Systems are ranked by BERTScore F1 \citep{zhang2020bertscore} computed with BanglaBERT \citep{bhattacharjee2022banglabert}.
+
+Two properties of the task shape this paper. First, training and evaluation questions overlap: 34\% of development questions are identical or lexically close to a training question, so a system can score by recalling training answers, as \citet{lewis2021overlap} showed for open-domain QA. % results/data_audit.json
+Second, the metric has a high floor. On 200 development questions, echoing the question scores .446 and a random other reference scores .384, so real systems occupy a narrow band and small differences need paired tests. % docs/phase2a/OFFICIAL_RULES.md
+
+We contribute (i)~a compact system trained and run on free or consumer hardware; (ii)~pre-registered, controlled comparisons of lexical, dense and hybrid retrieval of training examples; (iii)~evidence that the benefit of stronger retrieval concentrates on \emph{answer twins}, i.e.\ questions whose reference has a near-equivalent among the training answers, which a lexical overlap filter misses; and (iv)~several negative results. None of the component methods is new.
+
+\section{Data and Overlap Slices}
+
+We use only the official Bangla splits: 13,909 training, 1,883 development and 3,667 development-test questions. The training split is used for fitting and as the retrieval pool, the development split for all decisions, and the development-test split once per frozen system.
+
+Each evaluation question is assigned to one class by its highest character 3--5-gram TF-IDF cosine with any training question: \emph{exact} (identical after normalisation; 3.6\% of development questions), \emph{near} (cosine $\geq .8$; 30.6\%) or \emph{none} (65.8\%). % data/flags_dev.json
+
+A lexical filter cannot see paraphrases. We therefore split \emph{none} further using multilingual E5 embeddings \citep{wang2024e5}: a question is a \emph{twin} if its reference has cosine $\geq .95$ with some training answer (265 questions, 21\%) and \emph{clean} otherwise (974). For calibration, random pairs of training answers have a median cosine of .73 and a 99th percentile of .83. % results/phase2c/semantic_audit.json
+References are used here only to analyse results, never for retrieval.
+
+\section{System}
+
+\paragraph{Generator.} We fine-tune TituLM-Llama-3.2-3B~v2.0 \citep{nahin2025titullms}, a Llama model with continued Bangla pre-training, with LoRA \citep{hu2021lora} ($r{=}16$) for one epoch on the Bangla training split. The loss covers the answer and end-of-sequence token only. We use AdamW with a peak learning rate of $2{\times}10^{-4}$, cosine decay, an effective batch size of 32 and one seed. Training took 12 minutes on two T4 GPUs. % experiments/registry.jsonl, M01
+
+\paragraph{Decoding.} Greedy decoding fell into repetition loops in 9.2\% of answers. The standard library option that bans repeated $n$-grams also counts the prompt; since Bangla answers often restate the question, it altered 862 of 1,883 answers, broke some spellings, and gave no significant gain. Banning repeated 4-grams only \emph{within the answer} removed the loops and improved development F1 by +.0086 [+.0072, +.0101]. % docs/phase2a/ERROR_ANALYSIS.md
+
+\paragraph{Retrieved examples.} We place the $K$ most similar training question--answer pairs before the question, most similar last \citep{liu2022incontext,lewis2020rag}. Queries use the question text only. Our final configuration (\textsc{Base}) uses character TF-IDF over questions with $K{=}2$ and answers cut to 40 words.
+
+\section{Experiments}
+
+All comparisons use the organisers' scorer and a paired bootstrap over questions with 95\% confidence intervals. Hypotheses, slices and decision rules for the retrieval-training and retriever studies were committed to version control before the corresponding outputs were generated. The comparison of \textsc{Base} with the model without retrieval was exploratory on development data and then replicated on development-test. % docs/phase2b,2c/PREREGISTRATION.md
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lccccccc}
+\toprule
+& \multicolumn{5}{c}{Development} & \multicolumn{2}{c}{Dev-test} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}
+System & F1 & P & R & ROUGE-L & F1 (none) & F1 & F1 (none) \\
+\midrule
+\rows{generated/main.tex}
+\bottomrule
+\end{tabular}
+\caption{Official metric (BERTScore) and ROUGE-L. ``None'': questions without a lexically close training question. Indented rows add one component to the row group's LoRA model with the 4-gram ban. The mT5 row is our partial run (one of five epochs) of the organisers' baseline \citep{xue2021mt5}; the last row is the figure they report. Scores were computed locally; we have no official leaderboard result.}
+\label{tab:main}
+\end{table*}
+
+\paragraph{Does retrieval help?} Yes (Table~\ref{tab:main}). Two TF-IDF pairs improve F1 by +.0315 [+.0257, +.0374] on development and +.0323 [+.0280, +.0365] on development-test, where the gain on questions without lexical overlap is +.0207 [+.0158, +.0257]. Shuffling the pairs between questions removes the gain, so it is not a formatting effect. % results/phase2b/report_dev.json, report_dev_test.json
+However, copying the answer of the nearest training question, with no model at all, is a strong control: \textsc{Base} does not significantly beat it on development-test (+.0039 [$-$.0015, +.0090]). The overlap classes explain why: against copying, \textsc{Base} scores $-$.0813 [$-$.1131, $-$.0500] on \emph{exact} and $-$.0283 [$-$.0382, $-$.0193] on \emph{near} questions, but +.0252 [+.0195, +.0312] on \emph{none}. Copying wins where training holds a matching question and loses elsewhere. \pending{official blind-test result}
+
+\paragraph{Does retrieval-aware training help?} No. A LoRA trained with retrieved pairs in the prompt, after removing training contexts whose answer lexically matched the target, does not beat prompting the original model ($-$.0043 [$-$.0092, +.0011]). This is one configuration and one seed.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Comparison (F1 difference) & none ($n{=}1{,}239$) & Holm $p$ & none, clean ($n{=}974$) & none, twin ($n{=}265$) \\
+\midrule
+\rows{generated/retrieval.tex}
+\bottomrule
+\end{tabular}
+\caption{Development F1 differences with 95\% paired-bootstrap intervals. Upper block: each retriever minus \textsc{Base} (TF-IDF, $K{=}2$); the ``none'' column is the pre-registered primary test. Lower block: controls for the strongest candidate.}
+\label{tab:retrieval}
+\end{table*}
+
+\paragraph{Does stronger retrieval generalise?} We compared TF-IDF with $K{=}4$, a dense retriever with $K{\in}\{2,4\}$, and a reciprocal-rank fusion of both. The encoder (multilingual-E5-base, indexing question and answer) was chosen over BGE-M3 \citep{chen2024m3} on training data only. Table~\ref{tab:retrieval} shows three things.
+
+(1)~Dense retrieval with $K{=}4$ is the only candidate that significantly beats \textsc{Base} on the primary slice (+.0101, Holm $p{=}.019$).
+
+(2)~It fails our length-matched control. Replacing its third and fourth pairs with pairs from another question costs only +.0043 [$-$.0007, +.0093], so we cannot attribute the gain to more relevant evidence rather than a longer prompt. By our pre-registered rule we therefore kept \textsc{Base}.
+
+(3)~The gain sits on twins: +.0463 on the 265 twin questions and +.0002 [$-$.0061, +.0067] on the 974 clean ones. A post-hoc check that does not involve the dense encoder agrees. The dense context contains a near-copy of the reference (TF-IDF cosine $\geq .8$) for 18.8\% of questions against 11.8\% for \textsc{Base}; where neither context does, the difference is +.0019 [$-$.0032, +.0071]. The model also copies a retrieved answer more often (30.8\% against 18.5\%). % results/phase2c/report_dev.json, posthoc_ctxref.json
+
+Better retrieval thus mainly finds more training answers that match the reference. That is legitimate under the task rules and raises the score, but it is not evidence of better answers to new questions.
+
+\section{Answer Length}
+
+\textsc{Base} answers average 13 words against 26 in the references, and recall trails precision (.51 against .61). We pre-registered a test of whether longer decoding helps on the clean slice: minimum lengths of 24 and 46 tokens (the 25th percentile and median of \emph{training} answers), and beam search with and without a length penalty \citep{wu2016gnmt}. Because any on-topic text can raise recall, a candidate must also beat a no-information control that appends the question to the \textsc{Base} answer.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Decoding & F1 & P & R & Words & $\Delta$F1, clean \\
+\midrule
+\rows{generated/decoding.tex}
+\bottomrule
+\end{tabular}}
+\caption{Pre-registered decoding study on development data.}
+\label{tab:decoding}
+\end{table}
+
+\pending{Table~\ref{tab:decoding} and this paragraph await the Kaggle run; nothing here is a result yet.}
+
+\section{Reproducibility}
+
+\textbf{Models.} The generator is \nolinkurl{hishab/titulm-llama-3.2-3b-v2.0} at revision \texttt{ce14af76}, with a LoRA adapter\ifanonymous\else{} whose SHA-256 begins \texttt{ddc1b248}\fi. The adapter is not released, because the base model's licence and the data licence both apply to it. \textbf{Data and scorer.} We use the organisers' repository at commit \texttt{de491fe} and check the hash of every split before use. The official scorer does not pin its BanglaBERT encoder; we fixed it at revision \texttt{9ce791f3}. \textbf{Randomness.} Training uses seed 42 and the retrieval studies' bootstrap uses 10,000 resamples with seed 0. Decoding is greedy, with at most 160 new tokens. \textbf{Hardware and cost.} Training used two Kaggle T4 GPUs, and all our Kaggle runs together, including failed ones, were charged at most 4.53 GPU-hours. The mT5 answers and the plain LoRA's development answers were generated on T4 GPUs, all other model answers on a laptop GPU (Apple M3 Pro). On 240 development questions the laptop and the T4 gave identical answers for 233, with F1 of .4962 and .4963. \textbf{Checks.} Tables are generated from the stored result files, and automated tests compare the main numbers in the text with those files. % configs, experiments/gpu_ledger.jsonl, docs/phase2a/SCIENTIFIC_FINDINGS.md
+
+\section{Conclusion}
+
+Prompting a small Bangla LLM with two similar training examples is a cheap and robust improvement on this task. Going further with dense retrieval raises the score mainly by locating training answers equivalent to the reference. We recommend that work on this dataset report results on semantically, not just lexically, de-duplicated questions, and include copying, shuffled and length-matched controls.
+
+\section*{Limitations}
+
+\textbf{Factuality is unverified.} No human judged the correctness, cultural appropriateness or regional fit of our answers. A small sample labelled by a language model is in our repository; it is not a substitute, and we draw no conclusion from it. BERTScore measures closeness to web references that are sometimes wrong, so a higher score must not be read as better knowledge. \textbf{Twin definition.} Twins are identified with the same encoder family as the dense retriever, which may favour finding its gains there; the TF-IDF-based check above is independent of it but post hoc. Neither audit rules out other semantic leakage. \textbf{Reuse of development data.} Several rounds of decisions used the same development set. \textbf{Scope.} We tested one generator, one seed per trained model, and $K \leq 4$, so our intervals cover the sampling of questions but not of training runs. An interval that includes zero means no detected difference, not equivalence. Findings may not transfer to the blind test, whose questions are newly written. \textbf{Partial baseline.} Our mT5 run stopped after one of five epochs for lack of GPU time, so it is not a fair reproduction of the organisers' baseline.
+
+\section*{Ethical Considerations}
+The data are licensed CC BY-NC-SA 4.0. We do not redistribute the splits; some stored model outputs repeat training answers. The system can state false information fluently and should not be used as a source of facts. Code, configurations, pre-registrations, per-question scores and failed runs are public\ifanonymous{} (link removed for review)\else{} at \url{https://github.com/A-K-M-Asifuzzaman/BLP-TASK-2}\fi.
+
+\section*{Acknowledgments}
+An AI assistant (Claude, Anthropic) was used for code, experiment execution, analysis and drafting; the authors are responsible for the content. % ARR: only the AI disclosure may appear here in the review version
+
+\bibliography{references}
+\end{document}

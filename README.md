@@ -20,14 +20,38 @@ uv venv --python 3.12 .venv && uv pip install -r requirements.txt
 | `src/lm.py` | LoRA fine-tuning and generation |
 | `src/evaluate.py` | official scorer plus per-region, per-topic and train-overlap slices |
 | `scripts/` | data verification, audit, retrieval diagnostic, Kaggle push |
-| `notebooks/kaggle/` | the exact scripts run on Kaggle GPUs |
+| `notebooks/kaggle/` | the exact scripts run on Kaggle GPUs, and the Phase 2D notebooks |
 | `experiments/registry.jsonl` | one line per run, including failures |
 | `results/` | metrics and predictions |
-| `docs/phase2a/` | audit, evaluation and findings |
+| `docs/phase2a/` ... `docs/phase2d/` | audit, pre-registrations, results and conclusions per phase |
+| `paper/` | paper draft; its tables are generated from `results/` |
 
-Status: see `RESEARCH_EXECUTION_STATUS.md` on the working branch.
+## Results
+
+Official metric, computed locally with the organisers' scorer. **No leaderboard submission has been made, and no human has
+verified the factual correctness of the answers.**
+
+| System | Dev F1 | Dev-test F1 |
+|---|---|---|
+| Copy the nearest train answer (control) | 0.5209 | 0.5232 |
+| TituLM-3B + LoRA, answer-only 4-gram ban | 0.5126 | 0.4948 |
+| **+ 2 retrieved train QA pairs (final system)** | **0.5441** | **0.5271** |
+
+- Final system, prediction pipeline and submission steps: `docs/FINAL_SYSTEM.md`
+- What did not work: `docs/NEGATIVE_RESULTS.md`
+- Status and open items: `RESEARCH_EXECUTION_STATUS.md`
+- Paper draft: `paper/main.tex` (`python scripts/paper_tables.py && tectonic paper/main.tex`)
+
+## Reproduce
+
+| What | Where | Command |
+|---|---|---|
+| Splits, overlap flags, retrieval contexts | CPU | `python scripts/prepare_data.py && python scripts/audit_data.py && python scripts/build_rag.py` |
+| Tests | CPU | `python -m pytest -q tests`; Kaggle script: `python tests/smoke_p2d.py pilot` and `... predict` |
+| Decoding study (Phase 2D) and predictions | Kaggle T4 x2 | `docs/phase2d/KAGGLE_RUNBOOK.md` |
+| Significance tests | CPU | `scripts/p2b_report.py`, `scripts/p2c_report.py`, `scripts/p2d_report.py` |
 
 ## Data and licence
 
-MultiNativQA is CC BY-NC-SA 4.0 and is **not** redistributed here; `prepare_data.py` reads it from the official
-repository. The dev-test split is never used for training. Model weights are not committed.
+MultiNativQA is CC BY-NC-SA 4.0. The splits are not included; `prepare_data.py` reads them from the official repository.
+Some stored predictions repeat training answers, under the same licence (`results/dev/REVIEW_FILES.md`). The code has no licence yet; Apache-2.0 is proposed. The dev-test split is never used for training. Model weights are not committed.

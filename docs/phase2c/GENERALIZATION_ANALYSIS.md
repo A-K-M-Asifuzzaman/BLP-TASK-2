@@ -76,6 +76,11 @@ post-hoc):
 
 ## 5. What this does not show
 
+- **Circularity caveat (added 2026-12-22, after review).** The semantic twin/clean split uses e5-base, the same encoder
+  as the dense retriever. Rows where e5 finds a very similar train answer are therefore also rows where e5 retrieval is
+  likely to do well, so the split may favour locating the dense gain on twins. Section 2 is the independent check: it
+  uses char TF-IDF, not e5, and points the same way, but it is post-hoc. The conclusion rests on both together.
+
 - Nothing here is about factual correctness. BERTScore rewards copying a twin, including a twin with a noisy answer. The
   factuality of F vs C needs the human review (FACTUALITY_VALIDATION.md).
 - One generator and one decoding setup. A generator trained to *use* evidence might behave differently, but Phase 2B's

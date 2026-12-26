@@ -1,0 +1,184 @@
+{
+ "system": "C",
+ "split": "dev",
+ "n": 1883,
+ "f1": 0.5441,
+ "f1_percentiles": {
+  "10": 0.396,
+  "25": 0.4475,
+  "50": 0.5142,
+  "75": 0.6036,
+  "90": 0.7523
+ },
+ "words_median": {
+  "answer": 9.0,
+  "reference": 22.0
+ },
+ "verbatim_train_answer_share": 0.1243,
+ "degenerate_share": 0.0058,
+ "reference_words": {
+  "a: 1-5": {
+   "n": 194,
+   "f1": 0.6309,
+   "answer_words": 6.5
+  },
+  "b: 6-15": {
+   "n": 466,
+   "f1": 0.5979,
+   "answer_words": 9.8
+  },
+  "c: 16-30": {
+   "n": 557,
+   "f1": 0.5265,
+   "answer_words": 13.7
+  },
+  "d: 31-60": {
+   "n": 600,
+   "f1": 0.498,
+   "answer_words": 16.7
+  },
+  "e: over 60": {
+   "n": 66,
+   "f1": 0.4768,
+   "answer_words": 24.0
+  }
+ },
+ "overlap": {
+  "exact": {
+   "n": 67,
+   "f1": 0.634,
+   "answer_words": 17.0
+  },
+  "near": {
+   "n": 577,
+   "f1": 0.5669,
+   "answer_words": 14.1
+  },
+  "none": {
+   "n": 1239,
+   "f1": 0.5286,
+   "answer_words": 12.8
+  }
+ },
+ "region": {
+  "bd": {
+   "n": 953,
+   "f1": 0.5453,
+   "answer_words": 13.9
+  },
+  "in": {
+   "n": 930,
+   "f1": 0.5429,
+   "answer_words": 12.7
+  }
+ },
+ "none_semantic": {
+  "none, clean": {
+   "n": 974,
+   "f1": 0.5166,
+   "answer_words": 13.0
+  },
+  "none, twin": {
+   "n": 265,
+   "f1": 0.5728,
+   "answer_words": 11.7
+  },
+  "other": {
+   "n": 644,
+   "f1": 0.5739,
+   "answer_words": 14.4
+  }
+ },
+ "category": {
+  "animals": {
+   "n": 138,
+   "f1": 0.5515,
+   "answer_words": 15.3
+  },
+  "business": {
+   "n": 95,
+   "f1": 0.5322,
+   "answer_words": 15.5
+  },
+  "cloths": {
+   "n": 54,
+   "f1": 0.5156,
+   "answer_words": 14.0
+  },
+  "education": {
+   "n": 121,
+   "f1": 0.5406,
+   "answer_words": 14.5
+  },
+  "events": {
+   "n": 82,
+   "f1": 0.5807,
+   "answer_words": 15.3
+  },
+  "food_drinks": {
+   "n": 90,
+   "f1": 0.5157,
+   "answer_words": 15.2
+  },
+  "general": {
+   "n": 166,
+   "f1": 0.5435,
+   "answer_words": 11.5
+  },
+  "geography": {
+   "n": 127,
+   "f1": 0.5423,
+   "answer_words": 10.8
+  },
+  "immigration": {
+   "n": 95,
+   "f1": 0.4902,
+   "answer_words": 16.5
+  },
+  "language": {
+   "n": 79,
+   "f1": 0.5537,
+   "answer_words": 13.9
+  },
+  "literature": {
+   "n": 116,
+   "f1": 0.595,
+   "answer_words": 10.0
+  },
+  "names": {
+   "n": 149,
+   "f1": 0.5701,
+   "answer_words": 10.1
+  },
+  "plants": {
+   "n": 102,
+   "f1": 0.5483,
+   "answer_words": 13.6
+  },
+  "religion": {
+   "n": 103,
+   "f1": 0.5123,
+   "answer_words": 15.5
+  },
+  "sports": {
+   "n": 93,
+   "f1": 0.5378,
+   "answer_words": 10.0
+  },
+  "tradition": {
+   "n": 109,
+   "f1": 0.5481,
+   "answer_words": 12.5
+  },
+  "travel": {
+   "n": 80,
+   "f1": 0.5368,
+   "answer_words": 12.6
+  },
+  "weather": {
+   "n": 84,
+   "f1": 0.5455,
+   "answer_words": 17.3
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "mode": "pilot",
+ "test": false,
+ "conditions": {
+  "C0": {},
+  "M24": {
+   "min_new_tokens": 24
+  },
+  "M46": {
+   "min_new_tokens": 46
+  },
+  "B4": {
+   "num_beams": 4,
+   "length_penalty": 1.0
+  },
+  "B4L2": {
+   "num_beams": 4,
+   "length_penalty": 2.0
+  }
+ },
+ "style": "rag2",
+ "max_new": 160,
+ "answer_no_repeat": 4,
+ "bs": 16,
+ "budget_s": 1800.0,
+ "n_rows": 160,
+ "adapter_sha256": "ddc1b248714c7febbf9c6212b1044611fca5613b0099fd898f354c75e440b3d2",
+ "model": "hishab/titulm-llama-3.2-3b-v2.0",
+ "revision": "ce14af760eff9f6eeed2c44d35266e2e038b688a",
+ "commit": "4ec136260945e56e78fbbe837b13287100a26b6a",
+ "workers": {
+  "0": {
+   "C0": {
+    "seconds": 35,
+    "rows": 80,
+    "done_before": 0,
+    "stopped_by_budget": false,
+    "peak_gb": 6.9
+   },
+   "M24": {
+    "seconds": 49,
+    "rows": 80,
+    "done_before": 0,
+    "stopped_by_budget": false,
+    "peak_gb": 6.91
+   },
+   "M46": {
+    "seconds": 54,
+    "rows": 80,
+    "done_before": 0,
+    "stopped_by_budget": false,
+    "peak_gb": 6.91
+   },
+   "B4": {
+    "seconds": 108,
+    "rows": 80,
+    "done_before": 0,
+    "stopped_by_budget": false,
+    "peak_gb": 8.7
+   },
+   "B4L2": {
+    "seconds": 169,
+    "rows": 80,
+    "done_before": 0,
+    "stopped_by_budget": false,
+    "peak_gb": 9.1
+   }
+  },
+  "1": {
+   "C0": {
+    "seconds": 28,
+    "rows": 80,
+    "done_before": 0,
+    "stopped_by_budget": false,
+    "peak_gb": 6.9
+   },
+   "M24": {
+    "seconds": 35,
+    "rows": 80,
+    "done_before": 0,
+    "stopped_by_budget": false,
+    "peak_gb": 6.91
+   },
+   "M46": {
+    "seconds": 40,
+    "rows": 80,
+    "done_before": 0,
+    "stopped_by_budget": false,
+    "peak_gb": 6.91
+   },
+   "B4": {
+    "seconds": 93,
+    "rows": 80,
+    "done_before": 0,
+    "stopped_by_budget": false,
+    "peak_gb": 8.64
+   },
+   "B4L2": {
+    "seconds": 159,
+    "rows": 80,
+    "done_before": 0,
+    "stopped_by_budget": false,
+    "peak_gb": 8.94
+   }
+  }
+ },
+ "complete": {
+  "C0": true,
+  "M24": true,
+  "M46": true,
+  "B4": true,
+  "B4L2": true
+ },
+ "total_seconds": 584
+}

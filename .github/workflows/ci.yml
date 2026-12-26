@@ -1,0 +1,47 @@
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  DATA_COMMIT: de491fe8c00a0e41eaad208e9d39a6c39b483f6f
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install (CPU torch; the rest pinned in requirements.txt)
+        run: |
+          pip install -q torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -v '^torch==' requirements.txt > /tmp/req.txt && pip install -q -r /tmp/req.txt
+      - name: Official data at the pinned commit (verified against configs/data_manifest.json)
+        run: |
+          git clone -q https://github.com/AridHasan/blp27_task2 external/blp27_task2
+          git -C external/blp27_task2 checkout -q $DATA_COMMIT
+          python scripts/prepare_data.py
+          python scripts/audit_data.py > /dev/null
+          python scripts/build_rag.py > /dev/null
+      - name: Tests (those needing gitignored heavy artefacts are skipped)
+        run: python -m pytest -q -rs tests
+
+  kaggle-smoke:  # the Phase 2D Kaggle script on a tiny random model, with the library versions of the Kaggle image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: {part: [pilot, predict]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Install Kaggle-image versions (CPU)
+        run: |
+          pip install -q torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers==5.20.2 peft==0.21.2 accelerate==1.15.0 numpy==2.1.3 scikit-learn==1.6.1 sentencepiece==0.2.2 nltk==3.9.1 protobuf
+      - name: The Kaggle script's own setup step (scorer packages, official data, hash checks)
+        env: {MODE: pilot, OUT: /tmp/setup}
+        run: python -c "import sys; sys.path.insert(0, 'notebooks/kaggle'); import p2d; p2d.OUTD.mkdir(parents=True); p2d.setup()"
+      - run: python tests/smoke_p2d.py ${{ matrix.part }}

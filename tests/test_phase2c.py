@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -18,6 +19,7 @@ def test_holm_and_bootstrap_p():
     assert boot(np.random.default_rng(2).normal(0, 1, 200), np.random.default_rng(0))["p"] > 0.05
 
 
+@pytest.mark.skipif(not (ROOT / "data/rag2c/dense/dev.jsonl").exists(), reason="dense contexts not built (scripts/build_rag2c.py needs the e5 encoder)")
 def test_rag2c_contexts_are_train_only_question_ranked_and_reproduce_c():
     tr = {json.loads(l)["id"] for l in open(ROOT / "data/train.jsonl")}
     man = json.load(open(ROOT / "results/phase2c/retrieval/manifest.json"))
@@ -35,19 +37,32 @@ def test_rag2c_contexts_are_train_only_question_ranked_and_reproduce_c():
         assert all(lm.prompt_for({**r, "answer": ""}, "rag4") == lm.prompt_for(r, "rag4") for r in rows[:50])
 
 
-def test_kaggle_env_isolates_secondary(tmp_path, monkeypatch):
+def test_kaggle_tools_stop_on_any_account_but_the_allowed_one(monkeypatch):
+    import datetime as dt
+    from types import SimpleNamespace as R
+
     import kaggle_account as ka
-    reg = tmp_path / "reg"
-    (reg / "secondary").mkdir(parents=True)
-    (reg / "accounts.json").write_text('{"primary": {"username": "p"}, "secondary": {"username": "s"}}')
-    monkeypatch.setattr(ka, "REG", reg)
     monkeypatch.setenv("KAGGLE_KEY", "x")
-    e = ka.env("secondary")
-    assert e["HOME"] == str(reg / "secondary") and "KAGGLE_KEY" not in e
-    assert "KAGGLE_KEY" not in ka.env("primary")
-    (reg / "secondary/.kaggle").mkdir()
-    try:
-        ka.env("secondary")
-        raise AssertionError("shadowing .kaggle not refused")
-    except SystemExit:
-        pass
+    assert "KAGGLE_KEY" not in ka.env()
+    monkeypatch.setattr(ka, "ACCOUNT", "allowed")
+    calls, seen = [], {}
+    monkeypatch.setattr(ka, "cli", lambda a: calls.append(a) or R(stdout=seen["view"] if a[0] == "config" else "done", stderr="", returncode=0))
+    for view in ("- username: someone-else", "- username: None", "Authentication required"):
+        seen["view"] = view
+        with pytest.raises(SystemExit):
+            ka.run(["kernels", "push"])
+    assert ["kernels", "push"] not in calls  # stopped before the call itself
+    seen["view"] = "- username: allowed"
+    assert ka.run(["kernels", "push"]) == "done"
+    monkeypatch.setattr(ka, "ACCOUNT", None)  # no local account file: stop, never fall back
+    for seen["view"] in ("- username: allowed", "- username: None", "Authentication required"):
+        with pytest.raises(SystemExit):
+            ka.verify()
+    late = dt.datetime(2026, 12, 26, 1, tzinfo=dt.timezone.utc)
+    monkeypatch.setattr(ka, "POLICY_CLEARED", False)
+    with pytest.raises(SystemExit, match="policy"):
+        ka.check_start(late)
+    monkeypatch.setattr(ka, "POLICY_CLEARED", True)
+    with pytest.raises(SystemExit, match="before"):
+        ka.check_start(dt.datetime(2026, 12, 25, 23, tzinfo=dt.timezone.utc))
+    ka.check_start(late)

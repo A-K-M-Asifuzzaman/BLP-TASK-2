@@ -9,7 +9,9 @@
 *.pth
 *.ckpt
 *.zip
-# predictions carry no reference text and ARE committed, gzipped, under results/
+# predictions ARE committed under results/; some repeat training answers word for word (results/dev/REVIEW_FILES.md)
+# review sheets contain dataset text
+/results/*/*.review.csv
 task.jsonl
 # secrets
 .env*
@@ -36,3 +38,9 @@ __pycache__/
 /results/*/review/sheet.csv
 /results/*/review/key.json
 /review_packages/
+/handoff/
+# E0 answers contain the dev questions; pilot scores stay unopened (docs/phase2d/PILOT_RESULT.md)
+/results/phase2d/kaggle/*/E0.jsonl
+/results/phase2d/kaggle/*/gen/
+/results/phase2d/kaggle/*/*.items.jsonl
+/results/phase2d/kaggle/p2d_pilot/[BCEM]*.json
